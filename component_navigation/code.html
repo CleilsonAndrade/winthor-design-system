@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navigation — Enterprise B2B</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#214F78',
+        'brand-focus': '#35658F',
+        'brand-soft': '#EDF3F8',
+        'success': '#2E7252',
+        'success-bg': '#EFF8F3',
+        'warning': '#9A6700',
+        'warning-bg': '#FFF9E6',
+        'danger': '#8F2929',
+        'danger-bg': '#FFF3F3',
+        'danger-border': '#E6BCBC',
+        'border': '#DFE4E8',
+        'border-subtle': '#ECEFF2',
+        'text-muted': '#657282',
+        'light-primary': '#214F78',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#183E60',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172433',
+        'light-surface-variant': '#EEF2F5',
+        'light-on-surface-variant': '#636F7F',
+        'light-outline': '#DFE4E8',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#172433',
+        'dark-primary': '#8BB5DE',
+        'dark-on-primary': '#0A294A',
+        'dark-primary-hover': '#A6C8EA',
+        'dark-surface': '#1A232D',
+        'dark-on-surface': '#E4EAF0',
+        'dark-surface-variant': '#253240',
+        'dark-on-surface-variant': '#9AA9B8',
+        'dark-outline': '#3A4A5B',
+        'dark-background': '#10161D',
+        'dark-on-background': '#E4EAF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '200ms',
+        'modal-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    #nav-slide-pill { transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), width 220ms cubic-bezier(0.2, 0, 0, 1); will-change: transform, width; }
+    .nav-dropdown-menu { opacity: 0; transform: translateY(-8px); visibility: hidden; pointer-events: none; transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1), transform 180ms cubic-bezier(0.2, 0, 0, 1), visibility 180ms; }
+    .nav-dropdown-menu.is-open { opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto; }
+    .nav-chevron { transition: transform 180ms cubic-bezier(0.2, 0, 0, 1); }
+    .nav-dropdown-trigger[aria-expanded='true'] .nav-chevron { transform: rotate(180deg); }
+    @media (prefers-reduced-motion: reduce) {
+      #nav-slide-pill, .nav-dropdown-menu, .nav-chevron { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12 border-b border-border pb-6">
+    <span class="text-label-sm uppercase tracking-wider text-brand-focus block mb-1">Component Kit · Enterprise</span>
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Navigation</h1>
+    <p class="text-body-md text-text-muted">
+      Barra superior com indicador deslizante vinculado à subtela ativa e aplicação da Lei de Fitts: alvos clicáveis amplos (mín. 40px de altura e largura total nos itens do menu) e abertura próxima ao gatilho para reduzir distância de ponteiro. Abrir ou fechar um menu mantém o indicador na categoria atual; selecionar uma subtela move o indicador e o preserva após fechar o menu. Inclui foco por teclado, Escape e respeito a prefers-reduced-motion.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">top-bar (Indicador Vinculado à Subtela Ativa · Lei de Fitts)</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Teste abrindo &#34;Documentos&#34; sem escolher item (o indicador continua em &#34;Operações&#34;), ou escolha uma subtela no menu para mover o indicador permanentemente.
+    </p>
+    <div class="p-6 bg-light-surface border border-border rounded-md pb-36">
+      <!-- COMPONENT: top-nav-bar -->
+      <nav id="kit-portal-nav" data-component-id="top-nav-bar" data-component-type="navigation" data-component-variant="sliding-topbar" aria-label="Módulos do portal" class="inline-flex flex-wrap items-center gap-1.5 bg-light-background p-1 rounded border border-border-subtle relative">
+        <span id="nav-slide-pill" aria-hidden="true" class="absolute left-0 top-1 bottom-1 rounded bg-light-surface border border-border shadow-sm pointer-events-none z-0"></span>
+
+        <div class="relative nav-dropdown-group z-10">
+          <button type="button" aria-expanded="false" aria-haspopup="menu" data-active="true" data-dropdown-target="kit-menu-operacoes" class="nav-dropdown-trigger inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded text-label-md text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus whitespace-nowrap">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-md">Operações</span>
+            <span class="nav-chevron material-symbols-outlined text-[16px] text-brand-focus" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="kit-menu-operacoes" role="menu" class="nav-dropdown-menu absolute left-0 top-full mt-1.5 w-60 p-1.5 bg-light-surface border border-border rounded-md shadow-[0_10px_25px_-5px_rgba(23,36,51,0.1)] z-30 flex flex-col gap-0.5">
+            <a href="#pedidos" role="menuitem" aria-current="page" class="nav-subscreen-link flex items-center gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded bg-brand-soft text-brand-navy text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Pedidos &amp; Embarques</a>
+            <a href="#desembaraco" role="menuitem" class="nav-subscreen-link flex items-center gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-variant text-body-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Desembaraço Aduaneiro</a>
+          </div>
+        </div>
+
+        <div class="relative nav-dropdown-group z-10">
+          <button type="button" aria-expanded="false" aria-haspopup="menu" data-dropdown-target="kit-menu-documentos" class="nav-dropdown-trigger inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded text-label-md text-text-muted hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus whitespace-nowrap">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-md">Documentos</span>
+            <span class="nav-chevron material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="kit-menu-documentos" role="menu" class="nav-dropdown-menu absolute left-0 top-full mt-1.5 w-60 p-1.5 bg-light-surface border border-border rounded-md shadow-[0_10px_25px_-5px_rgba(23,36,51,0.1)] z-30 flex flex-col gap-0.5">
+            <a href="#anexos" role="menuitem" class="nav-subscreen-link flex items-center gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-variant text-body-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Documentos &amp; Anexos</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const nav = document.getElementById('kit-portal-nav');
+      const pill = document.getElementById('nav-slide-pill');
+      const triggers = document.querySelectorAll('.nav-dropdown-trigger');
+      const menus = document.querySelectorAll('.nav-dropdown-menu');
+
+      function alignPill() {
+        const active = document.querySelector('.nav-dropdown-trigger[data-active="true"]') || triggers[0];
+        if (!nav || !pill || !active) return;
+        const navRect = nav.getBoundingClientRect();
+        const btnRect = active.getBoundingClientRect();
+        pill.style.width = btnRect.width + 'px';
+        pill.style.transform = 'translateX(' + (btnRect.left - navRect.left) + 'px)';
+      }
+
+      function closeAll(restoreTrigger) {
+        menus.forEach((m) => m.classList.remove('is-open'));
+        triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
+        if (restoreTrigger) restoreTrigger.focus();
+      }
+
+      triggers.forEach((t) => {
+        t.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const menu = document.getElementById(t.getAttribute('data-dropdown-target'));
+          const wasOpen = menu && menu.classList.contains('is-open');
+          closeAll();
+          if (menu && !wasOpen) {
+            menu.classList.add('is-open');
+            t.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.querySelectorAll('.nav-subscreen-link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const group = link.closest('.nav-dropdown-group');
+          const ownerTrigger = group ? group.querySelector('.nav-dropdown-trigger') : null;
+          document.querySelectorAll('.nav-subscreen-link').forEach((l) => {
+            l.removeAttribute('aria-current');
+            l.classList.remove('bg-brand-soft', 'text-brand-navy', 'text-label-md');
+            l.classList.add('text-light-on-surface', 'text-body-md');
+          });
+          link.setAttribute('aria-current', 'page');
+          link.classList.add('bg-brand-soft', 'text-brand-navy', 'text-label-md');
+          link.classList.remove('text-light-on-surface', 'text-body-md');
+
+          if (ownerTrigger) {
+            triggers.forEach((x) => {
+              const active = x === ownerTrigger;
+              x.setAttribute('data-active', String(active));
+              x.classList.toggle('text-brand-navy', active);
+              x.classList.toggle('text-text-muted', !active);
+            });
+            alignPill();
+          }
+          closeAll(ownerTrigger);
+        });
+      });
+
+      document.addEventListener('click', () => closeAll());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const openTrigger = document.querySelector('.nav-dropdown-trigger[aria-expanded="true"]');
+          closeAll(openTrigger);
+        }
+      });
+
+      alignPill();
+      window.addEventListener('load', alignPill);
+      window.addEventListener('resize', alignPill);
+    })();
+  </script>
+
+
+</body></html>

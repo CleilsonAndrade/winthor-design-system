@@ -1,0 +1,311 @@
+---
+name: "Enterprise B2B Design System"
+description: "Design system corporativo B2B e ERP para ecossistemas de gestão comercial, decomposição tributária e análise de crédito"
+---
+
+## Overview
+
+O **Enterprise B2B Design System** é o design system oficial para interfaces web conectadas a ecossistemas ERP empresariais. Focado em produtividade operacional, densidade de dados equilibrada e clareza analítica, ele padroniza fluxos fullstack complexos — como elaboração de propostas comerciais por praça/BU, simuladores e decomposições de regras tributárias, e auditoria/gestão de comunicação de crédito financeiro.
+
+A experiência foi projetada especificamente para desenvolvedores backend que constroem interfaces em Angular com auxílio de IA, provendo padrões claros de layout em etapas numeradas (stepper vertical/cards), formulários corporativos, tabelas de consulta com estados de seleção, e painéis de totalizadores. O estilo visual é Corporativo Moderno (Clean Enterprise), priorizando contraste rigoroso (WCAG AA), legibilidade em telas de alta densidade e estados visuais explícitos (ativo, selecionado, bloqueado, alerta e sucesso).
+
+## Colors
+
+A paleta é fundamentada no azul corporativo clássico (`#214F78`), com azul foco analítico (`#35658F`), superfícies neutras de baixa fadiga visual (`#F4F6F8` e `#FFFFFF`), tons semânticos de alta legibilidade para regras fiscais e financeiras (verde aprovação `#2E7252`, vermelho bloqueio/inadimplência `#8F2929` e âmbar alerta `#9A6700`), além de azul suave para seleções de catálogo e badges (`#EDF3F8`).
+
+- **Primary:** Azul institucional confiante, utilizado em cabeçalhos de ação principal, botões de submissão e ênfase de fluxo.
+- **Focus / Accent:** Azul intermediário técnico para bordas ativas, tags, seleções e foco de navegação.
+- **Surface / Background:** Fundo cinza frio corporativo com cards brancos de contorno sutil, eliminando reflexos e cansaço em jornadas longas.
+- **Semantic:** Verde para aprovação e valores liberados, vermelho para rejeição ou divergência tributária, e amarelo/âmbar para avisos indicativos que não impedem envio.
+
+```yaml
+colors:
+  brand-navy: "#214F78"
+  brand-focus: "#35658F"
+  brand-soft: "#EDF3F8"
+  success: "#2E7252"
+  success-bg: "#EFF8F3"
+  warning: "#9A6700"
+  warning-bg: "#FFF9E6"
+  danger: "#8F2929"
+  danger-bg: "#FFF3F3"
+  danger-border: "#E6BCBC"
+  border: "#DFE4E8"
+  border-subtle: "#ECEFF2"
+  text-muted: "#657282"
+  light:
+    primary: "#214F78"
+    on-primary: "#FFFFFF"
+    primary-hover: "#183E60"
+    surface: "#FFFFFF"
+    on-surface: "#172433"
+    surface-variant: "#EEF2F5"
+    on-surface-variant: "#636F7F"
+    outline: "#DFE4E8"
+    background: "#F4F6F8"
+    on-background: "#172433"
+  dark:
+    primary: "#8BB5DE"
+    on-primary: "#0A294A"
+    primary-hover: "#A6C8EA"
+    surface: "#1A232D"
+    on-surface: "#E4EAF0"
+    surface-variant: "#253240"
+    on-surface-variant: "#9AA9B8"
+    outline: "#3A4A5B"
+    background: "#10161D"
+    on-background: "#E4EAF0"
+```
+
+## Typography
+
+Utiliza exclusivamente **Inter** (`Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`) para títulos, rótulos, corpo de texto, tabelas e valores numéricos/monetários, mantendo a identidade idêntica aos sistemas vigentes. Para códigos, referências de pedidos, valores monetários (R$) e alíquotas fiscais, utiliza `tabular-nums` sobre a própria **Inter** para garantir alinhamento numérico perfeito.
+
+```yaml
+typography:
+  display-lg:
+    fontFamily: "Inter"
+    fontSize: 36px
+    fontWeight: 700
+    lineHeight: 44px
+    letterSpacing: -0.5px
+  display-lg-mobile:
+    fontFamily: "Inter"
+    fontSize: 28px
+    fontWeight: 700
+    lineHeight: 36px
+    letterSpacing: -0.25px
+  headline-lg:
+    fontFamily: "Inter"
+    fontSize: 24px
+    fontWeight: 700
+    lineHeight: 32px
+    letterSpacing: -0.2px
+  headline-lg-mobile:
+    fontFamily: "Inter"
+    fontSize: 20px
+    fontWeight: 700
+    lineHeight: 28px
+    letterSpacing: 0px
+  headline-md:
+    fontFamily: "Inter"
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 24px
+    letterSpacing: 0px
+  headline-sm:
+    fontFamily: "Inter"
+    fontSize: 15px
+    fontWeight: 600
+    lineHeight: 20px
+    letterSpacing: 0px
+  body-lg:
+    fontFamily: "Inter"
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 22px
+    letterSpacing: 0px
+  body-md:
+    fontFamily: "Inter"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: 0px
+  body-sm:
+    fontFamily: "Inter"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    letterSpacing: 0px
+  label-lg:
+    fontFamily: "Inter"
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 20px
+    letterSpacing: 0px
+  label-md:
+    fontFamily: "Inter"
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 16px
+    letterSpacing: 0.2px
+  label-sm:
+    fontFamily: "Inter"
+    fontSize: 11px
+    fontWeight: 700
+    lineHeight: 14px
+    letterSpacing: 0.5px
+  mono-md:
+    fontFamily: "Inter"
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 18px
+    letterSpacing: 0px
+  mono-sm:
+    fontFamily: "Inter"
+    fontSize: 11px
+    fontWeight: 500
+    lineHeight: 14px
+    letterSpacing: 0px
+```
+
+## Layout & Spacing
+
+O layout segue o modelo **Card-Sequential Workspace** (Área de Trabalho em Cartões Sequenciais), onde tarefas operacionais são divididas em seções com cabeçalho enumerado (`1. Origem`, `2. Filtros`, `3. Conferência`). O conteúdo principal fica centralizado com largura máxima de 1440px (`min(100%, 90rem)`) com padding de 24px a 32px.
+
+- **Fonte-raiz obrigatória de 16px:** declare `html { font-size: 16px; }` e o tamanho do texto em `body { font-size: 14px; }`. As medidas em `rem` do sistema dependem dessa raiz (`90rem` = 1440px no conteúdo, `28rem` = 448px no card de login e no aviso flutuante). Nunca altere o `font-size` do `html`: com 14px, por exemplo, o card de login cai para 392px e o conteúdo para 1260px sem violar nenhuma outra regra.
+
+- **Arquitetura de Portal Multi-Tela (App Shell):**
+  - **Padrão Principal (Top Bar com Dropdowns por Categoria):** Barra superior fixa com marca à esquerda, 3 a 5 categorias principais centralizadas (destaque em `light-surface` + `brand-navy` na categoria ativa) e ações globais à direita (`Administrar Acessos`, `Sair`). Quando uma categoria possui várias subtelas, exibe um menu suspenso (`rounded-md`, sombra discreta) mantendo 100% da largura útil para tabelas.
+  - **Alternativa (Menu Lateral Recolhível):** Opcional quando a operação exigir navegação fixa sempre visível em tela cheia.
+- **Grid de Filtros:** Cards com grids flexíveis (`repeat(auto-fit, minmax(18rem, 1fr))`) para listas selecionáveis de opções com checkbox ou switch pills.
+- **Régua de Espaçamento:** Base 8px com meio-passo de 4px para densidade tabular e campos de formulário alinhados.
+
+```yaml
+spacing:
+  gutter-xs: 4px
+  gutter-sm: 8px
+  gutter-md: 16px
+  gutter-lg: 24px
+  gutter-xl: 32px
+  section: 40px
+  page-margin: 24px
+```
+
+## Elevation & Depth
+
+As aplicações utilizam uma abordagem **Clean Flat & Structured Borders**, evitando sombras projetadas difusas que poluem a tela durante a leitura de centenas de itens tributários ou de catálogo:
+
+- Superfícies padrão (`surface`) utilizam borda sólida de 1px `#DFE4E8`.
+- Elementos selecionados ou em foco recebem borda `#35658F` com sutil fundo tintado `#F4F9FD`.
+- Avisos e caixas de alerta utilizam fundos pastéis correspondentes (`#FFF9E6`, `#EFF8F3`, `#FFF3F3`) com bordas em 1px tonal.
+- Modais e menus flutuantes usam sombra estruturada discreta (`0 10px 25px -5px rgba(23, 36, 51, 0.1)`).
+
+## Shapes
+
+Cantos arredondados suaves no padrão Apple (curvatura contínua e ergonômica), unificando a linguagem visual entre cards, botões e campos de entrada:
+
+- **Botões e campos de entrada (inputs):** `12px` (`rounded` / `DEFAULT`), com bordas curvadas e confortáveis para mouse e toque.
+- **Cards de seção e painéis:** `14px` a `16px` (`rounded-md` / `rounded-lg`), agrupando conjuntos funcionais com a mesma suavidade dos controles internos.
+- **Checkboxes:** `6px` (`rounded-sm`), mantendo formato quadrado com cantos suaves.
+- **Badges, contadores e tags de seleção:** `9999px` (`rounded-full`), diferenciando itens de status e contadores de itens selecionados.
+
+```yaml
+rounded:
+  sm: 6px
+  DEFAULT: 12px
+  md: 14px
+  lg: 16px
+  xl: 22px
+  full: 9999px
+```
+
+## Motion & Micro-interaction
+
+Em ferramentas de cálculo e lançamento de propostas, transições desnecessárias atrasam o operador comercial. O movimento é mínimo, rápido e focado em feedback imediato:
+
+- Botões e itens clicáveis: transição de cor de 100ms.
+- Retração/expansão de painéis colapsáveis (filtros e acordions de montagem): 200ms ease-out.
+- Modais e gavetas de conferência: 250ms cubic-bezier.
+
+```yaml
+motion:
+  state-change:
+    duration: 100ms
+    delay: 0ms
+    timingFunction: ease-out
+  panel-toggle:
+    duration: 200ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  modal-enter:
+    duration: 250ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.16, 1, 0.3, 1)
+```
+
+## Voice & Content Strategy
+
+A comunicação do sistema deve ser clara, direta e voltada ao negócio, sem expor detalhes técnicos ao usuário final:
+
+- **Proibido termos técnicos na interface:** Nunca exibir nomes de tabelas, colunas de banco de dados, termos como "backend", "API", "endpoint", "ERP" ou identificadores internos de sistema. Toda etiqueta deve usar a linguagem natural da operação.
+- **Sem badge de sessão:** Não exibir tags ou avisos de "Sessão autenticada".
+- **Botões de ação efetiva / saída / entrada:** Botões como `Entrar`, `Sair`, `Remover` ou `Excluir` mantêm a aparência padrão em repouso (azul institucional no `Entrar`, neutro com borda padrão no `Sair`) e ficam vermelhos com texto branco **apenas no hover** (`hover:bg-danger hover:text-light-on-primary hover:border-danger`). O texto do botão `Entrar` usa 14px com peso 700 (`text-label-lg font-bold`).
+- **Inputs numéricos / decimais:** Sempre ocultar as setas nativas (`spin-button`) em `input[type="number"]`.
+- **Rodapé obrigatório (telas internas):** Toda tela interna deve conter um rodapé discreto e centralizado com o nome do sistema e o módulo atual (ex.: `Portal de Análise de Crédito · Consulta e comunicação`). Na tela de login, o rodapé não deve aparecer.
+- **Padrão da tela de Login:** Card centralizado na tela (`max-w-[28rem]`, padding `2.25rem`, raio `14px` / `rounded-md` e fundo com gradiente radial azul suave no canto superior esquerdo), eyebrow da aplicação, título principal, subtítulo explicativo, campos de Usuário e Senha (`rounded` 12px) e botão principal `Entrar` (`rounded` 12px), sem rodapé.
+  - Marca: caixa de 40px com o ícone da aplicação em 18px (tamanho padrão dos ícones Material do sistema).
+  - Eyebrow (`ACESSO CORPORATIVO`) com 4px de espaço até o título (`mb-1`).
+  - Rótulos `Usuário` e `Senha` em `label-lg` (14px/20px, peso 600); placeholders `Usuário` e `Senha`; campos com 44px de altura.
+  - Botão `Entrar` com 48px de altura, largura total, **sem ícone**, texto em peso 700.
+  - Erro de acesso aparece em dois lugares: alerta `danger` no card, acima dos campos, e notificação flutuante global.
+- **Título da aba do navegador:** formato `<Página> | <Nome do sistema>` (ex.: `Entrar | Portal de Importação`, `Documentos e Faturas | Portal de Importação`). Cada rota define o seu título; em telas com módulos internos, o título acompanha o módulo ativo. O `<title>` base do `index.html` é só o nome do sistema.
+- **Favicon:** SVG `64×64` com quadrado de cantos arredondados (`rx=14`) em `#214F78` e as iniciais do sistema em branco (Arial, `font-size=36`, centralizadas, `y=44`). Ex.: `FC` para Fluxo de Caixa e `PI` para Portal de Importação. Arquivo `public/favicon.svg`, referenciado por `<link rel="icon" type="image/svg+xml" href="favicon.svg">`.
+- **Padrão de rótulos:** Frases substantivas curtas e diretas nos campos (`Praça comercial`, `Preço máximo final`, `Código ou descrição do produto`).
+- **Ações em botões:** Verbo no infinitivo que explicita a operação (`Consultar catálogo`, `Calcular item`, `Gerar prévia do orçamento`, `Baixar PDF`, `Baixar Excel`).
+- **Valores monetários e fiscais:** Sempre formatados em moeda nacional (`R$ 1.250,84`) com `tabular-nums`, e alíquotas expressas em porcentagem (`ICMS 18%`, `IPI 6,5%`).
+
+- **Ações e espaçamento:**
+  - Entre botões vizinhos: `gap-3` (`12px`) horizontal e vertical com `flex-wrap`, garantindo que ações como `Consultar anexos` e `Consultar títulos do embarque` quebrem para a linha seguinte mantendo o mesmo espaçamento.
+  - Entre filtros em grid: `gap-4` (`16px`); entre painéis sequenciais: `gap-6` (`24px`); entre cabeçalho do painel e tabela: `mb-4` (`16px`).
+  - Em listas de avisos e múltiplas pendências: espaçamento compacto e uniforme (`gap-1.5` / `6px`).
+- **Filtros e busca de cadastro:**
+  - Formulários distribuem filtros em múltiplas linhas (`grid-cols-1 md:grid-cols-3` ou `lg:grid-cols-4`).
+  - Campos de catálogo (como filial e porto) usam `<select>` padronizado; opções abrangentes usam rótulos claros como `Todas as filiais`, `Todos os fornecedores` e `Qualquer pedido`.
+  - Busca de fornecedor usa placeholder `Código ou nome` e exibe resultados selecionáveis logo abaixo com código, nome e indicação visual do item selecionado.
+  - **Cliente e rede:** posicione **Buscar por** primeiro e **Código do cliente \*** ao lado. Em telas estreitas, empilhe na mesma ordem. Enter no código abre os resultados logo abaixo. Um código principal restringe a próxima busca por nome àquela rede. Selecionar fecha a lista e preserva o filtro. Editar o código limpa o filtro.
+  - **Código e descritivo:** agrupe o código editável e o descritivo selecionado num controle com uma única borda externa. Mantenha o descritivo numa faixa azul suave abaixo do código, com quebra para nomes longos. Aplique o mesmo padrão ao cliente, plano de pagamento, cobrança, filial e vendedor.
+- **Painéis expansíveis e tabelas:**
+  - Painel expansível: cabeçalho clicável (`p-6`), ícone de contexto, título, subtítulo e indicador de expansão (`expand_less`/`expand_more`).
+  - Tabela operacional: título estilizado (`label-lg` em `brand-navy`), referência, descrição longa com quebra automática dentro da célula (`break-words`), foto do item, badge de situação e múltiplas pendências empilhadas com `gap-1.5`.
+- **Uploads, fotos e feedback:**
+  - Seletor de arquivos com `<button type="button">` nativo (abre por clique, `Enter` ou `Espaço` com `focus-visible`), exibindo formatos aceitos, seleção múltipla e estados de progresso, sucesso e erro por arquivo. Filas simuladas são identificadas explicitamente como demonstração.
+  - Fotos com 3 estados explícitos: carregando, sem foto cadastrada e miniatura clicável com modal de ampliação.
+  - **Notificação flutuante global:** erros de validação, falhas de operação, avisos, informações e confirmações de sucesso usam `alert-floating-toast`, também no login. Exiba no canto superior direito (24px das bordas; 12px em telas de até 600px), com fundo escuro, ícone de severidade e ação Fechar aviso. A notificação entra e sai deslizando pela direita.
+  - Preserve `aria-invalid="true"` e o destaque visual no campo. Listas de impedimentos, confirmações e motivos de bloqueio podem continuar nos detalhes da operação para consulta depois que a notificação fechar.
+- **Paginação (duas variantes):**
+  - **Total conhecido (`pagination-known-total`):** Exibe seletor de quantidade por página (`10`, `25`, `50`), `Página X de Y` com faixa de resultados e controles `Anterior` e `Próxima` (desabilitados nos extremos).
+  - **Apenas próxima página (`pagination-next-only`):** Quando o serviço informa apenas a página atual e se existe próxima, exibe `Página X`, seletor por página e controles `Anterior`/`Próxima` com estados desabilitados correspondentes.
+  - Em ambas, ações sobre a grade deixam explícito o alcance na página atual (`Baixar Excel da página`, `Aplicar aos selecionados nesta página`).
+- **Navegação superior (Lei de Fitts):**
+  - **Alvos amplos e baixa distância:** Gatilhos de categoria com altura mínima de `40px` (`min-h-[40px] px-4 py-2`), barra fixa no topo (`sticky top-0`) aproveitando a borda superior da janela e itens de submenu em largura total (`w-full min-h-[40px]`) abertos logo abaixo do gatilho (`mt-1.5`) para reduzir o deslocamento do ponteiro e erros de clique.
+  - Indicador deslizante (`#nav-slide-pill`) acompanha a subtela ativa. Abrir ou fechar um menu mantém o indicador na categoria da tela atual; ao escolher uma subtela no menu (ex.: `Pedidos & Embarques` em `Operações`), o indicador acompanha a seleção e permanece na categoria após fechar o menu. Inclui navegação por teclado (`Tab`, `Enter`/`Espaço`, `Escape`), `focus-visible` e respeito a `prefers-reduced-motion: reduce`.
+
+## Components
+
+No pacote exportado do Stitch, cada arquivo de componente é empacotado em sua pasta `component_<nome>/code.html` na raiz do pacote (correspondente aos arquivos-fonte em `components/`). Cada arquivo contém os componentes estilizados com os marcadores `<!-- COMPONENT: nome -->`, CSS e JavaScript necessários.
+
+- **Alert** → `component_alert/code.html` (fonte `components/alert.html`): `alert-info`, `alert-warning`, `alert-error`, `alert-floating-toast`, `alert-compact-list`
+- **Badge** → `component_badge/code.html` (fonte `components/badge.html`): `badge-status-success`, `badge-status-faturado`, `badge-status-danger`, `badge-status-warning`, `badge-numeric`, `badge-dot`
+- **Button** → `component_button/code.html` (fonte `components/button.html`): `button-primary`, `button-secondary`, `button-destructive`, `button-icon`, `button-with-icon`, `button-action-group`
+- **Card** → `component_card/code.html` (fonte `components/card.html`): `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`, `card-expandable`
+- **Input Field** → `component_input_field/code.html` (fonte `components/input-field.html`): `input-field-text`, `input-field-error`, `input-field-icon`, `input-field-decimal`, `select-catalog`, `supplier-lookup`
+- **Table** → `component_table/code.html` (fonte `components/table.html`): `table-standard`, `table-interactive`, `table-operational`
+- **Upload & Photos** → `component_upload_photos/code.html` (fonte `components/upload-photo.html`): `file-uploader`, `photo-loading`, `photo-empty`, `photo-zoom`
+- **Pagination** → `component_pagination/code.html` (fonte `components/pagination.html`): `pagination-known-total`, `pagination-next-only`
+- **Navigation** → `component_navigation/code.html` (fonte `components/navigation.html`): `top-nav-bar`
+- **Rich Text Editor** → `component_rich_text_editor/code.html` (fonte `components/rich-text-editor.html`): `rich-text-editor-empty`, `rich-text-editor-image-selected`, `rich-text-editor-table-insert`, `rich-text-editor-table-editing`, `rich-text-editor-demo`
+
+### Rich Text Editor (mensagem de e-mail)
+
+Editor do corpo/mensagem de e-mails enviados pelos portais. Padrão nascido no portal de análise de crédito e
+consolidado com tabela no portal de fluxo de caixa.
+
+- **Estrutura:** rótulo → barra (`role="toolbar"`) → faixa de ajuste opcional (imagem ou tabela, `role="group"`) →
+  área editável (`role="textbox"`, `aria-multiline="true"`) → dica. Barra, faixa e área unidas (cantos de 8px só nas
+  pontas).
+- **Barra:** N, I, S, • Lista, 1. Lista, ▦ Tabela, Anexar imagem; botões brancos com borda `#C5D2DD`, texto
+  `brand-navy`, 13px/700, **8px entre botões**.
+- **Área:** Arial 14px, `line-height: 1.6`, padding 18px, `min-height: 310px`, `max-height: 650px`, rolagem interna;
+  nunca `textarea` com redimensionamento livre. Placeholder por `::before` com o mesmo recuo do texto.
+- **Imagens:** PNG/JPG embutidas (colar, arrastar, botão); até 4, 1 MB cada, 2 MB no total; faixa verde
+  (`#EDF8F5`/`#B9DCD2`/`#245C52`): largura 120–720px (passo 20), mover, excluir, concluir.
+- **Tabela:** faixa `brand-soft` Inserir tabela (linhas 1–30, colunas 1–8, cabeçalho opcional); com o cursor numa
+  célula: + Linha abaixo, + Coluna à direita, Excluir linha, Excluir coluna, **Excluir tabela** (`danger`). Estilos
+  sempre em linha: tabela `border-collapse:collapse;width:100%`; célula
+  `border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top`; cabeçalho + `background-color:#edf3f8;text-align:left`.
+- **Erros:** `alert-floating-toast`, não inline.
+- **Backend obrigatório:** `sanitize-html` (lista fechada de tags, atributos e estilos); recusar imagem externa ou SVG
+  com mensagem clara; imagens como anexos `cid` no envio; `data:` só na prévia; prévia em `iframe` com `sandbox=""`;
+  tabela sem texto não conta como conteúdo; versão texto do e-mail sem tags.
+

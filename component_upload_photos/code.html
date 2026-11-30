@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload e Fotos — Enterprise B2B</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#214F78',
+        'brand-focus': '#35658F',
+        'brand-soft': '#EDF3F8',
+        'success': '#2E7252',
+        'success-bg': '#EFF8F3',
+        'warning': '#9A6700',
+        'warning-bg': '#FFF9E6',
+        'danger': '#8F2929',
+        'danger-bg': '#FFF3F3',
+        'danger-border': '#E6BCBC',
+        'border': '#DFE4E8',
+        'border-subtle': '#ECEFF2',
+        'text-muted': '#657282',
+        'light-primary': '#214F78',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#183E60',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172433',
+        'light-surface-variant': '#EEF2F5',
+        'light-on-surface-variant': '#636F7F',
+        'light-outline': '#DFE4E8',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#172433',
+        'dark-primary': '#8BB5DE',
+        'dark-on-primary': '#0A294A',
+        'dark-primary-hover': '#A6C8EA',
+        'dark-surface': '#1A232D',
+        'dark-on-surface': '#E4EAF0',
+        'dark-surface-variant': '#253240',
+        'dark-on-surface-variant': '#9AA9B8',
+        'dark-outline': '#3A4A5B',
+        'dark-background': '#10161D',
+        'dark-on-background': '#E4EAF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '200ms',
+        'modal-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12 border-b border-border pb-6">
+    <span class="text-label-sm uppercase tracking-wider text-brand-focus block mb-1">Component Kit · Enterprise</span>
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Upload e Fotos</h1>
+    <p class="text-body-md text-text-muted">
+      Seletor de arquivos com botão nativo acessível por teclado (clique, Enter ou Espaço), formatos aceitos, múltiplos envios, estados de progresso, sucesso e falha por arquivo, e estados de foto.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">file-uploader (Botão Nativo + Progresso, Sucesso e Erro)</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      O acionador é um &lt;button type=&#34;button&#34;&gt; nativo com foco visível que abre o input file oculto ao clicar ou pressionar Enter/Espaço. Filas simuladas são identificadas como demonstração.
+    </p>
+    <div class="p-6 bg-light-surface border border-border rounded-md flex flex-col gap-4">
+      <!-- COMPONENT: file-uploader -->
+      <div data-component-id="file-uploader" data-component-type="upload" data-component-variant="multi-file" class="flex flex-col gap-4">
+        <input id="kit-file-input" type="file" multiple accept=".pdf,.xml,.jpg,.jpeg,.png" class="sr-only" tabindex="-1">
+        <button type="button" id="kit-file-trigger" aria-controls="kit-file-queue" class="w-full flex flex-col items-center justify-center gap-2 p-6 bg-light-background border border-dashed border-brand-focus rounded-md cursor-pointer hover:bg-brand-soft/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus transition-colors text-center">
+          <span class="w-10 h-10 rounded-full bg-brand-soft text-brand-navy flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+          </span>
+          <span class="text-label-lg text-light-on-surface" data-design-text-token="label-lg">Selecionar arquivos para envio</span>
+          <span class="text-body-sm text-text-muted" data-design-text-token="body-sm">Clique, pressione Enter ou Espaço · Seleção múltipla · Aceitos: PDF, XML, JPG ou PNG (máx. 15 MB)</span>
+        </button>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-label-sm uppercase tracking-wider text-text-muted" data-design-text-token="label-sm">Fila de arquivos (demonstração)</span>
+        </div>
+
+        <ul id="kit-file-queue" class="flex flex-col gap-2" aria-label="Arquivos selecionados (demonstração)">
+          <li class="p-3 bg-light-surface border border-border rounded flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-brand-navy shrink-0" aria-hidden="true">description</span>
+                <span class="text-body-md font-medium text-light-on-surface truncate" data-design-text-token="body-md">BL_2026_0481_SANTOS.pdf</span>
+                <span class="text-body-sm text-text-muted tabular-nums shrink-0" data-design-text-token="body-sm">1,8 MB</span>
+              </div>
+              <span class="text-label-sm text-brand-focus tabular-nums shrink-0" data-design-text-token="label-sm">Enviando 68%</span>
+            </div>
+            <div class="w-full h-1.5 bg-light-surface-variant rounded-full overflow-hidden">
+              <div class="h-full bg-light-primary rounded-full w-2/3"></div>
+            </div>
+          </li>
+
+          <li class="p-3 bg-success-bg border border-success/30 rounded flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+              <span class="text-body-md font-medium text-light-on-surface truncate" data-design-text-token="body-md">FATURA_COMERCIAL_0481.pdf</span>
+              <span class="text-body-sm text-text-muted tabular-nums shrink-0" data-design-text-token="body-sm">940 KB</span>
+            </div>
+            <span class="text-label-sm text-success font-semibold shrink-0" data-design-text-token="label-sm">Concluído</span>
+          </li>
+
+          <li class="p-3 bg-danger-bg border border-danger-border rounded flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-danger shrink-0" aria-hidden="true">error</span>
+                <span class="text-body-md font-medium text-danger truncate" data-design-text-token="body-md">PACKING_LIST_SCAN.tiff</span>
+              </div>
+              <button type="button" class="px-2.5 py-1 bg-light-surface text-light-primary border border-border rounded text-label-sm hover:bg-danger hover:text-light-on-primary hover:border-danger focus-visible:outline focus-visible:outline-2 focus-visible:outline-danger transition-colors">
+                <span data-design-text-token="label-sm">Remover</span>
+              </button>
+            </div>
+            <span class="text-body-sm text-danger" data-design-text-token="body-sm">Formato não aceito. Envie apenas PDF, XML, JPG ou PNG.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">photo-states (Carregando, Sem Foto e Ampliação)</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Estados visuais padronizados para miniaturas de produtos ou documentos com suporte a ampliação em sobreposição.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-light-surface border border-border rounded-md">
+      <!-- COMPONENT: photo-loading -->
+      <div data-component-id="photo-loading" data-component-type="photo" data-component-variant="loading" class="flex flex-col items-center justify-center gap-2 p-4 bg-light-surface-variant border border-border rounded min-h-[10rem]">
+        <span class="material-symbols-outlined text-[24px] text-brand-focus animate-spin" aria-hidden="true">progress_activity</span>
+        <span class="text-body-sm text-light-on-surface font-medium" data-design-text-token="body-sm">Carregando foto...</span>
+      </div>
+
+      <!-- COMPONENT: photo-empty -->
+      <div data-component-id="photo-empty" data-component-type="photo" data-component-variant="empty" class="flex flex-col items-center justify-center gap-2 p-4 bg-light-background border border-border rounded min-h-[10rem]">
+        <span class="material-symbols-outlined text-[24px] text-text-muted" aria-hidden="true">image_not_supported</span>
+        <span class="text-body-sm text-text-muted" data-design-text-token="body-sm">Sem foto cadastrada</span>
+      </div>
+
+      <!-- COMPONENT: photo-zoom -->
+      <button type="button" data-component-id="photo-zoom" data-component-type="photo" data-component-variant="zoomable" aria-label="Ampliar foto do item" class="group relative flex flex-col items-center justify-center p-2 bg-light-surface border border-border rounded min-h-[10rem] hover:border-brand-focus focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus transition-colors overflow-hidden">
+        <img src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 96 96%27%3E%3Crect width=%2796%27 height=%2796%27 fill=%27%23EEF2F5%27/%3E%3Cpath d=%27M30 64l14-18 10 12 7-8 11 14z%27 fill=%27%239AA9B8%27/%3E%3Ccircle cx=%2738%27 cy=%2736%27 r=%276%27 fill=%27%239AA9B8%27/%3E%3C/svg%3E" alt="Foto do produto de exemplo" class="w-28 h-28 object-cover rounded-sm">
+        <span class="mt-2 inline-flex items-center gap-1 text-label-sm text-brand-focus" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">zoom_in</span>
+          <span>Ampliar foto</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('kit-file-trigger');
+      const input = document.getElementById('kit-file-input');
+      const queue = document.getElementById('kit-file-queue');
+
+      if (btn && input) {
+        btn.addEventListener('click', () => input.click());
+        input.addEventListener('change', () => {
+          if (!queue || !input.files || !input.files.length) return;
+          Array.from(input.files).forEach((file) => {
+            const li = document.createElement('li');
+            li.className = 'p-3 bg-success-bg border border-success/30 rounded flex items-center justify-between gap-3';
+            li.innerHTML =
+              '<div class="flex items-center gap-2.5 min-w-0">' +
+              '<span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>' +
+              '<span class="text-body-md font-medium text-light-on-surface truncate"></span>' +
+              '</div>' +
+              '<span class="text-label-sm text-success font-semibold shrink-0">Selecionado</span>';
+            li.querySelector('.truncate').textContent = file.name;
+            queue.prepend(li);
+          });
+        });
+      }
+
+      if (queue) {
+        queue.addEventListener('click', (e) => {
+          const removeBtn = e.target.closest('button');
+          if (removeBtn) {
+            const row = removeBtn.closest('li');
+            if (row) row.remove();
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

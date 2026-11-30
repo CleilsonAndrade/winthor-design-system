@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rich Text Editor — Enterprise B2B</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#214F78',
+        'brand-focus': '#35658F',
+        'brand-soft': '#EDF3F8',
+        'success': '#2E7252',
+        'success-bg': '#EFF8F3',
+        'warning': '#9A6700',
+        'warning-bg': '#FFF9E6',
+        'danger': '#8F2929',
+        'danger-bg': '#FFF3F3',
+        'danger-border': '#E6BCBC',
+        'border': '#DFE4E8',
+        'border-subtle': '#ECEFF2',
+        'text-muted': '#657282',
+        'light-primary': '#214F78',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#183E60',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172433',
+        'light-surface-variant': '#EEF2F5',
+        'light-on-surface-variant': '#636F7F',
+        'light-outline': '#DFE4E8',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#172433',
+        'dark-primary': '#8BB5DE',
+        'dark-on-primary': '#0A294A',
+        'dark-primary-hover': '#A6C8EA',
+        'dark-surface': '#1A232D',
+        'dark-on-surface': '#E4EAF0',
+        'dark-surface-variant': '#253240',
+        'dark-on-surface-variant': '#9AA9B8',
+        'dark-outline': '#3A4A5B',
+        'dark-background': '#10161D',
+        'dark-on-background': '#E4EAF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '200ms',
+        'modal-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12 border-b border-border pb-6">
+    <span class="text-label-sm uppercase tracking-wider text-brand-focus block mb-1">Component Kit · Enterprise</span>
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Rich Text Editor (Mensagem de e-mail)</h1>
+    <p class="text-body-md text-text-muted">
+      Editor do corpo ou da mensagem de e-mails enviados pelos portais: negrito, itálico, sublinhado, listas, tabela e imagens
+      embutidas. Barra, faixas de ajuste e área de texto formam um bloco único. O HTML gerado é sempre limpo de novo no backend.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">Regras do componente</h2>
+    <ul class="list-disc pl-5 text-body-sm text-light-on-surface space-y-1">
+      <li><strong>Estrutura:</strong> rótulo → barra (<code>role="toolbar"</code>) → faixa de ajuste opcional (imagem ou tabela, <code>role="group"</code>) → área editável (<code>role="textbox"</code>, <code>aria-multiline="true"</code>) → dica. Sem espaço entre barra, faixa e área (cantos de 8px só nas pontas).</li>
+      <li><strong>Altura:</strong> <code>min-height: 310px</code> e <code>max-height: 650px</code>, rolagem interna. Nunca <code>textarea</code> com redimensionamento livre.</li>
+      <li><strong>Placeholder:</strong> <code>::before</code> com o mesmo recuo do texto (padding 18px), nunca colado no topo.</li>
+      <li><strong>Espaçamento:</strong> 8px entre botões da barra; 10px nas faixas de ajuste.</li>
+      <li><strong>Imagens:</strong> PNG/JPG embutidas (colar, arrastar ou “Anexar imagem”), até 4, 1 MB cada, 2 MB no total; faixa verde: largura 120–720px (passo 20), mover, excluir, concluir.</li>
+      <li><strong>Tabela:</strong> faixa azul suave “Inserir tabela” (linhas 1–30, colunas 1–8, cabeçalho opcional); com o cursor numa célula: + Linha abaixo, + Coluna à direita, Excluir linha, Excluir coluna, Excluir tabela. Estilos em linha: tabela <code>border-collapse:collapse;width:100%</code>; célula <code>border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top</code>; cabeçalho + <code>background-color:#edf3f8;text-align:left</code>.</li>
+      <li><strong>Erros</strong> de imagem ou tabela: <code>alert-floating-toast</code>, não inline.</li>
+      <li><strong>Backend:</strong> <code>sanitize-html</code> com lista fechada de tags, atributos e estilos; recusar imagem externa ou SVG com mensagem clara; imagens como anexos <code>cid</code> no envio e <code>data:</code> só na prévia; prévia em <code>iframe</code> com <code>sandbox=""</code>.</li>
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">empty (Vazio com placeholder)</h2>
+    <p class="text-body-sm text-text-muted mb-6">Estado inicial: placeholder com o mesmo recuo do texto.</p>
+    <!-- COMPONENT: rich-text-editor-empty -->
+    <div data-component-id="rich-text-editor-empty" data-component-type="rich-text-editor" data-component-variant="empty" class="flex flex-col">
+      <span class="text-label-md text-light-on-surface mb-1.5">Mensagem</span>
+      <div role="toolbar" aria-label="Formatação da mensagem" class="flex flex-wrap items-center gap-2 p-2.5 bg-light-surface-variant border border-border border-b-0 rounded-t-[8px]">
+        <button type="button" title="Negrito" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold"><b>N</b></button>
+        <button type="button" title="Itálico" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold"><i>I</i></button>
+        <button type="button" title="Sublinhado" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold"><u>S</u></button>
+        <button type="button" title="Lista" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold">• Lista</button>
+        <button type="button" title="Lista numerada" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold">1. Lista</button>
+        <button type="button" title="Inserir tabela" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold">▦ Tabela</button>
+        <button type="button" title="Anexar imagem PNG ou JPG (até 1 MB cada)" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold">Anexar imagem</button>
+      </div>
+      <div role="textbox" aria-multiline="true" aria-label="Mensagem" class="min-h-[310px] max-h-[650px] overflow-auto p-[18px] bg-light-surface border border-border rounded-b-[8px] text-[14px] leading-[1.6] font-[Arial,Helvetica,sans-serif] text-text-muted">
+        Opcional: texto no início do e-mail. Cole imagens com Ctrl+V ou use “Anexar imagem”.
+      </div>
+      <p class="mt-2 text-[11px] text-text-muted">Até 4 imagens PNG/JPG (1 MB por imagem; 2 MB no total). Tabelas até 30 linhas e 8 colunas. Atualize a prévia depois de editar.</p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">image-selected (Imagem selecionada)</h2>
+    <p class="text-body-sm text-text-muted mb-6">Faixa verde de ajuste, unida à barra e à área.</p>
+    <!-- COMPONENT: rich-text-editor-image-selected -->
+    <div data-component-id="rich-text-editor-image-selected" data-component-type="rich-text-editor" data-component-variant="image-selected" class="flex flex-col">
+      <div role="group" aria-label="Ajustar imagem" class="flex flex-wrap items-center gap-2.5 px-3 py-2.5 bg-[#edf8f5] border border-[#b9dcd2] border-b-0 rounded-t-[8px] text-[#245c52] text-[12px]">
+        <label for="ds-image-width" class="font-bold">Largura da imagem selecionada</label>
+        <input id="ds-image-width" type="range" min="120" max="720" step="20" value="400" class="flex-1 min-w-[100px] max-w-[240px]">
+        <output class="min-w-[52px] tabular-nums">400 px</output>
+        <button type="button" class="px-2.5 py-1.5 bg-white border border-[#b9dcd2] rounded-sm font-semibold">Mover acima</button>
+        <button type="button" class="px-2.5 py-1.5 bg-white border border-[#b9dcd2] rounded-sm font-semibold">Mover abaixo</button>
+        <button type="button" class="px-2.5 py-1.5 bg-white border border-[#b9dcd2] rounded-sm font-semibold">Excluir imagem</button>
+        <button type="button" class="px-2.5 py-1.5 bg-white border border-[#b9dcd2] rounded-sm font-semibold">Concluir ajuste</button>
+      </div>
+      <div class="min-h-[160px] p-[18px] bg-light-surface border border-brand-focus rounded-b-[8px] text-[14px] leading-[1.6]">
+        <p>Bom dia, segue o <b>fluxo da semana</b>.</p>
+        <div class="mt-3 w-[400px] max-w-full h-[90px] rounded-sm bg-brand-soft border-l-[6px] border-brand-navy flex items-center px-5 text-brand-navy font-bold">Imagem embutida (exemplo)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">table-insert &amp; table-editing (Tabela)</h2>
+    <p class="text-body-sm text-text-muted mb-6">Faixa azul suave para inserir; com o cursor numa célula, faixa de ajuste com ação destrutiva em vermelho.</p>
+    <div class="grid gap-8">
+      <!-- COMPONENT: rich-text-editor-table-insert -->
+      <div data-component-id="rich-text-editor-table-insert" data-component-type="rich-text-editor" data-component-variant="table-insert" role="group" aria-label="Inserir tabela" class="flex flex-wrap items-center gap-x-2.5 gap-y-2 px-3 py-2.5 bg-brand-soft border border-border rounded-[8px] text-brand-navy text-[12px]">
+        <label for="ds-rows" class="font-bold">Linhas</label>
+        <input id="ds-rows" type="number" min="1" max="30" value="3" class="w-16 h-8 px-2 border border-border rounded-sm bg-light-surface text-light-on-surface">
+        <label for="ds-cols" class="font-bold">Colunas</label>
+        <input id="ds-cols" type="number" min="1" max="8" value="3" class="w-16 h-8 px-2 border border-border rounded-sm bg-light-surface text-light-on-surface">
+        <label class="inline-flex items-center gap-1.5 font-semibold"><input type="checkbox" checked> Primeira linha como cabeçalho</label>
+        <button type="button" class="px-2.5 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-sm font-semibold">Inserir tabela</button>
+        <button type="button" class="px-2.5 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-sm font-semibold">Cancelar</button>
+      </div>
+
+      <!-- COMPONENT: rich-text-editor-table-editing -->
+      <div data-component-id="rich-text-editor-table-editing" data-component-type="rich-text-editor" data-component-variant="table-editing" class="flex flex-col">
+        <div role="group" aria-label="Ajustar tabela" class="flex flex-wrap items-center gap-x-2.5 gap-y-2 px-3 py-2.5 bg-brand-soft border border-border border-b-0 rounded-t-[8px] text-brand-navy text-[12px]">
+          <span class="font-bold">Tabela</span>
+          <button type="button" class="px-2.5 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-sm font-semibold">+ Linha abaixo</button>
+          <button type="button" class="px-2.5 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-sm font-semibold">+ Coluna à direita</button>
+          <button type="button" class="px-2.5 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-sm font-semibold">Excluir linha</button>
+          <button type="button" class="px-2.5 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-sm font-semibold">Excluir coluna</button>
+          <button type="button" class="px-2.5 py-1.5 bg-light-surface border border-danger-border text-danger rounded-sm font-semibold">Excluir tabela</button>
+        </div>
+        <div class="p-[18px] bg-light-surface border border-brand-focus rounded-b-[8px] text-[14px] leading-[1.6] font-[Arial,Helvetica,sans-serif]">
+          <p>Resumo da semana:</p>
+          <table style="border-collapse:collapse;width:100%" class="my-2">
+            <thead><tr><th style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top;background-color:#edf3f8;text-align:left">Banco</th><th style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top;background-color:#edf3f8;text-align:left">Agência</th><th style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top;background-color:#edf3f8;text-align:left">Saldo final</th></tr></thead>
+            <tbody>
+              <tr><td style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top">341</td><td style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top">0001</td><td style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top;outline:2px solid #35658F;outline-offset:-2px">R$ 37.770,47</td></tr>
+              <tr><td style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top">422</td><td style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top">0002</td><td style="border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top">R$ 22.537.301,44</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">Demonstração funcional</h2>
+    <p class="text-body-sm text-text-muted mb-6">Barra com formatação e inserção de tabela 3×3 com cabeçalho (sem imagens nem envio).</p>
+    <!-- COMPONENT: rich-text-editor-demo -->
+    <div data-component-id="rich-text-editor-demo" data-component-type="rich-text-editor" data-component-variant="demo" class="flex flex-col">
+      <div role="toolbar" aria-label="Formatação da mensagem" class="flex flex-wrap items-center gap-2 p-2.5 bg-light-surface-variant border border-border border-b-0 rounded-t-[8px]">
+        <button type="button" data-cmd="bold" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold"><b>N</b></button>
+        <button type="button" data-cmd="italic" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold"><i>I</i></button>
+        <button type="button" data-cmd="underline" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold"><u>S</u></button>
+        <button type="button" data-cmd="insertUnorderedList" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold">• Lista</button>
+        <button type="button" data-cmd="insertOrderedList" class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold">1. Lista</button>
+        <button type="button" data-table class="px-3 py-1.5 bg-light-surface border border-[#c5d2dd] rounded-[5px] text-brand-navy text-[13px] font-bold">▦ Tabela</button>
+      </div>
+      <div id="ds-editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensagem (demonstração)" data-placeholder="Digite aqui para testar a formatação." class="ds-editor min-h-[310px] max-h-[650px] overflow-auto p-[18px] bg-light-surface border border-border rounded-b-[8px] text-[14px] leading-[1.6] font-[Arial,Helvetica,sans-serif] focus:outline-none focus:border-brand-focus"></div>
+    </div>
+  </section>
+
+  <style>
+    .ds-editor:empty::before { content: attr(data-placeholder); color: #657282; pointer-events: none; }
+  </style>
+  <script>
+    (function () {
+      const editor = document.getElementById('ds-editor');
+      const cell = 'border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top';
+      document.querySelectorAll('[data-component-id="rich-text-editor-demo"] button').forEach((button) => {
+        button.addEventListener('mousedown', (e) => e.preventDefault());
+        button.addEventListener('click', () => {
+          editor.focus();
+          if (button.dataset.cmd) { document.execCommand(button.dataset.cmd, false); return; }
+          const head = '<tr>' + ['Coluna 1', 'Coluna 2', 'Coluna 3'].map((t) => `<th style="${cell};background-color:#edf3f8;text-align:left">${t}</th>`).join('') + '</tr>';
+          const row = '<tr>' + `<td style="${cell}"><br></td>`.repeat(3) + '</tr>';
+          document.execCommand('insertHTML', false, `<table style="border-collapse:collapse;width:100%"><thead>${head}</thead><tbody>${row}${row}</tbody></table><p><br></p>`);
+        });
+      });
+    })();
+  </script>
+</body></html>

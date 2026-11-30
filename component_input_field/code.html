@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Enterprise B2B</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#214F78',
+        'brand-focus': '#35658F',
+        'brand-soft': '#EDF3F8',
+        'success': '#2E7252',
+        'success-bg': '#EFF8F3',
+        'warning': '#9A6700',
+        'warning-bg': '#FFF9E6',
+        'danger': '#8F2929',
+        'danger-bg': '#FFF3F3',
+        'danger-border': '#E6BCBC',
+        'border': '#DFE4E8',
+        'border-subtle': '#ECEFF2',
+        'text-muted': '#657282',
+        'light-primary': '#214F78',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#183E60',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172433',
+        'light-surface-variant': '#EEF2F5',
+        'light-on-surface-variant': '#636F7F',
+        'light-outline': '#DFE4E8',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#172433',
+        'dark-primary': '#8BB5DE',
+        'dark-on-primary': '#0A294A',
+        'dark-primary-hover': '#A6C8EA',
+        'dark-surface': '#1A232D',
+        'dark-on-surface': '#E4EAF0',
+        'dark-surface-variant': '#253240',
+        'dark-on-surface-variant': '#9AA9B8',
+        'dark-outline': '#3A4A5B',
+        'dark-background': '#10161D',
+        'dark-on-background': '#E4EAF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '200ms',
+        'modal-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12 border-b border-border pb-6">
+    <span class="text-label-sm uppercase tracking-wider text-brand-focus block mb-1">Component Kit · Enterprise</span>
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Input Field</h1>
+    <p class="text-body-md text-text-muted">
+      Campos de busca, entrada numérica de quantidade, códigos de produtos e parâmetros de filtros.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">text</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Campo de entrada textual padrão com label, placeholder claro e suporte a mensagem de orientação.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-light-surface border border-border rounded-md">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+        <span class="text-label-md text-light-on-surface font-semibold" data-design-text-token="label-md">Produto / Código de fábrica</span>
+        <input type="text" placeholder="Ex.: 11608 ou SKU" aria-describedby="input-field-text-hint" class="h-10 px-3.5 bg-light-surface border border-border rounded text-body-md text-light-on-surface placeholder:text-text-muted focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors">
+        <span id="input-field-text-hint" class="text-body-sm text-text-muted" data-design-text-token="body-sm">Pesquise pelo código interno do item ou descrição comercial.</span>
+      </label>
+
+      <!-- COMPONENT: input-field-error -->
+      <label data-component-id="input-field-error" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+        <span class="text-label-md text-light-on-surface font-semibold" data-design-text-token="label-md">Número do pedido *</span>
+        <input type="text" value="ABC-999" aria-invalid="true" aria-describedby="input-field-error-msg" class="h-10 px-3.5 bg-danger-bg border border-danger-border rounded text-body-md text-danger focus:border-danger focus:ring-1 focus:ring-danger transition-colors">
+        <span id="input-field-error-msg" class="text-body-sm text-danger font-medium" data-design-text-token="body-sm">Número de pedido inválido. Digite apenas dígitos numéricos.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">with-icon (Busca Integrada)</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Entrada com ícone incorporado e botão de ação anexo para pesquisa de clientes e catálogo.
+    </p>
+    <div class="grid gap-6 p-6 bg-light-surface border border-border rounded-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+        <span class="text-label-md text-light-on-surface font-semibold" data-design-text-token="label-md">Cliente Pai / Rede</span>
+        <div class="relative flex items-center">
+          <span class="absolute left-3 text-text-muted material-symbols-outlined text-[18px]" aria-hidden="true">domain</span>
+          <input type="text" placeholder="Buscar por nome ou código principal" class="w-full h-10 pl-9 pr-3.5 bg-light-surface border border-border rounded text-body-md text-light-on-surface placeholder:text-text-muted focus:border-brand-focus focus:ring-1 focus:ring-brand-focus">
+        </div>
+        <span class="text-body-sm text-text-muted" data-design-text-token="body-sm">Pressione enter ou clique no botão de consulta ao lado.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">decimal / numeric (Sem setas nativas)</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Campos numéricos ou decimais com setas ocultas para entrada limpa de valores e quantidades.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-light-surface border border-border rounded-md">
+      <!-- COMPONENT: input-field-decimal -->
+      <label data-component-id="input-field-decimal" data-component-type="input-field" data-component-variant="decimal" class="flex flex-col gap-1.5">
+        <span class="text-label-md text-light-on-surface font-semibold" data-design-text-token="label-md">Valor mínimo do pedido (R$)</span>
+        <input type="number" step="0.01" placeholder="0,00" class="h-10 px-3.5 bg-light-surface border border-border rounded text-body-md tabular-nums text-light-on-surface placeholder:text-text-muted focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors">
+        <span class="text-body-sm text-text-muted" data-design-text-token="body-sm">Campo numérico sem setas de incremento.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">catalog-select &amp; supplier-lookup (Filtros e Busca de Cadastro)</h2>
+    <p class="text-body-sm text-text-muted mb-6">
+      Listas para campos de catálogo (Filial, Porto, Pedido) com opções abrangentes e busca de fornecedor exibindo resultados selecionáveis logo abaixo.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-6 bg-light-surface border border-border rounded-md">
+      <!-- COMPONENT: select-catalog -->
+      <label data-component-id="select-catalog" data-component-type="select" data-component-variant="catalog" class="flex flex-col gap-1.5">
+        <span class="text-label-md text-light-on-surface font-semibold" data-design-text-token="label-md">Filial de entrada</span>
+        <select class="h-10 px-3.5 bg-light-surface border border-border rounded text-body-md text-light-on-surface focus:border-brand-focus focus:ring-1 focus:ring-brand-focus">
+          <option value>Todas as filiais</option>
+          <option value="01" selected>01 — Matriz Santos (SP)</option>
+          <option value="02">02 — Filial Itajaí (SC)</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="text-label-md text-light-on-surface font-semibold" data-design-text-token="label-md">Pedido de compra</span>
+        <select class="h-10 px-3.5 bg-light-surface border border-border rounded text-body-md text-light-on-surface focus:border-brand-focus focus:ring-1 focus:ring-brand-focus">
+          <option value selected>Qualquer pedido</option>
+          <option value="20260481">Pedido #20260481</option>
+          <option value="20260495">Pedido #20260495</option>
+        </select>
+      </label>
+
+      <!-- COMPONENT: supplier-lookup -->
+      <div data-component-id="supplier-lookup" data-component-type="input-field" data-component-variant="lookup" class="md:col-span-2 flex flex-col gap-2">
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-md text-light-on-surface font-semibold" data-design-text-token="label-md">Fornecedor</span>
+          <input type="text" placeholder="Código ou nome" class="h-10 px-3.5 bg-light-surface border border-border rounded text-body-md text-light-on-surface placeholder:text-text-muted focus:border-brand-focus focus:ring-1 focus:ring-brand-focus">
+        </label>
+        <div class="flex flex-col gap-1.5 p-2 bg-light-background border border-border-subtle rounded">
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded bg-brand-soft border border-brand-focus text-left">
+            <span class="text-body-sm font-semibold text-brand-navy" data-design-text-token="body-sm">4012 — Ningbo Horizon Industrial Co.</span>
+            <span class="text-label-sm text-brand-navy" data-design-text-token="label-sm">Selecionado</span>
+          </button>
+          <button type="button" class="flex items-center justify-between px-3 py-2 rounded bg-light-surface border border-border hover:border-brand-focus text-left">
+            <span class="text-body-sm text-light-on-surface" data-design-text-token="body-sm">0000 — Todos os fornecedores</span>
+            <span class="text-label-sm text-text-muted" data-design-text-token="label-sm">Selecionar</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const lookup = document.querySelector('[data-component-id="supplier-lookup"]');
+      if (!lookup) return;
+      const items = lookup.querySelectorAll('button[type="button"]');
+      items.forEach((item) => {
+        item.addEventListener('click', () => {
+          items.forEach((other) => {
+            const isSelected = other === item;
+            other.classList.toggle('bg-brand-soft', isSelected);
+            other.classList.toggle('border-brand-focus', isSelected);
+            other.classList.toggle('bg-light-surface', !isSelected);
+            other.classList.toggle('border-border', !isSelected);
+            const spans = other.querySelectorAll('span');
+            if (spans[0]) {
+              spans[0].classList.toggle('font-semibold', isSelected);
+              spans[0].classList.toggle('text-brand-navy', isSelected);
+              spans[0].classList.toggle('text-light-on-surface', !isSelected);
+            }
+            if (spans[1]) {
+              spans[1].textContent = isSelected ? 'Selecionado' : 'Selecionar';
+              spans[1].classList.toggle('text-brand-navy', isSelected);
+              spans[1].classList.toggle('text-text-muted', !isSelected);
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

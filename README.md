@@ -13,16 +13,35 @@ Versionado por tags (`vMAIOR.MENOR.CORREÇÃO`), com histórico em [CHANGELOG.md
 | [componentes_angular_kit_completo.md](componentes_angular_kit_completo.md) | Demais componentes em Angular. |
 | `component_<nome>/code.html` | Protótipo HTML de cada componente (alert, badge, button, card, input_field, navigation, pagination, rich_text_editor, table, upload_photos). |
 | `login/code.html` | Protótipo da tela de login padrão. |
+| `styles/enterprise-b2b.scss` | Implementação em SCSS: tokens (`:root`), base (fonte-raiz 16px, campos, ícones) e classes `eb-*`. É o único conteúdo instalado nas aplicações. |
+| `package.json` | Permite instalar os estilos por versão. |
 
 Telas de aplicações específicas (portal comercial, portal de importação etc.) não ficam aqui: pertencem ao repositório
 de cada aplicação.
 
+## Como usar os estilos numa aplicação Angular
+
+1. Instalar a versão desejada:
+   ```bash
+   npm install github:CleilsonAndrade/winthor-design-system#v1.1.0
+   ```
+2. No `src/styles.scss` da aplicação, trocar a cópia local dos tokens e classes `eb-*` por:
+   ```scss
+   @use 'winthor-design-system/styles/enterprise-b2b';
+   ```
+   Estilos específicos da aplicação continuam no próprio `styles.scss`, abaixo dessa linha.
+3. Manter no `index.html` as fontes Inter e Material Symbols Outlined (o pacote não as carrega).
+
+Como o repositório é privado, quem instala precisa ter acesso de leitura a ele. No GitHub Actions da aplicação, o
+`GITHUB_TOKEN` padrão não lê outro repositório privado: configure um token ou deploy key somente leitura antes de
+adotar o pacote numa aplicação com CI.
+
 ## Como versionar uma mudança
 
 1. Branch temporária neste repositório.
-2. Alterar juntos a regra (`.md`) e o protótipo (`code.html`) afetados.
+2. Alterar juntos a regra (`.md`), o protótipo (`code.html`) e os estilos (`styles/`) afetados.
 3. Conferir o protótipo no navegador.
-4. Promover para `master`, registrar no `CHANGELOG.md` e criar a tag:
+4. Atualizar `version` no `package.json`, promover para `master`, registrar no `CHANGELOG.md` e criar a tag:
    - **correção** (`1.0.1`): ajuste sem mudança visual intencional;
    - **menor** (`1.1.0`): componente ou regra nova, nada existente muda;
    - **maior** (`2.0.0`): muda algo que as aplicações já usam (posição, tamanho, classe, fonte-raiz).

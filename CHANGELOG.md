@@ -1,5 +1,19 @@
 # Changelog — WinThor Design System
 
+## [1.1.0] — 2026-11-30
+
+### Adicionado
+- `styles/enterprise-b2b.scss`: tokens, base e classes `eb-*`, copiados do `src/styles.scss` do
+  `winthor-cash-flow-web` (commit `64a19a1`), implementação de referência da v1.0.0.
+- `package.json` para instalar os estilos por versão (`npm install github:CleilsonAndrade/winthor-design-system#v1.1.0`);
+  o pacote instalado contém só `styles/`, `README.md` e `package.json`.
+
+### Validação
+- Pacote gerado com `npm pack`, instalado num projeto de teste e compilado com Sass 1.97.3 via
+  `@use 'winthor-design-system/styles/enterprise-b2b'`: CSS idêntico, byte a byte, ao do Fluxo de Caixa.
+
+Nenhuma regra ou protótipo da v1.0.0 mudou.
+
 ## [1.0.0] — 2026-11-30
 
 Primeira versão versionada, a partir do pacote exportado do Stitch e dos ajustes homologados no login do Portal de

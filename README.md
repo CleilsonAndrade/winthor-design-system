@@ -32,9 +32,9 @@ de cada aplicação.
    Estilos específicos da aplicação continuam no próprio `styles.scss`, abaixo dessa linha.
 3. Manter no `index.html` as fontes Inter e Material Symbols Outlined (o pacote não as carrega).
 
-Como o repositório é privado, quem instala precisa ter acesso de leitura a ele. No GitHub Actions da aplicação, o
-`GITHUB_TOKEN` padrão não lê outro repositório privado: configure um token ou deploy key somente leitura antes de
-adotar o pacote numa aplicação com CI.
+O repositório é público: a instalação funciona no ambiente local e no GitHub Actions das aplicações sem token
+adicional. Por isso, nunca inclua aqui nomes de empresa, fotos reais, dados de cadastro, credenciais ou caminhos
+internos; use apenas dados fictícios.
 
 ## Como versionar uma mudança
 

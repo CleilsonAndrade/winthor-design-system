@@ -16,7 +16,7 @@ A paleta é fundamentada no azul corporativo clássico (`#214F78`), com azul foc
 - **Primary:** Azul institucional confiante, utilizado em cabeçalhos de ação principal, botões de submissão e ênfase de fluxo.
 - **Focus / Accent:** Azul intermediário técnico para bordas ativas, tags, seleções e foco de navegação.
 - **Surface / Background:** Fundo cinza frio corporativo com cards brancos de contorno sutil, eliminando reflexos e cansaço em jornadas longas.
-- **Semantic:** Verde para aprovação e valores liberados, vermelho para rejeição ou divergência tributária, e amarelo/âmbar para avisos indicativos que não impedem envio.
+- **Semantic:** Verde para aprovação e valores liberados, vermelho para rejeição ou divergência tributária, e amarelo/âmbar para avisos indicativos que não impedem envio. No **Dark Mode**, superfícies ou badges semânticos claros devem sempre receber texto escuro (ex.: `#10161D`), nunca branco, garantindo contraste mínimo WCAG AA (4,5:1).
 
 ```yaml
 colors:
@@ -270,6 +270,15 @@ A comunicação do sistema deve ser clara, direta e voltada ao negócio, sem exp
 - **Navegação superior (Lei de Fitts):**
   - **Alvos amplos e baixa distância:** Gatilhos de categoria com altura mínima de `40px` (`min-h-[40px] px-4 py-2`), barra fixa no topo (`sticky top-0`) aproveitando a borda superior da janela e itens de submenu em largura total (`w-full min-h-[40px]`) abertos logo abaixo do gatilho (`mt-1.5`) para reduzir o deslocamento do ponteiro e erros de clique.
   - Indicador deslizante (`#nav-slide-pill`) acompanha a subtela ativa. Abrir ou fechar um menu mantém o indicador na categoria da tela atual; ao escolher uma subtela no menu (ex.: `Pedidos & Embarques` em `Operações`), o indicador acompanha a seleção e permanece na categoria após fechar o menu. Inclui navegação por teclado (`Tab`, `Enter`/`Espaço`, `Escape`), `focus-visible` e respeito a `prefers-reduced-motion: reduce`.
+  - **Triângulo seguro (Safe Triangle):** Em menus e painéis com submenus abertos por ponteiro, manter tolerância de `~300ms` enquanto o cursor se desloca na diagonal dentro do triângulo formado entre a posição anterior e os cantos do submenu, evitando fechamento acidental.
+- **Carregamento (Skeleton vs. Spinner):**
+  - Respostas abaixo de `1s`: não exibir indicador para evitar piscar a interface.
+  - Layout conhecido antes da resposta (tabelas, cards de pedido, listas): usar **Skeleton** (`loading-skeleton-table`, `loading-skeleton-card`) com blocos no formato do conteúdo.
+  - Layout dinâmico ou dependente dos dados (abas cujo conteúdo muda conforme retorno): usar **Spinner** (`loading-spinner`).
+- **Hierarquia de KPI e totalizadores:** Em cards de resumo e faturamento, o indicador principal recebe destaque (`headline-lg` com `tabular-nums`) e o complemento ou meta fica menor logo abaixo (`body-sm` ou `body-md` em `text-text-muted`) — nunca dois números do mesmo peso competindo.
+- **Peso entre ações de formulário:** Em formulários internos, a ação principal (`Salvar`, `Confirmar`, `Emitir pedido`) é preenchida e dominante (`button-primary`), enquanto `Cancelar` ou `Voltar` fica ao lado com menor destaque (`button-secondary` vazado). Mantém-se intacta a regra homologada de `Entrar`, `Sair`, `Remover` e `Excluir` (hover vermelho).
+- **Filtros por seletor de modo (Lei de Jakob):** Quando uma consulta aceita critérios mutuamente exclusivos (ex.: `Nome`, `Código`, `CNPJ`, `Código de barras`), usar um seletor de modo (`filter-mode-selector`) que exibe apenas o campo ativo, evitando dois campos que se travam mutuamente.
+- **Formulários e Checkboxes (WCAG 2.2):** Rótulos fixos sempre acima do campo; placeholder apenas para exemplo de formato (`DD/MM/AAAA`, `00.000.000/0000-00`) nos formulários internos (mantendo `Usuário` e `Senha` no login). Checkboxes (`checkbox-accessible`) ficam à esquerda do texto, alinhados à **primeira linha** quando o texto quebra, com área clicável mínima de `24×24 px` e rótulo clicável.
 
 ## Components
 
@@ -277,14 +286,15 @@ No pacote exportado do Stitch, cada arquivo de componente é empacotado em sua p
 
 - **Alert** → `component_alert/code.html` (fonte `components/alert.html`): `alert-info`, `alert-warning`, `alert-error`, `alert-floating-toast`, `alert-compact-list`
 - **Badge** → `component_badge/code.html` (fonte `components/badge.html`): `badge-status-success`, `badge-status-faturado`, `badge-status-danger`, `badge-status-warning`, `badge-numeric`, `badge-dot`
-- **Button** → `component_button/code.html` (fonte `components/button.html`): `button-primary`, `button-secondary`, `button-destructive`, `button-icon`, `button-with-icon`, `button-action-group`
-- **Card** → `component_card/code.html` (fonte `components/card.html`): `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`, `card-expandable`
-- **Input Field** → `component_input_field/code.html` (fonte `components/input-field.html`): `input-field-text`, `input-field-error`, `input-field-icon`, `input-field-decimal`, `select-catalog`, `supplier-lookup`
+- **Button** → `component_button/code.html` (fonte `components/button.html`): `button-primary`, `button-secondary`, `button-destructive`, `button-icon`, `button-with-icon`, `button-action-group`, `button-form-pair`
+- **Card** → `component_card/code.html` (fonte `components/card.html`): `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`, `card-expandable`, `card-kpi`
+- **Input Field** → `component_input_field/code.html` (fonte `components/input-field.html`): `input-field-text`, `input-field-error`, `input-field-icon`, `input-field-decimal`, `select-catalog`, `supplier-lookup`, `filter-mode-selector`, `checkbox-accessible`
 - **Table** → `component_table/code.html` (fonte `components/table.html`): `table-standard`, `table-interactive`, `table-operational`
 - **Upload & Photos** → `component_upload_photos/code.html` (fonte `components/upload-photo.html`): `file-uploader`, `photo-loading`, `photo-empty`, `photo-zoom`
 - **Pagination** → `component_pagination/code.html` (fonte `components/pagination.html`): `pagination-known-total`, `pagination-next-only`
 - **Navigation** → `component_navigation/code.html` (fonte `components/navigation.html`): `top-nav-bar`
 - **Rich Text Editor** → `component_rich_text_editor/code.html` (fonte `components/rich-text-editor.html`): `rich-text-editor-empty`, `rich-text-editor-image-selected`, `rich-text-editor-table-insert`, `rich-text-editor-table-editing`, `rich-text-editor-demo`
+- **Loading** → `component_loading/code.html` (fonte `components/loading.html`): `loading-skeleton-table`, `loading-skeleton-card`, `loading-spinner`
 
 ### Rich Text Editor (mensagem de e-mail)
 
@@ -309,3 +319,55 @@ consolidado com tabela no portal de fluxo de caixa.
   com mensagem clara; imagens como anexos `cid` no envio; `data:` só na prévia; prévia em `iframe` com `sandbox=""`;
   tabela sem texto não conta como conteúdo; versão texto do e-mail sem tags.
 
+
+
+## Contratos de implementação — v1.2.0
+
+Os nomes de catálogo do Stitch (`data-component-id`) não são classes CSS.
+O pacote distribui SCSS; exemplos Angular e protótipos não são uma biblioteca compilada.
+
+| Identificador / regra | Classes reais / comportamento |
+|---|---|
+| Superfície semântica clara | `.eb-semantic-light` junto de `.eb-badge-*` ou `.eb-alert-*`; variante localizada, sem tema global |
+| `loading-skeleton-table` | `.eb-table-wrap`, `.eb-table`, `.eb-skeleton-table`, `.eb-skeleton` |
+| `loading-skeleton-card` | `.eb-card`, `.eb-skeleton-card`, `.eb-skeleton` |
+| `loading-spinner` | `.eb-spinner` |
+| `card-kpi` | `.eb-card`, `.eb-card-kpi`, `.eb-kpi-value`, `.eb-kpi-support` |
+| `button-form-pair` | `.eb-card-footer`, `.eb-btn`, `.eb-btn-primary`, `.eb-btn-secondary` |
+| `filter-mode-selector` | `.eb-field`, `.eb-label`, `.eb-select`, `.eb-input`; um modo e um valor ativo |
+| Labels fixos | `.eb-field`, `.eb-label`; label associado por envolvimento ou `for`/`id` |
+| `checkbox-accessible` | `.eb-checkbox` no label com input nativo; sem handler de clique no contêiner |
+| Safe Triangle | Comportamento opcional em `top-nav-bar`, sem nova classe CSS |
+
+- Safe Triangle não muda a abertura padrão por clique. Só a opção explícita por
+  ponteiro usa posição anterior e cantos superiores do submenu inferior; a tolerância
+  é limitada a aproximadamente 300 ms e termina ao sair do triângulo.
+- Carregamento usa atraso de 1 s no comportamento, cancelado ao concluir, falhar,
+  reiniciar ou destruir. Resultado vazio é terminal. Não há serviço global nem interceptor.
+- Skeleton e spinner respeitam movimento reduzido. Blocos decorativos ficam fora
+  da árvore acessível; região usa `aria-busy` e uma mensagem de status.
+- `.eb-semantic-light` requer um fundo claro semântico explícito; não aplicar a
+  botões de fundo escuro nem ao toast escuro. Textos e links internos herdam a cor
+  escura. Medir contraste pelas cores computadas (mínimo 4,5:1).
+- KPI usa `headline-lg` (24/32/700) e `headline-lg-mobile` (20/28/700) no principal,
+  `body-sm` (12/16/400) no complemento. `.eb-total-value` permanece intacta.
+- Cancelar/Voltar usam `type="button"`. Nenhuma composição redefine o login ou
+  o hover homologado de Entrar, Sair, Remover e Excluir.
+- Seletor de modo é exclusivo somente quando a regra de negócio assim exigir;
+  mudar modo limpa o valor anterior. Buscas combinadas continuam permitidas.
+- Checkbox: alvo nativo 24×24 px à esquerda, primeira linha do texto, label clicável,
+  foco por teclado e disabled nativo. Não aninhar outros controles interativos no label.
+
+
+### Critérios de aceite de composição
+
+- `.eb-main` pertence ao shell; não duplicar seu padding em páginas que já possuem
+  espaçamento externo. Cards do mesmo nível devem compartilhar bordas laterais.
+- Comparar geometrias equivalentes com tolerância de até 1 px: altura, raio, bordas,
+  alinhamento vertical, padding e distância entre label, campo e ajuda. Não impor
+  igualdade a variantes deliberadamente diferentes (por exemplo, campos compactos).
+- Conferir hierarquia e quebra de ações, legibilidade de valores financeiros e
+  rolagem interna de tabelas. Não truncar valores para eliminar overflow.
+- Skeleton e conteúdo previsto devem reservar geometria compatível. Quantidade de
+  registros ou texto ainda desconhecidos podem exigir crescimento posterior.
+- Ausência de overflow horizontal não substitui inspeção visual nem aceite humano.

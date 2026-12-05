@@ -109,6 +109,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
   </style>
+<link rel="stylesheet" href="../styles/enterprise-b2b.css">
 </head>
 <body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
 
@@ -125,10 +126,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <p class="text-body-sm text-text-muted mb-6">
       Padrão principal para os passos numerados do fluxo operacional (ex.: &#34;1. Praça&#34;, &#34;2. Departamento&#34;).
     </p>
-    <div class="grid gap-6">
+    <div class="grid gap-6" style="grid-template-columns:minmax(0,1fr)">
       <!-- COMPONENT: card-elevated -->
       <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-6 bg-light-surface border border-border rounded-md">
-        <header class="flex items-start justify-between gap-4 mb-4">
+        <header class="flex flex-wrap items-start justify-between gap-4 mb-4">
           <div>
             <p class="text-label-sm uppercase tracking-wider text-brand-focus font-bold mb-1" data-design-text-token="label-sm">1. Praça</p>
             <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Praça comercial</h3>
@@ -180,22 +181,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <!-- COMPONENT: card-interactive -->
-      <div role="button" tabindex="0" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="flex items-start gap-3 p-4 border border-brand-focus bg-[#F4F9FD] rounded cursor-pointer hover:border-brand-navy transition-colors">
-        <input type="checkbox" checked class="mt-1 rounded-sm text-brand-navy focus:ring-brand-focus">
-        <div>
-          <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">468 — SÃO PAULO</h3>
-          <p class="text-body-sm text-text-muted" data-design-text-token="body-sm">SP · Região 368 · UF</p>
-        </div>
-      </div>
+      <label data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="eb-checkbox flex items-start gap-3 p-4 border border-brand-focus bg-[#F4F9FD] rounded cursor-pointer hover:border-brand-navy transition-colors">
+        <input type="checkbox" checked class="rounded-sm text-brand-navy focus:ring-brand-focus">
+        <span>
+          <strong style="display:block" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">468 — SÃO PAULO</strong>
+          <span style="display:block" class="text-body-sm text-text-muted" data-design-text-token="body-sm">SP · Região 368 · UF</span>
+        </span>
+      </label>
 
       <!-- COMPONENT: card-interactive-2 -->
-      <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="flex items-start gap-3 p-4 border border-border bg-light-surface rounded cursor-pointer hover:border-brand-focus transition-colors">
-        <input type="checkbox" class="mt-1 rounded-sm text-brand-navy focus:ring-brand-focus">
-        <div>
-          <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">400 — MINAS GERAIS</h3>
-          <p class="text-body-sm text-text-muted" data-design-text-token="body-sm">MG · Região 300 · UF</p>
-        </div>
-      </div>
+      <label data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="eb-checkbox flex items-start gap-3 p-4 border border-border bg-light-surface rounded cursor-pointer hover:border-brand-focus transition-colors">
+        <input type="checkbox" class="rounded-sm text-brand-navy focus:ring-brand-focus">
+        <span>
+          <strong style="display:block" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">400 — MINAS GERAIS</strong>
+          <span style="display:block" class="text-body-sm text-text-muted" data-design-text-token="body-sm">MG · Região 300 · UF</span>
+        </span>
+      </label>
     </div>
   </section>
 
@@ -254,20 +255,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           tile.classList.toggle('border-border', !cb.checked);
           tile.classList.toggle('bg-light-surface', !cb.checked);
         };
-        tile.addEventListener('click', (e) => {
-          if (e.target !== cb) cb.checked = !cb.checked;
-          sync();
-        });
-        tile.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            cb.checked = !cb.checked;
-            sync();
-          }
-        });
+        cb.addEventListener('change', sync);
       });
     })();
   </script>
 
 
+<section class="mb-12">
+<article data-component-id="card-kpi" class="eb-card eb-card-kpi">
+<h2 class="eb-card-title">Total de exemplo</h2><p class="eb-kpi-value">R$ 123.<wbr>456.<wbr>789.<wbr>012,34</p><p class="eb-kpi-support">Meta de exemplo: R$ 150.000.000.000,00</p>
+</article></section>
 </body></html>

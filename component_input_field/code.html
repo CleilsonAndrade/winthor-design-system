@@ -112,6 +112,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     input[type='number']::-webkit-inner-spin-button,
     input[type='number']::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   </style>
+<link rel="stylesheet" href="../styles/enterprise-b2b.css">
+<style>
+form[data-component-id="filter-mode-selector"] > .eb-form-grid { grid-template-columns:minmax(0,1fr); align-items:start; }
+@media (min-width:1024px) {
+  form[data-component-id="filter-mode-selector"] > .eb-form-grid { grid-template-columns:minmax(180px,1fr) minmax(220px,2fr) auto; }
+  form[data-component-id="filter-mode-selector"] > .eb-form-grid > button { margin-top:22px; }
+}
+</style>
+<style>
+form[data-component-id="filter-mode-selector"] select.eb-select {
+appearance:none;
+background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+background-repeat:no-repeat;
+background-position:right 8px center;
+background-size:20px 20px;
+padding-right:40px;
+}
+</style>
 </head>
 <body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
 
@@ -254,4 +272,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<section class="mb-12"><form id="mode-search" data-component-id="filter-mode-selector" class="eb-card">
+<h2 class="eb-card-title">Critérios mutuamente exclusivos</h2>
+<div class="eb-form-grid">
+<label class="eb-field"><span class="eb-label">Pesquisar por</span><select id="search-mode" name="mode" class="eb-select"><option value="name">Nome</option><option value="code">Código</option></select></label>
+<div class="eb-field"><label id="search-label" class="eb-label" for="search-value">Nome</label>
+<input id="search-value" name="name" class="eb-input" placeholder="Ex.: Item de exemplo" required aria-describedby="search-hint">
+<span id="search-hint" class="eb-hint">Somente o critério ativo será enviado.</span></div>
+<button type="submit" class="eb-btn eb-btn-primary" style="justify-self:start">Pesquisar</button>
+</div><output id="search-result" hidden></output>
+</form>
+<div style="display:flex;flex-direction:column;gap:16px;margin-top:24px">
+<label data-component-id="checkbox-accessible" class="eb-checkbox"><input id="example-checkbox" type="checkbox" name="include"><span>Incluir itens de exemplo com uma descrição extensa que pode ocupar mais de uma linha.</span></label>
+<label class="eb-checkbox"><input type="checkbox" disabled><span>Opção indisponível</span></label>
+</div></section>
+<script>
+const mode = document.getElementById('search-mode');
+const search = document.getElementById('search-value');
+mode.addEventListener('change', () => {
+  search.value = ''; search.setCustomValidity('');
+  search.name = mode.value;
+  search.inputMode = mode.value === 'code' ? 'numeric' : 'text';
+  search.pattern = mode.value === 'code' ? '[0-9]+' : '.*\\S.*';
+  search.placeholder = mode.value === 'code' ? 'Ex.: 12345' : 'Ex.: Item de exemplo';
+  document.getElementById('search-label').textContent = mode.value === 'code' ? 'Código' : 'Nome';
+  document.getElementById('search-result').textContent = '';
+  document.getElementById('search-result').hidden = true;
+});
+document.getElementById('mode-search').addEventListener('submit', event => {
+  event.preventDefault();
+  document.getElementById('search-result').hidden = false;
+  document.getElementById('search-result').textContent = JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)));
+});
+</script>
 </body></html>

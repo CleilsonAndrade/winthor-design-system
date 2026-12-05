@@ -117,6 +117,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       #nav-slide-pill, .nav-dropdown-menu, .nav-chevron { transition: none !important; }
     }
   </style>
+<link rel="stylesheet" href="../styles/enterprise-b2b.css">
 </head>
 <body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
 
@@ -164,7 +165,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </div>
   </section>
 
+  <label class="eb-checkbox"><input id="pointer-example" type="checkbox"><span>Ativar exemplo opcional por ponteiro (mouse). Clique permanece disponível.</span></label>
   <script>
+// The submenu is below the trigger: its two top corners form the safe base.
+function insideSafeTriangle(point, origin, left, right) {
+  const cross = (a, b, c) => (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+  if (Math.abs(cross(origin, left, right)) < 0.01) return false;
+  const signs = [cross(origin,left,point), cross(left,right,point), cross(right,origin,point)];
+  return signs.every(n => n >= 0) || signs.every(n => n <= 0);
+}
     (function () {
       const nav = document.getElementById('kit-portal-nav');
       const pill = document.getElementById('nav-slide-pill');
@@ -177,16 +186,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const navRect = nav.getBoundingClientRect();
         const btnRect = active.getBoundingClientRect();
         pill.style.width = btnRect.width + 'px';
-        pill.style.transform = 'translateX(' + (btnRect.left - navRect.left) + 'px)';
+        pill.style.height = btnRect.height + 'px';
+        pill.style.top = '0'; pill.style.bottom = 'auto';
+        pill.style.transform = 'translate(' + (btnRect.left - navRect.left - nav.clientLeft) + 'px, ' + (btnRect.top - navRect.top - nav.clientTop) + 'px)';
       }
 
+      let safeTimer = null, corridor = null, previous = null;
+      const optional = document.getElementById('pointer-example');
+      const clearSafe = () => { clearTimeout(safeTimer); safeTimer = null; corridor = null; };
       function closeAll(restoreTrigger) {
+        clearSafe();
         menus.forEach((m) => m.classList.remove('is-open'));
         triggers.forEach((t) => t.setAttribute('aria-expanded', 'false'));
         if (restoreTrigger) restoreTrigger.focus();
       }
 
       triggers.forEach((t) => {
+        const menu = document.getElementById(t.getAttribute('data-dropdown-target'));
+        const group = t.closest('.nav-dropdown-group');
+        t.addEventListener('pointerenter', event => {
+          if (!optional.checked || event.pointerType !== 'mouse' || corridor) return;
+          closeAll(); menu.classList.add('is-open'); t.setAttribute('aria-expanded', 'true');
+        });
+        group.addEventListener('pointermove', event => {
+          if (event.pointerType === 'mouse') previous = { x: event.clientX, y: event.clientY };
+        });
+        group.addEventListener('pointerleave', event => {
+          if (!optional.checked || event.pointerType !== 'mouse' || !menu.classList.contains('is-open')) return;
+          // A focused menu must remain usable by keyboard.
+          if (group.contains(document.activeElement)) return;
+          const rect = menu.getBoundingClientRect();
+          clearSafe();
+          corridor = { origin: previous || {x:event.clientX,y:event.clientY},
+            left:{x:rect.left,y:rect.top}, right:{x:rect.right,y:rect.top}, menu };
+          safeTimer = setTimeout(() => closeAll(), 300);
+        });
+        menu.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') clearSafe(); });
         t.addEventListener('click', (e) => {
           e.stopPropagation();
           const menu = document.getElementById(t.getAttribute('data-dropdown-target'));
@@ -226,6 +261,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
+      document.addEventListener('pointermove', event => {
+        if (!corridor || event.pointerType !== 'mouse') return;
+        if (corridor.menu.contains(event.target)) { clearSafe(); return; }
+        if (!insideSafeTriangle({x:event.clientX,y:event.clientY}, corridor.origin, corridor.left, corridor.right)) closeAll();
+      });
+      optional.addEventListener('change', () => closeAll());
+      window.addEventListener('pagehide', clearSafe, { once: true });
       document.addEventListener('click', () => closeAll());
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {

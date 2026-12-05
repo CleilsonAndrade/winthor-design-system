@@ -526,7 +526,7 @@ export class PaginationComponent {
 ## 8. `TopNavComponent` (`components/navigation.html`)
 
 ```ts
-import { AfterViewInit, Component, ElementRef, EventEmitter, HostListener, Input, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, inject, Input, OnDestroy, Output, QueryList, ViewChild, ViewChildren } from '@angular/core';
 
 export interface NavSubscreen {
   id: string;
@@ -555,9 +555,10 @@ export interface NavCategory {
       <span #pillRef aria-hidden="true" class="nav-slide-pill absolute left-0 top-1 bottom-1 rounded bg-light-surface border border-border shadow-sm pointer-events-none z-0"></span>
 
       @for (cat of categories; track cat.id; let idx = $index) {
-        <div class="relative z-10">
+        <div class="relative z-10" (pointerleave)="leavePointer($event)" (pointermove)="trackPointer($event)">
           <button
             #triggerRef
+            (pointerenter)="enterPointer(cat.id, $event)"
             type="button"
             aria-haspopup="menu"
             [attr.aria-expanded]="openCategoryId === cat.id"
@@ -570,7 +571,7 @@ export interface NavCategory {
           </button>
 
           @if (openCategoryId === cat.id) {
-            <div role="menu" class="absolute left-0 top-full mt-1.5 w-60 p-1.5 bg-light-surface border border-border rounded-md shadow-[0_10px_25px_-5px_rgba(23,36,51,0.1)] z-30 flex flex-col gap-0.5">
+            <div role="menu" (pointerenter)="clearPointer()" class="absolute left-0 top-full mt-1.5 w-60 p-1.5 bg-light-surface border border-border rounded-md shadow-[0_10px_25px_-5px_rgba(23,36,51,0.1)] z-30 flex flex-col gap-0.5">
               @for (item of cat.items; track item.id) {
                 <button
                   type="button"
@@ -589,7 +590,8 @@ export interface NavCategory {
     </nav>
   `,
 })
-export class TopNavComponent implements AfterViewInit {
+export class TopNavComponent implements AfterViewInit, OnDestroy {
+  private readonly changes = inject(ChangeDetectorRef);
   @ViewChild('navRef') navRef!: ElementRef<HTMLElement>;
   @ViewChild('pillRef') pillRef!: ElementRef<HTMLElement>;
   @ViewChildren('triggerRef') triggerRefs!: QueryList<ElementRef<HTMLButtonElement>>;
@@ -599,7 +601,47 @@ export class TopNavComponent implements AfterViewInit {
   @Input() activeSubscreenId = '';
   @Output() navigate = new EventEmitter<NavSubscreen>();
 
+  // Optional mouse behavior; click remains the default.
+  @Input() pointerMenus = false;
+  private pointerTimer?: ReturnType<typeof setTimeout>;
+  private previous?: {x: number; y: number};
+  private corridor?: {origin: {x:number;y:number}; left: {x:number;y:number}; right: {x:number;y:number}};
   openCategoryId: string | null = null;
+  clearPointer(): void { clearTimeout(this.pointerTimer); this.corridor = undefined; }
+  enterPointer(id: string, event: PointerEvent): void {
+    if (!this.pointerMenus || event.pointerType !== 'mouse' || this.corridor) return;
+    this.clearPointer(); this.openCategoryId = id;
+  }
+  trackPointer(event: PointerEvent): void {
+    if (event.pointerType === 'mouse') this.previous = {x: event.clientX, y: event.clientY};
+  }
+  leavePointer(event: PointerEvent): void {
+    if (!this.pointerMenus || event.pointerType !== 'mouse' || !this.openCategoryId) return;
+    const group = event.currentTarget as HTMLElement;
+    if (group.contains(group.ownerDocument.activeElement)) return;
+    const menu = group.querySelector<HTMLElement>('[role="menu"]');
+    if (!menu) return;
+    const rect = menu.getBoundingClientRect();
+    this.clearPointer();
+    this.corridor = {origin: this.previous || {x:event.clientX,y:event.clientY},
+      left:{x:rect.left,y:rect.top}, right:{x:rect.right,y:rect.top}};
+    this.pointerTimer = setTimeout(() => { this.openCategoryId = null; this.clearPointer(); this.changes.markForCheck(); }, 300);
+  }
+  @HostListener('document:pointermove', ['$event'])
+  onPointerMove(event: PointerEvent): void {
+    const c = this.corridor;
+    if (!c || event.pointerType !== 'mouse') return;
+    if ((event.target as Element).closest('[role="menu"]')) { this.clearPointer(); return; }
+    const cross = (a: {x:number;y:number}, b: {x:number;y:number}, p: {x:number;y:number}) =>
+      (b.x-a.x)*(p.y-a.y)-(b.y-a.y)*(p.x-a.x);
+    const point = {x:event.clientX,y:event.clientY};
+    const signs = [cross(c.origin,c.left,point), cross(c.left,c.right,point), cross(c.right,c.origin,point)];
+    if (Math.abs(cross(c.origin,c.left,c.right)) < 0.01 ||
+      !(signs.every(n => n >= 0) || signs.every(n => n <= 0))) {
+      this.openCategoryId = null; this.clearPointer();
+    }
+  }
+  ngOnDestroy(): void { this.clearPointer(); }
 
   activeTriggerCls = 'inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded text-label-md text-brand-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus whitespace-nowrap';
   idleTriggerCls = 'inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded text-label-md text-text-muted hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus whitespace-nowrap';
@@ -612,10 +654,12 @@ export class TopNavComponent implements AfterViewInit {
 
   toggleMenu(catId: string, event: MouseEvent): void {
     event.stopPropagation();
+    this.clearPointer();
     this.openCategoryId = this.openCategoryId === catId ? null : catId;
   }
 
   selectSubscreen(catId: string, item: NavSubscreen, triggerIdx: number): void {
+    this.clearPointer();
     this.activeCategoryId = catId;
     this.activeSubscreenId = item.id;
     this.openCategoryId = null;
@@ -626,11 +670,13 @@ export class TopNavComponent implements AfterViewInit {
 
   @HostListener('document:click')
   onDocClick(): void {
+    this.clearPointer();
     this.openCategoryId = null;
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
+    this.clearPointer();
     if (!this.openCategoryId) return;
     const idx = this.categories.findIndex((c) => c.id === this.openCategoryId);
     this.openCategoryId = null;
@@ -644,8 +690,11 @@ export class TopNavComponent implements AfterViewInit {
     if (!btn || !this.navRef || !this.pillRef) return;
     const navRect = this.navRef.nativeElement.getBoundingClientRect();
     const btnRect = btn.getBoundingClientRect();
-    this.pillRef.nativeElement.style.width = `${btnRect.width}px`;
-    this.pillRef.nativeElement.style.transform = `translateX(${btnRect.left - navRect.left}px)`;
+    const pill = this.pillRef.nativeElement;
+    pill.style.width = `${btnRect.width}px`;
+    pill.style.height = `${btnRect.height}px`;
+    pill.style.top = '0'; pill.style.bottom = 'auto';
+    pill.style.transform = `translate(${btnRect.left - navRect.left - this.navRef.nativeElement.clientLeft}px, ${btnRect.top - navRect.top - this.navRef.nativeElement.clientTop}px)`;
   }
 }
 ```
@@ -653,3 +702,215 @@ export class TopNavComponent implements AfterViewInit {
 ## 9. Busca de cliente e controles com descritivo
 
 O controle foi aplicado na primeira etapa de Novo orçamento e Novo pedido. A ordem dos campos, a busca restrita à rede, a seleção e o fechamento dos resultados estão descritos em [Filtros e busca de cadastro](enterprise_b2b_design_system.md) (itens **Cliente e rede** e **Código e descritivo**).
+
+## 10. Composições SCSS — v1.2.0
+
+Os exemplos anteriores usam utilitários dos protótipos Tailwind. Eles não são classes
+fornecidas pelo pacote. As composições abaixo precisam somente do SCSS oficial;
+não são componentes Angular compilados nem exigem Tailwind.
+
+### Carregamento local, sem serviço ou interceptor
+
+O chamador fornece uma operação cancelável. Escolha `table`/`card` para estrutura
+conhecida e `dynamic` para estrutura desconhecida. Abaixo de 1 s nenhum indicador.
+O abort é cooperativo; a geração impede que respostas antigas substituam a atual.
+`markForCheck()` notifica as mudanças assíncronas também em aplicações sem Zone.js.
+
+```ts
+import { ChangeDetectorRef, Component, inject, Input, OnDestroy } from '@angular/core';
+
+@Component({
+  selector: 'app-loading-example', standalone: true,
+  template: `
+    <div class="eb-card-footer">
+      <ng-content select="[loading-secondary]"></ng-content>
+      <button type="button" class="eb-btn eb-btn-primary" (click)="load()">Carregar exemplo</button>
+    </div>
+    <section [attr.aria-busy]="busy" aria-label="Resultado" style="margin-top:20px">
+      @if (visible) {
+        @switch (layout) {
+          @case ('table') {
+            <div class="eb-table-wrap eb-skeleton-table" aria-hidden="true">
+              <table class="eb-table"><thead><tr><th scope="col">Descrição</th></tr></thead>
+              <tbody><tr><td><span class="eb-skeleton" style="height:40px"></span></td></tr></tbody></table>
+            </div>
+          }
+          @case ('card') {
+            <article class="eb-card eb-skeleton-card" aria-hidden="true">
+              <span class="eb-skeleton"></span><span class="eb-skeleton" style="min-height:40px"></span>
+            </article>
+          }
+          @default { <span class="eb-spinner" aria-hidden="true"></span> }
+        }
+      }
+      @if (items.length) {
+        @switch (layout) {
+          @case ('table') {
+            <div class="eb-table-wrap"><table class="eb-table">
+              <thead><tr><th scope="col">Descrição</th></tr></thead>
+              <tbody>@for (item of items; track $index) { <tr><td><span style="display:block;min-height:40px">{{ item }}</span></td></tr> }</tbody>
+            </table></div>
+          }
+          @case ('card') {
+            @for (item of items; track $index) {
+              <article class="eb-card"><h2 class="eb-card-title">Item de exemplo</h2><p style="margin:0;min-height:40px">{{ item }}</p></article>
+            }
+          }
+          @default { @for (item of items; track $index) { <p>{{ item }}</p> } }
+        }
+      }
+    </section><p role="status" aria-live="polite" style="margin:20px 0 0">{{ message }}</p>
+  `,
+})
+export class LoadingExampleComponent implements OnDestroy {
+  private readonly changes = inject(ChangeDetectorRef);
+  @Input({ required: true }) request!: (signal: AbortSignal) => Promise<string[]>;
+  @Input() layout: 'table' | 'card' | 'dynamic' = 'table';
+  busy = false; visible = false; items: string[] = []; message = '';
+  private timer?: ReturnType<typeof setTimeout>;
+  private controller?: AbortController;
+  private generation = 0;
+  private destroyed = false;
+  async load(): Promise<void> {
+    if (this.destroyed) return;
+    this.controller?.abort(); clearTimeout(this.timer);
+    const controller = this.controller = new AbortController();
+    const generation = ++this.generation;
+    this.busy = true; this.visible = false; this.items = []; this.message = '';
+    this.timer = setTimeout(() => {
+      if (!this.destroyed && generation === this.generation) {
+        this.visible = true; this.message = 'Carregando'; this.changes.markForCheck();
+      }
+    }, 1000);
+    try {
+      const items = await this.request(controller.signal);
+      if (this.destroyed || generation !== this.generation) return;
+      this.items = items;
+      this.message = items.length ? 'Carregamento concluído.' : 'Nenhum resultado.';
+    } catch {
+      if (this.destroyed || generation !== this.generation) return;
+      this.message = 'Não foi possível carregar.';
+    } finally {
+      if (!this.destroyed && generation === this.generation) {
+        clearTimeout(this.timer); this.timer = undefined;
+        this.busy = false; this.visible = false; this.changes.markForCheck();
+      }
+    }
+  }
+  ngOnDestroy(): void {
+    this.destroyed = true; ++this.generation;
+    clearTimeout(this.timer); this.controller?.abort();
+  }
+}
+```
+
+### KPI, ações, labels e checkbox
+
+```html
+<article class="eb-card eb-card-kpi" data-component-id="card-kpi">
+  <h2 class="eb-card-title">Total de exemplo</h2>
+  <p class="eb-kpi-value">R$ 123.<wbr>456.<wbr>789.<wbr>012,34</p>
+  <p class="eb-kpi-support">Meta de exemplo: R$ 150.000.000.000,00</p>
+</article>
+<form (ngSubmit)="save()">
+  <label class="eb-field"><span class="eb-label">Data</span>
+    <input class="eb-input" name="date" placeholder="DD/MM/AAAA">
+  </label>
+  <div class="eb-card-footer" data-component-id="button-form-pair">
+    <button type="button" class="eb-btn eb-btn-secondary" (click)="cancel()">Cancelar</button>
+    <button type="submit" class="eb-btn eb-btn-primary">Salvar</button>
+  </div>
+</form>
+<label class="eb-checkbox" data-component-id="checkbox-accessible">
+  <input type="checkbox" [checked]="selected" [disabled]="disabled"
+    (change)="selected = $any($event.target).checked">
+  <span>Incluir itens de exemplo com texto que pode quebrar em várias linhas.</span>
+</label>
+```
+
+`save`, `cancel`, `selected` e `disabled` pertencem ao componente da aplicação.
+`ngSubmit` requer `FormsModule`. O label envolve o input; não adicione handler de
+clique ao contêiner, nem `role="button"`, pois isso duplicaria a ativação nativa.
+A composição KPI não altera `.eb-total-value`.
+
+### Seletor para critérios mutuamente exclusivos
+
+```ts
+import { Component, EventEmitter, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+@Component({
+  selector: 'app-search-mode-example', standalone: true, imports: [FormsModule],
+  styles: [`select.eb-select {
+appearance:none;
+background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+background-repeat:no-repeat;
+background-position:right 8px center;
+background-size:20px 20px;
+padding-right:40px;
+}
+form[data-component-id="filter-mode-selector"] > .eb-form-grid { grid-template-columns:minmax(0,1fr); align-items:start; }
+@media (min-width:1024px) {
+  form[data-component-id="filter-mode-selector"] > .eb-form-grid { grid-template-columns:minmax(180px,1fr) minmax(220px,2fr) auto; }
+  form[data-component-id="filter-mode-selector"] > .eb-form-grid > button { margin-top:22px; }
+}`],
+  template: `
+    <form #form="ngForm" (ngSubmit)="form.valid && submit()" class="eb-card"
+      data-component-id="filter-mode-selector">
+      <h2 class="eb-card-title">Critérios mutuamente exclusivos</h2>
+      <div class="eb-form-grid">
+          <label class="eb-field"><span class="eb-label">Pesquisar por</span>
+            <select class="eb-select" name="mode" [ngModel]="mode" (ngModelChange)="changeMode($event)">
+              <option value="name">Nome</option><option value="code">Código</option>
+            </select>
+          </label>
+          <div class="eb-field"><label class="eb-label" for="angular-search-value">{{ mode === 'name' ? 'Nome' : 'Código' }}</label>
+            <input id="angular-search-value" class="eb-input" [name]="mode" [(ngModel)]="value" required aria-describedby="mode-hint"
+              [pattern]="mode === 'code' ? '[0-9]+' : '.+'"
+              [attr.inputmode]="mode === 'code' ? 'numeric' : 'text'"
+              [placeholder]="mode === 'code' ? 'Ex.: 12345' : 'Ex.: Item de exemplo'">
+            <span id="mode-hint" class="eb-hint">Somente o critério ativo será enviado.</span>
+          </div>
+          <button class="eb-btn eb-btn-primary" style="justify-self:start" type="submit" [disabled]="form.invalid">Pesquisar</button>
+      </div>
+    </form>
+  `,
+})
+export class SearchModeExampleComponent {
+  mode: 'name' | 'code' = 'name'; value = '';
+  @Output() search = new EventEmitter<{ mode: 'name' | 'code'; value: string }>();
+  changeMode(mode: 'name' | 'code'): void { this.mode = mode; this.value = ''; }
+  submit(): void { this.search.emit({ mode: this.mode, value: this.value }); }
+}
+```
+
+Apenas um valor existe. Mudar o modo limpa o anterior. Não aplique esta composição
+quando a regra exigir busca combinada; mantenha os critérios combináveis existentes.
+
+
+### Composição e geometria dos exemplos — DS-R05.1
+
+- Use `.eb-main` uma vez no shell da página. Um protótipo que já tem padding externo
+  incorpora os cards diretamente; não deve aninhar outro `.eb-main`.
+- O seletor exclusivo demonstra uma opção de grid horizontal quando cabe, com
+  empilhamento em telas estreitas. Essa composição não é regra geral de formulário.
+- No carregamento, agrupe ações em `.eb-card-footer`. O slot opcional
+  `[loading-secondary]` permite colocar a ação secundária ao lado de Carregar:
+  `<app-loading-example ...><button loading-secondary type="button" class="eb-btn eb-btn-secondary">Destruir exemplo</button></app-loading-example>`.
+  O chamador continua responsável pelo handler e pela montagem/destruição.
+- Skeleton deve acompanhar a estrutura e a altura do conteúdo previsto: o exemplo
+  de tabela reserva conteúdo mínimo de duas linhas de 20 px por célula, além do padding; a
+  descrição do card Angular reserva duas linhas de 20 px em ambos os estados, sem truncar descrições maiores. Quantidades de itens
+  desconhecidas não garantem altura final idêntica ao placeholder.
+- Em páginas que também usam reset de formulários do Tailwind, carregue o CSS
+  oficial após esse reset para preservar altura 40 px e raio 12 px dos controles.
+  Isso não torna Tailwind necessário ao pacote.
+
+
+### Indicação visual de select nos exemplos — DS-R05.2
+
+O reset de formulários do Tailwind usa `appearance:none` e uma seta SVG de fundo.
+O shorthand `background` do estilo base pode limpar essa imagem. Nos exemplos que
+misturam esse reset com o SCSS oficial, a composição local declara explicitamente
+`background-image`, posição, tamanho e padding direito de 40 px, reproduzindo a seta
+legada de 20 px. Não modifica `.eb-select` global nem torna Tailwind obrigatório.
+O elemento continua sendo `<select>` nativo, com foco, teclado, toque e disabled.

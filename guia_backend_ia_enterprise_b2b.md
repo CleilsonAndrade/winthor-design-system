@@ -75,7 +75,7 @@ Ao pedir para uma IA gerar um novo componente ou tela no seu projeto, copie e co
 Você é um desenvolvedor frontend Angular sênior.
 Siga estritamente o Design System Enterprise B2B:
 - Use exclusivamente a fonte Inter em toda a aplicação, com `tabular-nums` para valores monetários e numéricos.
-- Use Tailwind CSS com os tokens definidos em tailwind.config.js (cores light-primary: #214F78, brand-focus: #35658F, bg-light-background: #F4F6F8, border: #DFE4E8).
+- Use os estilos SCSS oficiais e as classes eb-* documentadas no README. Os protótipos legados usam Tailwind com tokens equivalentes; Tailwind não é dependência obrigatória do pacote.
 - Organize o layout em cartões sequenciais numerados (<section class="p-6 bg-white border border-border rounded-md mb-4">).
 - Utilize bordas curvadas no padrão Apple: botões e inputs devem usar `rounded` (12px) e cards `rounded-md` (14px).
 - Em inputs numéricos/decimais (type="number"), oculte as setas nativas com CSS (`appearance: textfield` e `::-webkit-inner-spin-button`).
@@ -122,3 +122,17 @@ No pacote exportado do Stitch, os dez arquivos completos de componentes ficam or
 4. **Uploads, fotos e feedback:** Use `<button type="button">` nativo para abrir o seletor com clique, `Enter` ou `Espaço` e `focus-visible`; exiba progresso, sucesso e erro por arquivo (identificando filas simuladas como demonstração), estados de foto (carregando, sem foto, ampliação), toast flutuante e erro junto ao campo.
 5. **Paginação:** Suporte duas variantes — total conhecido (`Página X de Y` + faixa) e apenas próxima (`Página X`) — com seletor por página, `Anterior`/`Próxima` (estados desabilitados) e alcance explícito (`Baixar Excel da página`, `Aplicar aos selecionados nesta página`).
 6. **Navegação superior (Lei de Fitts):** Aplique alvos clicáveis amplos (`min-h-[40px] px-4 py-2` nos gatilhos e `w-full min-h-[40px]` nos itens do menu), barra fixa no topo (`sticky top-0`) e abertura do menu logo abaixo do gatilho (`mt-1.5`) para minimizar distância e erro de apontamento. Abrir ou fechar um menu preserva o indicador deslizante na categoria da tela atual; selecionar uma subtela move o indicador e o mantém após fechar o menu, com navegação por teclado e respeito a `prefers-reduced-motion: reduce`.
+
+
+## Composições da v1.2.0
+
+Consulte [os exemplos SCSS e Angular](componentes_angular_kit_completo.md#10-composições-scss--v120)
+e [carregamento](component_loading/code.html). Labels ficam acima dos campos;
+placeholders exemplificam formato. Use um seletor apenas para modos exclusivos,
+limpando o valor na troca. Ações de formulário usam primária preenchida e secundária
+vazada com `type="button"` para Cancelar/Voltar. KPI não modifica os totalizadores.
+
+Safe Triangle é uma opção por mouse do exemplo de navegação, com cálculo geométrico
+e tolerância máxima de 300 ms; clique continua padrão. A variante semântica clara
+é explícita e local, sem mecanismo global de Dark Mode. Não aplique os novos contratos
+indiscriminadamente a consumidores existentes. Os estilos novos não requerem Tailwind.

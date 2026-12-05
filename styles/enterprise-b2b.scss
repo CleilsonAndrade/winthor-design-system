@@ -712,3 +712,83 @@ input[type='number']::-webkit-outer-spin-button {
   gap: 16px;
   flex-wrap: wrap;
 }
+
+
+/* v1.2.0 candidate — explicit, additive compositions; no global theme switch. */
+.eb-semantic-light {
+  color: #10161d;
+  // Text descendants are part of this explicit variant, including links/titles.
+  :where(p, span, strong, small, a, h2, h3, h4) { color: inherit; }
+  a { text-decoration: underline; }
+}
+
+.eb-skeleton {
+  display: block;
+  min-height: 1em;
+  border-radius: var(--radius-sm);
+  background: var(--surface-variant);
+  animation: eb-skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+.eb-skeleton-table {
+  .eb-skeleton { width: 100%; min-height: 16px; }
+  tbody tr:hover { background: transparent; }
+}
+.eb-skeleton-card {
+  .eb-skeleton { width: 100%; min-height: 20px; }
+  .eb-skeleton:first-child { width: 60%; min-height: 24px; }
+}
+.eb-spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--brand-focus);
+  border-radius: 50%;
+  animation: eb-spinner-turn 800ms linear infinite;
+}
+@keyframes eb-skeleton-pulse { to { opacity: 0.45; } }
+@keyframes eb-spinner-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .eb-skeleton, .eb-spinner { animation: none; }
+}
+
+.eb-card-kpi { min-width: 0; gap: 6px; }
+.eb-kpi-value {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.eb-kpi-support {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+@media (max-width: 600px) {
+  .eb-kpi-value { font-size: 20px; line-height: 28px; letter-spacing: 0; }
+}
+
+/* Apply to a label containing a native checkbox and its text span. */
+.eb-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 24px;
+  cursor: pointer;
+  line-height: 24px;
+  input[type='checkbox'] {
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--brand-navy);
+    cursor: inherit;
+    &:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: 2px; }
+  }
+  &:has(input:disabled) { cursor: not-allowed; opacity: 0.55; }
+}

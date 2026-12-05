@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carregamento | Enterprise B2B</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/enterprise-b2b.css"><style>
+#loading-controls select.eb-select {
+appearance:none;
+background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+background-repeat:no-repeat;
+background-position:right 8px center;
+background-size:20px 20px;
+padding-right:40px;
+}
+</style>
+</head>
+<body><main class="eb-main">
+<h1 class="eb-page-title">Carregamento</h1>
+<p>Exemplo local simulado. Até 1 segundo, nenhum indicador. Estrutura conhecida usa skeleton; estrutura desconhecida usa spinner.</p>
+<section class="eb-card" data-demo="loading">
+<h2 class="eb-card-title">Carregamento</h2>
+<form id="loading-controls">
+<div class="eb-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+<label class="eb-field"><span class="eb-label">Estrutura</span><select id="layout" class="eb-select"><option value="table">Tabela</option><option value="card">Card</option><option value="dynamic">Dinâmica</option></select></label>
+<label class="eb-field"><span class="eb-label">Resultado</span><select id="outcome" class="eb-select"><option value="success">Sucesso</option><option value="empty">Vazio</option><option value="error">Erro</option></select></label>
+<label class="eb-field"><span class="eb-label">Duração (ms)</span><input id="delay" class="eb-input" type="number" value="1800" min="0" max="10000" required></label>
+</div><div class="eb-card-footer" style="margin-top:20px">
+<button class="eb-btn eb-btn-primary" type="submit">Carregar exemplo</button>
+</div></form>
+<section id="loading-region" aria-label="Resultado da demonstração" aria-busy="false">
+<div id="indicator" hidden>
+<div data-component-id="loading-skeleton-table" hidden class="eb-table-wrap eb-skeleton-table" aria-hidden="true"><table class="eb-table"><colgroup><col style="width:60%"><col style="width:40%"></colgroup><thead><tr><th scope="col">Descrição</th><th scope="col">Valor</th></tr></thead><tbody><tr><td><span class="eb-skeleton" style="height:40px"></span></td><td><span class="eb-skeleton" style="height:40px"></span></td></tr><tr><td><span class="eb-skeleton" style="height:40px"></span></td><td><span class="eb-skeleton" style="height:40px"></span></td></tr></tbody></table></div>
+<div data-component-id="loading-skeleton-card" hidden aria-hidden="true"><article class="eb-card eb-skeleton-card"><span class="eb-skeleton"></span><span class="eb-skeleton"></span><span class="eb-skeleton"></span></article></div>
+<div data-component-id="loading-spinner" hidden aria-hidden="true"><span class="eb-spinner"></span></div>
+</div><div id="loading-result"></div>
+</section><p id="loading-status" role="status" aria-live="polite" style="margin:0"></p>
+</section>
+</main>
+<script>
+// Standalone demo controller: timer injection also permits deterministic tests.
+class LoadingDemo {
+  constructor(render, schedule = (fn, ms) => setTimeout(fn, ms), cancel = id => clearTimeout(id)) {
+    this.render = render; this.schedule = schedule; this.cancel = cancel;
+    this.timers = []; this.generation = 0; this.destroyed = false;
+  }
+  clear() { this.timers.forEach(id => this.cancel(id)); this.timers = []; }
+  start(layout, outcome, delay) {
+    if (this.destroyed) return;
+    this.clear(); const generation = ++this.generation;
+    this.render({ busy: true, visible: false, layout, message: '' });
+    // Completion first: even exactly 1000 ms must not flash a stale indicator.
+    this.timers.push(this.schedule(() => {
+      if (generation !== this.generation || this.destroyed) return;
+      this.clear();
+      this.render({ busy: false, visible: false, layout, outcome,
+        message: outcome === 'error' ? 'Não foi possível carregar.' : outcome === 'empty' ? 'Nenhum resultado.' : 'Carregamento concluído.' });
+    }, delay));
+    this.timers.push(this.schedule(() => {
+      if (generation === this.generation && !this.destroyed)
+        this.render({ busy: true, visible: true, layout, message: 'Carregando' });
+    }, 1000));
+  }
+  destroy() { this.destroyed = true; ++this.generation; this.clear(); }
+}
+const region = document.getElementById('loading-region');
+const demo = new LoadingDemo(state => {
+  region.setAttribute('aria-busy', String(state.busy));
+  document.getElementById('indicator').hidden = !state.visible;
+  const ids = { table: 'loading-skeleton-table', card: 'loading-skeleton-card', dynamic: 'loading-spinner' };
+  document.querySelectorAll('#indicator [data-component-id]').forEach(el => { el.hidden = el.dataset.componentId !== ids[state.layout]; });
+  document.getElementById('loading-status').textContent = state.message;
+  const result = document.getElementById('loading-result');
+  result.replaceChildren();
+  if (state.outcome === 'success') {
+    // Static fictional content only; keep the same geometry as each skeleton.
+    result.innerHTML = state.layout === 'table'
+      ? '<div class="eb-table-wrap"><table class="eb-table"><colgroup><col style="width:60%"><col style="width:40%"></colgroup><thead><tr><th scope="col">Descrição</th><th scope="col">Valor</th></tr></thead><tbody><tr><td><span style="display:block;min-height:40px">Item de exemplo A</span></td><td><span style="display:block;min-height:40px">R$ 125,00</span></td></tr><tr><td><span style="display:block;min-height:40px">Item de exemplo B</span></td><td><span style="display:block;min-height:40px">R$ 250,00</span></td></tr></tbody></table></div>'
+      : state.layout === 'card'
+        ? '<article class="eb-card"><h2 class="eb-card-title">Card de exemplo</h2><p style="margin:0">Item de exemplo</p><p style="margin:0">R$ 125,00</p></article>'
+        : '<p>Conteúdo de exemplo recebido.</p>';
+  }
+});
+document.getElementById('loading-controls').addEventListener('submit', event => {
+  event.preventDefault();
+  demo.start(document.getElementById('layout').value, document.getElementById('outcome').value, Number(document.getElementById('delay').value));
+});
+window.addEventListener('pagehide', () => demo.destroy(), { once: true });
+</script></body></html>

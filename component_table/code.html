@@ -126,9 +126,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       Tabela corporativa limpa com cabeçalho fixado, linhas com borda sutil e tipografia mono para valores monetários.
     </p>
     <div class="p-6 bg-light-surface border border-border rounded-md">
+      <p class="text-body-sm text-text-muted" style="margin:0 0 12px">Em telas estreitas, role a tabela horizontalmente para ver todas as colunas.</p>
       <!-- COMPONENT: table-standard -->
-      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabela padrão — rolagem horizontal">
+        <table class="w-full text-left border-collapse" style="min-width:44rem">
           <thead>
             <tr class="border-b border-border bg-light-surface-variant">
               <th scope="col" class="py-2.5 px-3 text-label-md text-light-on-surface font-semibold">
@@ -175,9 +176,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       Linha de tabela no formato clássico de catálogo comercial: botão de seleção rápida, foto, detalhes comerciais e fiscais.
     </p>
     <div class="p-6 bg-light-surface border border-border rounded-md">
+      <p class="text-body-sm text-text-muted" style="margin:0 0 12px">Em telas estreitas, role a tabela horizontalmente para ver todas as colunas.</p>
       <!-- COMPONENT: table-interactive -->
-      <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+      <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="overflow-x-auto" tabindex="0" role="region" aria-label="Catálogo de exemplo — rolagem horizontal">
+        <table class="w-full text-left border-collapse" style="min-width:64rem">
           <thead>
             <tr class="border-b border-border bg-light-surface-variant">
               <th scope="col" class="py-2.5 px-3 text-label-md text-light-on-surface font-semibold w-28">
@@ -243,9 +245,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       Tabela completa com título estilizado, referência, descrição longa quebrando dentro da célula, foto do item, situação e múltiplas pendências empilhadas com espaçamento uniforme.
     </p>
     <div class="p-6 bg-light-surface border border-border rounded-md">
+      <p class="text-body-sm text-text-muted" style="margin:0 0 12px">Em telas estreitas, role a tabela horizontalmente para ver todas as colunas.</p>
       <!-- COMPONENT: table-operational -->
-      <div data-component-id="table-operational" data-component-type="table" data-component-variant="operational" class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
+      <div data-component-id="table-operational" data-component-type="table" data-component-variant="operational" class="overflow-x-auto" tabindex="0" role="region" aria-label="Tabela operacional — rolagem horizontal">
+        <table class="w-full text-left border-collapse" style="min-width:56rem">
           <thead>
             <tr class="border-b border-border bg-light-surface-variant">
               <th scope="col" class="py-2.5 px-3 text-label-md text-light-on-surface font-semibold">Item &amp; Foto</th>
@@ -292,4 +295,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 
+<p><a href="../component_loading/code.html">Skeleton de tabela e demonstração de carregamento</a></p>
 </body></html>

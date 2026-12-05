@@ -109,6 +109,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
   </style>
+<link rel="stylesheet" href="../styles/enterprise-b2b.css">
 </head>
 <body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
 
@@ -227,4 +228,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 
+<form data-component-id="button-form-pair" class="eb-card" onsubmit="event.preventDefault()">
+<h2 class="eb-card-title">Ações de formulário interno</h2><div class="eb-card-footer">
+<button type="button" class="eb-btn eb-btn-secondary">Cancelar</button><button type="submit" class="eb-btn eb-btn-primary">Salvar</button>
+</div></form>
 </body></html>

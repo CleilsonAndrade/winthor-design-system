@@ -321,6 +321,17 @@ consolidado com tabela no portal de fluxo de caixa.
   com mensagem clara; imagens como anexos `cid` no envio; `data:` só na prévia; prévia em `iframe` com `sandbox=""`;
   tabela sem texto não conta como conteúdo; versão texto do e-mail sem tags.
 
+### E-mails do portal (assinatura, prévia e tabelas)
+
+Regra obrigatória para todo e-mail enviado por um portal WinThor (manual, agendado, alerta ou outro). A regra curta também está nas regras globais de trabalho; aqui fica o como fazer.
+
+- **Assinatura única:** imagem no fim do corpo, `width="600"`, `style="max-width:100%;height:auto"`, dentro de um `div` com a versão (`data-assinatura-versao`). No envio, embutida por `cid`; na prévia, por `data:`. Uma assinatura só por sistema, cadastrada numa tela própria e versionada. Sem assinatura cadastrada, o e-mail sai sem ela e a prévia mostra o aviso "Sem assinatura cadastrada: o e-mail sai sem assinatura." (`alert-warning`).
+- **Prévia em todo envio:** botão secundário "Ver prévia" (ícone `preview`) no formulário e "Prévia" em cada linha de cadastros que enviam. Mostra assunto, Para, Cópia, anexos e o corpo com a assinatura, sem enviar nem gravar. Corpo num `iframe` com `sandbox=""` e `referrerpolicy="no-referrer"`. Qualquer mudança no formulário apaga a prévia. Quando o envio só sai se algo acontecer (alerta), a prévia diz que nada seria enviado.
+- **Tabelas para dados:** item com mais de um campo vai em tabela com cabeçalho; lista com marcadores só para itens de um campo (avisos, observações). Dados do envio (período, filtros, anexos) num quadro de duas colunas campo/valor.
+- **Estilo da tabela (sempre em linha, por causa dos clientes de e-mail):** `border-collapse:collapse`; célula `padding:6px 12px;border-bottom:1px solid #dfe4e8`; cabeçalho `background:#214f78;color:#fff;font-weight:bold;text-align:left`; valores `text-align:right;white-space:nowrap`; negativos `color:#8f2929`; linha de total `font-weight:bold;background:#edf3f8`. Fonte do corpo Arial/Helvetica 14px, cor `#172433`; rodapé 12px `#657282`.
+- **Versão em texto:** todo e-mail tem a versão texto; tabelas viram linhas com colunas separadas por ` | `.
+- **Segurança:** texto de dados sempre escapado; mensagem livre passa pela limpeza do Rich Text Editor.
+
 ### Recipient Input (destinatários com sugestões)
 
 Campo de e-mails em etiquetas (Para e Cópia) com sugestões da própria aplicação. Nasceu no portal de fluxo de caixa: a sugestão do navegador aparecia com nomes soltos e, ao clicar, não preenchia o campo, porque o campo transforma o texto em etiqueta ao perder o foco.

@@ -1,5 +1,10 @@
 # Changelog — WinThor Design System
 
+## [1.3.1] — 2026-12-06
+
+### Documentação
+- Nova seção **E-mails do portal** em `enterprise_b2b_design_system.md`: assinatura única no fim de todo e-mail (cid no envio, data: na prévia, aviso quando não há), prévia obrigatória em todo lugar que envia (iframe com `sandbox=""`, some quando o formulário muda) e dados com mais de um campo em tabelas com estilo em linha (cabeçalho azul, valores à direita, negativos em vermelho, total em destaque). Sem mudança no SCSS nem nos protótipos.
+
 ## [1.3.0] — 2026-12-06
 
 ### Adicionado

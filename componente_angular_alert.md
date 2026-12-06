@@ -169,8 +169,4 @@ Veja a [demonstração interativa](component_alert/code.html) (variante `alert-f
 
 ## Superfície semântica clara — v1.2.0
 
-Para uma superfície clara em contexto escuro, componha explicitamente
-`class="eb-alert eb-alert-warning eb-semantic-light"` no elemento do alerta,
-com texto em elementos descendentes que herdam a cor. A classe não ativa tema global.
-Não aplique ao toast de fundo escuro. As variantes anteriores permanecem disponíveis;
-verifique texto e fundo computados, incluindo títulos e links, com contraste ≥4,5:1.
+Para uma superfície clara em contexto escuro, componha explicitamente `class="eb-alert eb-alert-warning eb-semantic-light"` no elemento do alerta, com texto em elementos descendentes que herdam a cor. A classe não ativa tema global. Não aplique ao toast de fundo escuro. As variantes anteriores permanecem disponíveis; verifique texto e fundo computados, incluindo títulos e links, com contraste ≥4,5:1.

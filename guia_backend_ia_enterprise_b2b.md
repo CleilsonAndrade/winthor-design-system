@@ -126,13 +126,6 @@ No pacote exportado do Stitch, os dez arquivos completos de componentes ficam or
 
 ## Composições da v1.2.0
 
-Consulte [os exemplos SCSS e Angular](componentes_angular_kit_completo.md#10-composições-scss--v120)
-e [carregamento](component_loading/code.html). Labels ficam acima dos campos;
-placeholders exemplificam formato. Use um seletor apenas para modos exclusivos,
-limpando o valor na troca. Ações de formulário usam primária preenchida e secundária
-vazada com `type="button"` para Cancelar/Voltar. KPI não modifica os totalizadores.
+Consulte [os exemplos SCSS e Angular](componentes_angular_kit_completo.md#10-composições-scss--v120) e [carregamento](component_loading/code.html). Labels ficam acima dos campos; placeholders exemplificam formato. Use um seletor apenas para modos exclusivos, limpando o valor na troca. Ações de formulário usam primária preenchida e secundária vazada com `type="button"` para Cancelar/Voltar. KPI não modifica os totalizadores.
 
-Safe Triangle é uma opção por mouse do exemplo de navegação, com cálculo geométrico
-e tolerância máxima de 300 ms; clique continua padrão. A variante semântica clara
-é explícita e local, sem mecanismo global de Dark Mode. Não aplique os novos contratos
-indiscriminadamente a consumidores existentes. Os estilos novos não requerem Tailwind.
+Safe Triangle é uma opção por mouse do exemplo de navegação, com cálculo geométrico e tolerância máxima de 300 ms; clique continua padrão. A variante semântica clara é explícita e local, sem mecanismo global de Dark Mode. Não aplique os novos contratos indiscriminadamente a consumidores existentes. Os estilos novos não requerem Tailwind.

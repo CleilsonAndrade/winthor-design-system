@@ -705,16 +705,11 @@ O controle foi aplicado na primeira etapa de Novo orçamento e Novo pedido. A or
 
 ## 10. Composições SCSS — v1.2.0
 
-Os exemplos anteriores usam utilitários dos protótipos Tailwind. Eles não são classes
-fornecidas pelo pacote. As composições abaixo precisam somente do SCSS oficial;
-não são componentes Angular compilados nem exigem Tailwind.
+Os exemplos anteriores usam utilitários dos protótipos Tailwind. Eles não são classes fornecidas pelo pacote. As composições abaixo precisam somente do SCSS oficial; não são componentes Angular compilados nem exigem Tailwind.
 
 ### Carregamento local, sem serviço ou interceptor
 
-O chamador fornece uma operação cancelável. Escolha `table`/`card` para estrutura
-conhecida e `dynamic` para estrutura desconhecida. Abaixo de 1 s nenhum indicador.
-O abort é cooperativo; a geração impede que respostas antigas substituam a atual.
-`markForCheck()` notifica as mudanças assíncronas também em aplicações sem Zone.js.
+O chamador fornece uma operação cancelável. Escolha `table`/`card` para estrutura conhecida e `dynamic` para estrutura desconhecida. Abaixo de 1 s nenhum indicador. O abort é cooperativo; a geração impede que respostas antigas substituam a atual. `markForCheck()` notifica as mudanças assíncronas também em aplicações sem Zone.js.
 
 ```ts
 import { ChangeDetectorRef, Component, inject, Input, OnDestroy } from '@angular/core';
@@ -828,10 +823,7 @@ export class LoadingExampleComponent implements OnDestroy {
 </label>
 ```
 
-`save`, `cancel`, `selected` e `disabled` pertencem ao componente da aplicação.
-`ngSubmit` requer `FormsModule`. O label envolve o input; não adicione handler de
-clique ao contêiner, nem `role="button"`, pois isso duplicaria a ativação nativa.
-A composição KPI não altera `.eb-total-value`.
+`save`, `cancel`, `selected` e `disabled` pertencem ao componente da aplicação. `ngSubmit` requer `FormsModule`. O label envolve o input; não adicione handler de clique ao contêiner, nem `role="button"`, pois isso duplicaria a ativação nativa. A composição KPI não altera `.eb-total-value`.
 
 ### Seletor para critérios mutuamente exclusivos
 
@@ -883,34 +875,18 @@ export class SearchModeExampleComponent {
 }
 ```
 
-Apenas um valor existe. Mudar o modo limpa o anterior. Não aplique esta composição
-quando a regra exigir busca combinada; mantenha os critérios combináveis existentes.
+Apenas um valor existe. Mudar o modo limpa o anterior. Não aplique esta composição quando a regra exigir busca combinada; mantenha os critérios combináveis existentes.
 
 
 ### Composição e geometria dos exemplos — DS-R05.1
 
-- Use `.eb-main` uma vez no shell da página. Um protótipo que já tem padding externo
-  incorpora os cards diretamente; não deve aninhar outro `.eb-main`.
-- O seletor exclusivo demonstra uma opção de grid horizontal quando cabe, com
-  empilhamento em telas estreitas. Essa composição não é regra geral de formulário.
-- No carregamento, agrupe ações em `.eb-card-footer`. O slot opcional
-  `[loading-secondary]` permite colocar a ação secundária ao lado de Carregar:
-  `<app-loading-example ...><button loading-secondary type="button" class="eb-btn eb-btn-secondary">Destruir exemplo</button></app-loading-example>`.
-  O chamador continua responsável pelo handler e pela montagem/destruição.
-- Skeleton deve acompanhar a estrutura e a altura do conteúdo previsto: o exemplo
-  de tabela reserva conteúdo mínimo de duas linhas de 20 px por célula, além do padding; a
-  descrição do card Angular reserva duas linhas de 20 px em ambos os estados, sem truncar descrições maiores. Quantidades de itens
-  desconhecidas não garantem altura final idêntica ao placeholder.
-- Em páginas que também usam reset de formulários do Tailwind, carregue o CSS
-  oficial após esse reset para preservar altura 40 px e raio 12 px dos controles.
-  Isso não torna Tailwind necessário ao pacote.
+- Use `.eb-main` uma vez no shell da página. Um protótipo que já tem padding externo incorpora os cards diretamente; não deve aninhar outro `.eb-main`.
+- O seletor exclusivo demonstra uma opção de grid horizontal quando cabe, com empilhamento em telas estreitas. Essa composição não é regra geral de formulário.
+- No carregamento, agrupe ações em `.eb-card-footer`. O slot opcional `[loading-secondary]` permite colocar a ação secundária ao lado de Carregar: `<app-loading-example ...><button loading-secondary type="button" class="eb-btn eb-btn-secondary">Destruir exemplo</button></app-loading-example>`. O chamador continua responsável pelo handler e pela montagem/destruição.
+- Skeleton deve acompanhar a estrutura e a altura do conteúdo previsto: o exemplo de tabela reserva conteúdo mínimo de duas linhas de 20 px por célula, além do padding; a descrição do card Angular reserva duas linhas de 20 px em ambos os estados, sem truncar descrições maiores. Quantidades de itens desconhecidas não garantem altura final idêntica ao placeholder.
+- Em páginas que também usam reset de formulários do Tailwind, carregue o CSS oficial após esse reset para preservar altura 40 px e raio 12 px dos controles. Isso não torna Tailwind necessário ao pacote.
 
 
 ### Indicação visual de select nos exemplos — DS-R05.2
 
-O reset de formulários do Tailwind usa `appearance:none` e uma seta SVG de fundo.
-O shorthand `background` do estilo base pode limpar essa imagem. Nos exemplos que
-misturam esse reset com o SCSS oficial, a composição local declara explicitamente
-`background-image`, posição, tamanho e padding direito de 40 px, reproduzindo a seta
-legada de 20 px. Não modifica `.eb-select` global nem torna Tailwind obrigatório.
-O elemento continua sendo `<select>` nativo, com foco, teclado, toque e disabled.
+O reset de formulários do Tailwind usa `appearance:none` e uma seta SVG de fundo. O shorthand `background` do estilo base pode limpar essa imagem. Nos exemplos que misturam esse reset com o SCSS oficial, a composição local declara explicitamente `background-image`, posição, tamanho e padding direito de 40 px, reproduzindo a seta legada de 20 px. Não modifica `.eb-select` global nem torna Tailwind obrigatório. O elemento continua sendo `<select>` nativo, com foco, teclado, toque e disabled.

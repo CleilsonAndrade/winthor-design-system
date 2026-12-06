@@ -21,86 +21,59 @@
 ## [1.2.0] — 2026-12-05
 
 ### Adicionado
-- Nove classes SCSS aditivas: `eb-semantic-light`, `eb-skeleton`,
-  `eb-skeleton-table`, `eb-skeleton-card`, `eb-spinner`, `eb-card-kpi`,
-  `eb-kpi-value`, `eb-kpi-support` e `eb-checkbox`.
-- Protótipo de carregamento e exemplos Angular com atraso de 1 s, cancelamento,
-  proteção contra respostas antigas e finalização em sucesso, erro e vazio.
-- Safe Triangle opcional por ponteiro com tolerância aproximada de 300 ms,
-  preservando clique como padrão, teclado, Escape, foco e categoria ativa.
-- Composições de KPI, par de ações, pesquisa exclusiva, labels fixos e checkbox
-  nativo, com documentação do mapeamento Stitch para as classes implementadas.
+- Nove classes SCSS aditivas: `eb-semantic-light`, `eb-skeleton`, `eb-skeleton-table`, `eb-skeleton-card`, `eb-spinner`, `eb-card-kpi`, `eb-kpi-value`, `eb-kpi-support` e `eb-checkbox`.
+- Protótipo de carregamento e exemplos Angular com atraso de 1 s, cancelamento, proteção contra respostas antigas e finalização em sucesso, erro e vazio.
+- Safe Triangle opcional por ponteiro com tolerância aproximada de 300 ms, preservando clique como padrão, teclado, Escape, foco e categoria ativa.
+- Composições de KPI, par de ações, pesquisa exclusiva, labels fixos e checkbox nativo, com documentação do mapeamento Stitch para as classes implementadas.
 - Testes de compatibilidade, comportamento, geometria e selects com/sem Tailwind.
 
 ### Ajustado nos exemplos
-- Alinhamento de cards sem padding de shell duplicado, geometria de controles e
-  hierarquia de ações, reutilizando as classes oficiais.
-- Skeleton e conteúdo previsto reservam a mesma geometria mínima; valores
-  monetários extensos permanecem completos, sem redução indiscriminada da fonte.
-- Tabelas de referência têm larguras mínimas locais e regiões de rolagem rotuladas.
-  A pesquisa horizontal é uma composição opcional, não uma regra global.
+- Alinhamento de cards sem padding de shell duplicado, geometria de controles e hierarquia de ações, reutilizando as classes oficiais.
+- Skeleton e conteúdo previsto reservam a mesma geometria mínima; valores monetários extensos permanecem completos, sem redução indiscriminada da fonte.
+- Tabelas de referência têm larguras mínimas locais e regiões de rolagem rotuladas. A pesquisa horizontal é uma composição opcional, não uma regra global.
 - Exemplos Angular notificam mudanças assíncronas também sem Zone.js.
-- Seta SVG dos selects declarada na composição local dos exemplos, com espaço
-  interno de 40 px, preservando foco, teclado, toque e disabled. **A classe global
-  `.eb-select` e seu padding não foram alterados.**
+- Seta SVG dos selects declarada na composição local dos exemplos, com espaço interno de 40 px, preservando foco, teclado, toque e disabled. **A classe global `.eb-select` e seu padding não foram alterados.**
 
 ### Compatibilidade e homologação
-- Preservadas as 56 classes anteriores, os tokens e a fonte-raiz; CSS anterior
-  permanece prefixo idêntico do CSS 1.2.0 com Sass 1.97.3.
-- SCSS mantido idêntico ao homologado na DS-R04. Login preservado integralmente,
-  incluindo modo Git. Nenhum projeto consumidor alterado.
-- Distribuição continua somente com SCSS, README e package.json; sem biblioteca
-  Angular compilada, dependências novas ou mecanismo global de Dark Mode.
+- Preservadas as 56 classes anteriores, os tokens e a fonte-raiz; CSS anterior permanece prefixo idêntico do CSS 1.2.0 com Sass 1.97.3.
+- SCSS mantido idêntico ao homologado na DS-R04. Login preservado integralmente, incluindo modo Git. Nenhum projeto consumidor alterado.
+- Distribuição continua somente com SCSS, README e package.json; sem biblioteca Angular compilada, dependências novas ou mecanismo global de Dark Mode.
 - 13 testes iniciais aprovados; regressões afetadas repetidas após as correções.
-- Exemplos Angular 21.2.25 compilados e executados em navegador. Layouts conferidos
-  em 1440, 1280, 768, 390 e 320 px com Inter e recursos externos dos protótipos.
-- Contraste mínimo de 16,26:1 nos oito cenários semânticos iniciais; 20 comparações
-  de skeleton/conteúdo final com diferença de altura de 0 px após DS-R05.1.
-- 19 testes de selects em 1280/390/320 px com/sem Tailwind e duas regressões
-  diretamente afetadas aprovados na DS-R05.2.
+- Exemplos Angular 21.2.25 compilados e executados em navegador. Layouts conferidos em 1440, 1280, 768, 390 e 320 px com Inter e recursos externos dos protótipos.
+- Contraste mínimo de 16,26:1 nos oito cenários semânticos iniciais; 20 comparações de skeleton/conteúdo final com diferença de altura de 0 px após DS-R05.1.
+- 19 testes de selects em 1280/390/320 px com/sem Tailwind e duas regressões diretamente afetadas aprovados na DS-R05.2.
 - Aceite visual humano aprovado após DS-R05.2; publicação v1.2.0 autorizada.
 
 ### Limitações
-- Toque validado por emulação; dispositivos físicos, leitores de tela e outros
-  motores de navegador não homologados.
-- Altura final pode crescer quando quantidade de registros ou texto ainda é
-  desconhecida. Tabelas densas mobile continuam exigindo rolagem interna.
-- Protótipos legados usam Tailwind via CDN; esses utilitários não são fornecidos
-  pelo pacote. Fontes Inter e Material Symbols continuam sob responsabilidade
-  da aplicação.
+- Toque validado por emulação; dispositivos físicos, leitores de tela e outros motores de navegador não homologados.
+- Altura final pode crescer quando quantidade de registros ou texto ainda é desconhecida. Tabelas densas mobile continuam exigindo rolagem interna.
+- Protótipos legados usam Tailwind via CDN; esses utilitários não são fornecidos pelo pacote. Fontes Inter e Material Symbols continuam sob responsabilidade da aplicação.
 
 ## [1.1.0] — 2026-11-30
 
 ### Adicionado
-- `styles/enterprise-b2b.scss`: tokens, base e classes `eb-*`, copiados do `src/styles.scss` do
-  `winthor-cash-flow-web` (commit `64a19a1`), implementação de referência da v1.0.0.
-- `package.json` para instalar os estilos por versão (`npm install github:CleilsonAndrade/winthor-design-system#v1.1.0`);
-  o pacote instalado contém só `styles/`, `README.md` e `package.json`.
+- `styles/enterprise-b2b.scss`: tokens, base e classes `eb-*`, copiados do `src/styles.scss` do `winthor-cash-flow-web` (commit `64a19a1`), implementação de referência da v1.0.0.
+- `package.json` para instalar os estilos por versão (`npm install github:CleilsonAndrade/winthor-design-system#v1.1.0`); o pacote instalado contém só `styles/`, `README.md` e `package.json`.
 
 ### Validação
-- Pacote gerado com `npm pack`, instalado num projeto de teste e compilado com Sass 1.97.3 via
-  `@use 'winthor-design-system/styles/enterprise-b2b'`: CSS idêntico, byte a byte, ao do Fluxo de Caixa.
+- Pacote gerado com `npm pack`, instalado num projeto de teste e compilado com Sass 1.97.3 via `@use 'winthor-design-system/styles/enterprise-b2b'`: CSS idêntico, byte a byte, ao do Fluxo de Caixa.
 
 Nenhuma regra ou protótipo da v1.0.0 mudou.
 
 ## [1.0.0] — 2026-11-30
 
-Primeira versão versionada, a partir do pacote exportado do Stitch e dos ajustes homologados no login do Portal de
-Importação contra o Fluxo de Caixa.
+Primeira versão versionada, a partir do pacote exportado do Stitch e dos ajustes homologados no login do Portal de Importação contra o Fluxo de Caixa.
 
 ### Regras
 - Fonte-raiz obrigatória de 16px (`html`), com texto em 14px (`body`).
-- Login: ícone da marca em 18px, 4px abaixo do eyebrow, rótulos `label-lg`, placeholders `Usuário`/`Senha`, botão
-  `Entrar` de 48px sem ícone e com texto em peso 700.
+- Login: ícone da marca em 18px, 4px abaixo do eyebrow, rótulos `label-lg`, placeholders `Usuário`/`Senha`, botão `Entrar` de 48px sem ícone e com texto em peso 700.
 - Erro de acesso no card e na notificação flutuante.
-- Notificação flutuante no canto superior direito, deslizando pela direita; erro com ícone `cancel`; 5s para sucesso e
-  10s para erro e aviso.
+- Notificação flutuante no canto superior direito, deslizando pela direita; erro com ícone `cancel`; 5s para sucesso e 10s para erro e aviso.
 - Título da aba no formato `<Página> | <Nome do sistema>`.
 - Favicon SVG com as iniciais do sistema em branco sobre `#214F78`.
 
 ### Sanitização do pacote do Stitch
-- Removidas as telas de aplicações específicas (portal comercial, portal de importação, conferência cadastral,
-  consulta financeira, documentos e anexos, prévia de alerta e e-mail) e a especificação `portal_comercial_stitch.md`.
+- Removidas as telas de aplicações específicas (portal comercial, portal de importação, conferência cadastral, consulta financeira, documentos e anexos, prévia de alerta e e-mail) e a especificação `portal_comercial_stitch.md`.
 - Fotos reais de produto embutidas (≈1 MB cada) trocadas por um marcador SVG neutro.
 - Códigos, nomes, EAN e descrições de produtos do cadastro trocados por dados de exemplo.
 - Links internos corrigidos para os arquivos que permaneceram.

@@ -1,7 +1,6 @@
 # WinThor Design System (Enterprise B2B)
 
-Fonte única do design system das aplicações web WinThor: regras, tokens e protótipos de componentes.
-Versionado por tags (`vMAIOR.MENOR.CORREÇÃO`), com histórico em [CHANGELOG.md](CHANGELOG.md).
+Fonte única do design system das aplicações web WinThor: regras, tokens e protótipos de componentes. Versionado por tags (`vMAIOR.MENOR.CORREÇÃO`), com histórico em [CHANGELOG.md](CHANGELOG.md).
 
 ## Conteúdo
 
@@ -16,8 +15,7 @@ Versionado por tags (`vMAIOR.MENOR.CORREÇÃO`), com histórico em [CHANGELOG.md
 | `styles/enterprise-b2b.scss` | Implementação em SCSS: tokens (`:root`), base (fonte-raiz 16px, campos, ícones) e classes `eb-*`. É o conteúdo funcional instalado nas aplicações. |
 | `package.json` | Permite instalar os estilos por versão. |
 
-Telas de aplicações específicas (portal comercial, portal de importação etc.) não ficam aqui: pertencem ao repositório
-de cada aplicação.
+Telas de aplicações específicas (portal comercial, portal de importação etc.) não ficam aqui: pertencem ao repositório de cada aplicação.
 
 ## Como usar os estilos numa aplicação Angular
 
@@ -32,9 +30,7 @@ de cada aplicação.
    Estilos específicos da aplicação continuam no próprio `styles.scss`, abaixo dessa linha.
 3. Manter no `index.html` as fontes Inter e Material Symbols Outlined (o pacote não as carrega).
 
-O repositório é público: a instalação funciona no ambiente local e no GitHub Actions das aplicações sem token
-adicional. Por isso, nunca inclua aqui nomes de empresa, fotos reais, dados de cadastro, credenciais ou caminhos
-internos; use apenas dados fictícios.
+O repositório é público: a instalação funciona no ambiente local e no GitHub Actions das aplicações sem token adicional. Por isso, nunca inclua aqui nomes de empresa, fotos reais, dados de cadastro, credenciais ou caminhos internos; use apenas dados fictícios.
 
 ## Como versionar uma mudança
 
@@ -58,10 +54,7 @@ Quando o Stitch gerar uma nova versão da pasta, copie o conteúdo para uma bran
 
 ## Versão 1.2.0
 
-Versão aprovada tecnicamente e no aceite visual humano após DS-R05.2, em 2026-12-05.
-Instale pela tag imutável `v1.2.0`, preservando o import existente. A distribuição
-continua restrita a `styles/enterprise-b2b.scss`, `README.md` e `package.json`.
-Protótipos e testes ficam no Git; o pacote não fornece componentes Angular compilados.
+Versão aprovada tecnicamente e no aceite visual humano após DS-R05.2, em 2026-12-05. Instale pela tag imutável `v1.2.0`, preservando o import existente. A distribuição continua restrita a `styles/enterprise-b2b.scss`, `README.md` e `package.json`. Protótipos e testes ficam no Git; o pacote não fornece componentes Angular compilados.
 
 | Classe nova | Uso |
 |---|---|
@@ -75,30 +68,15 @@ Protótipos e testes ficam no Git; o pacote não fornece componentes Angular com
 | `.eb-kpi-support` | Meta ou complemento em nível visual secundário. |
 | `.eb-checkbox` | Label com checkbox nativo, alvo mínimo de 24×24 px e foco visível. |
 
-Veja o [mapeamento entre identificadores Stitch e classes reais](enterprise_b2b_design_system.md#contratos-de-implementação--v120).
-[Carregamento](component_loading/code.html) demonstra atraso de 1 s, cancelamento e
-finalização em sucesso, erro e vazio. [Navegação](component_navigation/code.html)
-conserva clique como padrão e oferece Safe Triangle opcional por ponteiro.
+Veja o [mapeamento entre identificadores Stitch e classes reais](enterprise_b2b_design_system.md#contratos-de-implementação--v120). [Carregamento](component_loading/code.html) demonstra atraso de 1 s, cancelamento e finalização em sucesso, erro e vazio. [Navegação](component_navigation/code.html) conserva clique como padrão e oferece Safe Triangle opcional por ponteiro.
 
-As composições de pesquisa exclusiva, ações de formulário e labels reutilizam
-classes existentes. O grid horizontal de pesquisa e as larguras mínimas de tabelas
-são locais aos exemplos, sem redefinir os contratos dos consumidores. A seta dos
-selects também pertence à composição dos exemplos: **a classe global `.eb-select`
-não recebeu seta nem alteração de padding**. Não há mecanismo global de Dark Mode,
-serviço global de carregamento ou nova dependência obrigatória.
+As composições de pesquisa exclusiva, ações de formulário e labels reutilizam classes existentes. O grid horizontal de pesquisa e as larguras mínimas de tabelas são locais aos exemplos, sem redefinir os contratos dos consumidores. A seta dos selects também pertence à composição dos exemplos: **a classe global `.eb-select` não recebeu seta nem alteração de padding**. Não há mecanismo global de Dark Mode, serviço global de carregamento ou nova dependência obrigatória.
 
-Protótipos anteriores usam Tailwind via CDN e conservam suas configurações.
-O pacote SCSS não fornece esses utilitários e não exige Tailwind. Para os exemplos
-novos, compile `styles/enterprise-b2b.scss` como `styles/enterprise-b2b.css` em uma
-**cópia temporária** do repositório e sirva essa cópia por HTTP. CSS gerado não deve
-ser versionado. Fontes continuam sob responsabilidade da aplicação.
+Protótipos anteriores usam Tailwind via CDN e conservam suas configurações. O pacote SCSS não fornece esses utilitários e não exige Tailwind. Para os exemplos novos, compile `styles/enterprise-b2b.scss` como `styles/enterprise-b2b.css` em uma **cópia temporária** do repositório e sirva essa cópia por HTTP. CSS gerado não deve ser versionado. Fontes continuam sob responsabilidade da aplicação.
 
 ### Verificação local reproduzível
 
-Sem dependências permanentes: use instalações já disponíveis de Sass e Playwright.
-`SASS_MODULE` aponta para o módulo Sass; `NODE_PATH` permite localizar Playwright;
-`ANGULAR_NODE_MODULES` aponta para uma instalação Angular existente;
-`BROWSER_EXECUTABLE` é opcional para um Chromium já instalado.
+Sem dependências permanentes: use instalações já disponíveis de Sass e Playwright. `SASS_MODULE` aponta para o módulo Sass; `NODE_PATH` permite localizar Playwright; `ANGULAR_NODE_MODULES` aponta para uma instalação Angular existente; `BROWSER_EXECUTABLE` é opcional para um Chromium já instalado.
 
 ```bash
 SASS_MODULE=/caminho/node_modules/sass \
@@ -108,22 +86,12 @@ DS_EVIDENCE_DIR=/tmp/ds-test-evidence \
 node --test tests/design-system.test.cjs
 ```
 
-A suíte compila v1.1.0 e a versão atual com o mesmo Sass, compara contratos anteriores,
-valida classes, pacote, referências, login e comportamentos no Chromium. Não instala
-pacotes, chama APIs nem altera consumidores. Evidências ficam fora do pacote.
-A suíte bloqueia recursos externos para ser reproduzível: não homologa o layout
-legado com Tailwind CDN nem as fontes remotas. Os testes de ponteiro usam eventos
-controlados e geometria conhecida. A homologação complementar executou exemplos Angular e interações com mouse,
-teclado e toque emulado; o aceite visual humano foi aprovado após DS-R05.2.
-Leitores de tela, dispositivos físicos e outros motores de navegador não foram homologados.
+A suíte compila v1.1.0 e a versão atual com o mesmo Sass, compara contratos anteriores, valida classes, pacote, referências, login e comportamentos no Chromium. Não instala pacotes, chama APIs nem altera consumidores. Evidências ficam fora do pacote. A suíte bloqueia recursos externos para ser reproduzível: não homologa o layout legado com Tailwind CDN nem as fontes remotas. Os testes de ponteiro usam eventos controlados e geometria conhecida. A homologação complementar executou exemplos Angular e interações com mouse, teclado e toque emulado; o aceite visual humano foi aprovado após DS-R05.2. Leitores de tela, dispositivos físicos e outros motores de navegador não foram homologados.
 
 
 ### Aceite visual e geometria — DS-R05.1
 
-A revisão DS-R05.1 corrigiu a composição visual; as correções foram aceitas pelo
-usuário após DS-R05.2.
-Não considere ausência de overflow uma aprovação de alinhamento ou legibilidade.
-Para uma prévia isolada já preparada, execute as verificações complementares:
+A revisão DS-R05.1 corrigiu a composição visual; as correções foram aceitas pelo usuário após DS-R05.2. Não considere ausência de overflow uma aprovação de alinhamento ou legibilidade. Para uma prévia isolada já preparada, execute as verificações complementares:
 
 ```bash
 DS_PREVIEW_URL=http://127.0.0.1:39289 \
@@ -132,22 +100,14 @@ NODE_PATH=/caminho/node_modules \
 node --test tests/visual-acceptance.test.cjs
 ```
 
-Use `BROWSER_EXECUTABLE` quando necessário. A suíte usa Inter e recursos externos dos
-protótipos, mede bordas de cards equivalentes, altura/raio de controles, alinhamento,
-espaçamento e skeleton versus conteúdo final. Tolerância geométrica: até 1 px.
-Variantes compactas e componentes de conteúdo diferente não precisam ter dimensões
-iguais. A prévia deve servir apenas artefatos públicos copiados, nunca a raiz Git.
+Use `BROWSER_EXECUTABLE` quando necessário. A suíte usa Inter e recursos externos dos protótipos, mede bordas de cards equivalentes, altura/raio de controles, alinhamento, espaçamento e skeleton versus conteúdo final. Tolerância geométrica: até 1 px. Variantes compactas e componentes de conteúdo diferente não precisam ter dimensões iguais. A prévia deve servir apenas artefatos públicos copiados, nunca a raiz Git.
 
-O grid horizontal do seletor e as larguras mínimas dos protótipos de tabela são
-composições locais homologadas; não constituem alteração global de classes
-nem regra obrigatória para formulários ou tabelas dos consumidores.
+O grid horizontal do seletor e as larguras mínimas dos protótipos de tabela são composições locais homologadas; não constituem alteração global de classes nem regra obrigatória para formulários ou tabelas dos consumidores.
 
 
 ### Selects com e sem Tailwind — DS-R05.2
 
-Os exemplos usam indicação visual local compatível com o acabamento legado,
-sem alterar o contrato global `.eb-select`. A seta SVG decorativa não substitui
-ou intercepta o controle HTML nativo. Execute apenas a homologação afetada:
+Os exemplos usam indicação visual local compatível com o acabamento legado, sem alterar o contrato global `.eb-select`. A seta SVG decorativa não substitui ou intercepta o controle HTML nativo. Execute apenas a homologação afetada:
 
 ```bash
 DS_PREVIEW_URL=http://127.0.0.1:39289 \
@@ -156,6 +116,4 @@ NODE_PATH=/caminho/node_modules \
 node --test tests/select-acceptance.test.cjs
 ```
 
-A suíte cobre 1280, 390 e 320 px, com e sem Tailwind, incluindo foco, teclado,
-espaço para a seta e disabled. Toque é emulado; dispositivos físicos e leitores
-de tela continuam dependendo de homologação própria.
+A suíte cobre 1280, 390 e 320 px, com e sem Tailwind, incluindo foco, teclado, espaço para a seta e disabled. Toque é emulado; dispositivos físicos e leitores de tela continuam dependendo de homologação própria.

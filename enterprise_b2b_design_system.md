@@ -301,26 +301,15 @@ No pacote exportado do Stitch, cada arquivo de componente é empacotado em sua p
 
 ### Rich Text Editor (mensagem de e-mail)
 
-Editor do corpo/mensagem de e-mails enviados pelos portais. Padrão nascido no portal de análise de crédito e
-consolidado com tabela no portal de fluxo de caixa.
+Editor do corpo/mensagem de e-mails enviados pelos portais. Padrão nascido no portal de análise de crédito e consolidado com tabela no portal de fluxo de caixa.
 
-- **Estrutura:** rótulo → barra (`role="toolbar"`) → faixa de ajuste opcional (imagem ou tabela, `role="group"`) →
-  área editável (`role="textbox"`, `aria-multiline="true"`) → dica. Barra, faixa e área unidas (cantos de 8px só nas
-  pontas).
-- **Barra:** N, I, S, • Lista, 1. Lista, ▦ Tabela, Anexar imagem; botões brancos com borda `#C5D2DD`, texto
-  `brand-navy`, 13px/700, **8px entre botões**.
-- **Área:** Arial 14px, `line-height: 1.6`, padding 18px, `min-height: 310px`, `max-height: 650px`, rolagem interna;
-  nunca `textarea` com redimensionamento livre. Placeholder por `::before` com o mesmo recuo do texto.
-- **Imagens:** PNG/JPG embutidas (colar, arrastar, botão); até 4, 1 MB cada, 2 MB no total; faixa verde
-  (`#EDF8F5`/`#B9DCD2`/`#245C52`): largura 120–720px (passo 20), mover, excluir, concluir.
-- **Tabela:** faixa `brand-soft` Inserir tabela (linhas 1–30, colunas 1–8, cabeçalho opcional); com o cursor numa
-  célula: + Linha abaixo, + Coluna à direita, Excluir linha, Excluir coluna, **Excluir tabela** (`danger`). Estilos
-  sempre em linha: tabela `border-collapse:collapse;width:100%`; célula
-  `border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top`; cabeçalho + `background-color:#edf3f8;text-align:left`.
+- **Estrutura:** rótulo → barra (`role="toolbar"`) → faixa de ajuste opcional (imagem ou tabela, `role="group"`) → área editável (`role="textbox"`, `aria-multiline="true"`) → dica. Barra, faixa e área unidas (cantos de 8px só nas pontas).
+- **Barra:** N, I, S, • Lista, 1. Lista, ▦ Tabela, Anexar imagem; botões brancos com borda `#C5D2DD`, texto `brand-navy`, 13px/700, **8px entre botões**.
+- **Área:** Arial 14px, `line-height: 1.6`, padding 18px, `min-height: 310px`, `max-height: 650px`, rolagem interna; nunca `textarea` com redimensionamento livre. Placeholder por `::before` com o mesmo recuo do texto.
+- **Imagens:** PNG/JPG embutidas (colar, arrastar, botão); até 4, 1 MB cada, 2 MB no total; faixa verde (`#EDF8F5`/`#B9DCD2`/`#245C52`): largura 120–720px (passo 20), mover, excluir, concluir.
+- **Tabela:** faixa `brand-soft` Inserir tabela (linhas 1–30, colunas 1–8, cabeçalho opcional); com o cursor numa célula: + Linha abaixo, + Coluna à direita, Excluir linha, Excluir coluna, **Excluir tabela** (`danger`). Estilos sempre em linha: tabela `border-collapse:collapse;width:100%`; célula `border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top`; cabeçalho + `background-color:#edf3f8;text-align:left`.
 - **Erros:** `alert-floating-toast`, não inline.
-- **Backend obrigatório:** `sanitize-html` (lista fechada de tags, atributos e estilos); recusar imagem externa ou SVG
-  com mensagem clara; imagens como anexos `cid` no envio; `data:` só na prévia; prévia em `iframe` com `sandbox=""`;
-  tabela sem texto não conta como conteúdo; versão texto do e-mail sem tags.
+- **Backend obrigatório:** `sanitize-html` (lista fechada de tags, atributos e estilos); recusar imagem externa ou SVG com mensagem clara; imagens como anexos `cid` no envio; `data:` só na prévia; prévia em `iframe` com `sandbox=""`; tabela sem texto não conta como conteúdo; versão texto do e-mail sem tags.
 
 ### E-mails do portal (assinatura, prévia e tabelas)
 
@@ -376,8 +365,7 @@ Campo de e-mails em etiquetas (Para e Cópia) com sugestões da própria aplica�
 
 ## Contratos de implementação — v1.2.0
 
-Os nomes de catálogo do Stitch (`data-component-id`) não são classes CSS.
-O pacote distribui SCSS; exemplos Angular e protótipos não são uma biblioteca compilada.
+Os nomes de catálogo do Stitch (`data-component-id`) não são classes CSS. O pacote distribui SCSS; exemplos Angular e protótipos não são uma biblioteca compilada.
 
 | Identificador / regra | Classes reais / comportamento |
 |---|---|
@@ -392,35 +380,20 @@ O pacote distribui SCSS; exemplos Angular e protótipos não são uma biblioteca
 | `checkbox-accessible` | `.eb-checkbox` no label com input nativo; sem handler de clique no contêiner |
 | Safe Triangle | Comportamento opcional em `top-nav-bar`, sem nova classe CSS |
 
-- Safe Triangle não muda a abertura padrão por clique. Só a opção explícita por
-  ponteiro usa posição anterior e cantos superiores do submenu inferior; a tolerância
-  é limitada a aproximadamente 300 ms e termina ao sair do triângulo.
-- Carregamento usa atraso de 1 s no comportamento, cancelado ao concluir, falhar,
-  reiniciar ou destruir. Resultado vazio é terminal. Não há serviço global nem interceptor.
-- Skeleton e spinner respeitam movimento reduzido. Blocos decorativos ficam fora
-  da árvore acessível; região usa `aria-busy` e uma mensagem de status.
-- `.eb-semantic-light` requer um fundo claro semântico explícito; não aplicar a
-  botões de fundo escuro nem ao toast escuro. Textos e links internos herdam a cor
-  escura. Medir contraste pelas cores computadas (mínimo 4,5:1).
-- KPI usa `headline-lg` (24/32/700) e `headline-lg-mobile` (20/28/700) no principal,
-  `body-sm` (12/16/400) no complemento. `.eb-total-value` permanece intacta.
-- Cancelar/Voltar usam `type="button"`. Nenhuma composição redefine o login ou
-  o hover homologado de Entrar, Sair, Remover e Excluir.
-- Seletor de modo é exclusivo somente quando a regra de negócio assim exigir;
-  mudar modo limpa o valor anterior. Buscas combinadas continuam permitidas.
-- Checkbox: alvo nativo 24×24 px à esquerda, primeira linha do texto, label clicável,
-  foco por teclado e disabled nativo. Não aninhar outros controles interativos no label.
+- Safe Triangle não muda a abertura padrão por clique. Só a opção explícita por ponteiro usa posição anterior e cantos superiores do submenu inferior; a tolerância é limitada a aproximadamente 300 ms e termina ao sair do triângulo.
+- Carregamento usa atraso de 1 s no comportamento, cancelado ao concluir, falhar, reiniciar ou destruir. Resultado vazio é terminal. Não há serviço global nem interceptor.
+- Skeleton e spinner respeitam movimento reduzido. Blocos decorativos ficam fora da árvore acessível; região usa `aria-busy` e uma mensagem de status.
+- `.eb-semantic-light` requer um fundo claro semântico explícito; não aplicar a botões de fundo escuro nem ao toast escuro. Textos e links internos herdam a cor escura. Medir contraste pelas cores computadas (mínimo 4,5:1).
+- KPI usa `headline-lg` (24/32/700) e `headline-lg-mobile` (20/28/700) no principal, `body-sm` (12/16/400) no complemento. `.eb-total-value` permanece intacta.
+- Cancelar/Voltar usam `type="button"`. Nenhuma composição redefine o login ou o hover homologado de Entrar, Sair, Remover e Excluir.
+- Seletor de modo é exclusivo somente quando a regra de negócio assim exigir; mudar modo limpa o valor anterior. Buscas combinadas continuam permitidas.
+- Checkbox: alvo nativo 24×24 px à esquerda, primeira linha do texto, label clicável, foco por teclado e disabled nativo. Não aninhar outros controles interativos no label.
 
 
 ### Critérios de aceite de composição
 
-- `.eb-main` pertence ao shell; não duplicar seu padding em páginas que já possuem
-  espaçamento externo. Cards do mesmo nível devem compartilhar bordas laterais.
-- Comparar geometrias equivalentes com tolerância de até 1 px: altura, raio, bordas,
-  alinhamento vertical, padding e distância entre label, campo e ajuda. Não impor
-  igualdade a variantes deliberadamente diferentes (por exemplo, campos compactos).
-- Conferir hierarquia e quebra de ações, legibilidade de valores financeiros e
-  rolagem interna de tabelas. Não truncar valores para eliminar overflow.
-- Skeleton e conteúdo previsto devem reservar geometria compatível. Quantidade de
-  registros ou texto ainda desconhecidos podem exigir crescimento posterior.
+- `.eb-main` pertence ao shell; não duplicar seu padding em páginas que já possuem espaçamento externo. Cards do mesmo nível devem compartilhar bordas laterais.
+- Comparar geometrias equivalentes com tolerância de até 1 px: altura, raio, bordas, alinhamento vertical, padding e distância entre label, campo e ajuda. Não impor igualdade a variantes deliberadamente diferentes (por exemplo, campos compactos).
+- Conferir hierarquia e quebra de ações, legibilidade de valores financeiros e rolagem interna de tabelas. Não truncar valores para eliminar overflow.
+- Skeleton e conteúdo previsto devem reservar geometria compatível. Quantidade de registros ou texto ainda desconhecidos podem exigir crescimento posterior.
 - Ausência de overflow horizontal não substitui inspeção visual nem aceite humano.

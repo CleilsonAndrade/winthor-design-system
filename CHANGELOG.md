@@ -1,5 +1,18 @@
 # Changelog — WinThor Design System
 
+## [1.3.3] — 2026-12-06
+
+### Documentação
+- Exemplo Angular da seção **Navegação: abrir detalhe e trocar de página** passa a ser um componente completo (`ListaDetalheComponent`), com a declaração do `injector` (`private readonly injector = inject(Injector);`), sem a qual `afterNextRender` chamado num clique não funciona, e com a troca de página além da abertura do detalhe.
+- Novo protótipo `component_detail_navigation/code.html` (`detail-navigation-demo`): linha que abre o detalhe, paginação no rodapé que volta ao título da lista, foco e movimento reduzido. Dados fictícios.
+
+### Testes
+- Teste no Chromium do protótipo, com e sem movimento reduzido: rolagem até o detalhe e até o título da lista, foco no título certo, lista logo abaixo da barra fixa e filtros no lugar.
+- Teste que compila o exemplo Angular com templates estritos e confere a declaração do `injector`.
+
+### CI
+- Novo `.github/workflows/ci.yml`: o verificador de Markdown (`tools/verificar_markdown.py`) roda a cada push. Os testes do Design System continuam locais, porque dependem do Angular, do Sass e do Playwright já instalados num projeto.
+
 ## [1.3.2] — 2026-12-06
 
 ### Documentação

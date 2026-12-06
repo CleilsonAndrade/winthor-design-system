@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navegação: abrir detalhe e trocar de página — Enterprise B2B</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#214F78',
+        'brand-focus': '#35658F',
+        'brand-soft': '#EDF3F8',
+        'success': '#2E7252',
+        'success-bg': '#EFF8F3',
+        'warning': '#9A6700',
+        'warning-bg': '#FFF9E6',
+        'danger': '#8F2929',
+        'danger-bg': '#FFF3F3',
+        'danger-border': '#E6BCBC',
+        'border': '#DFE4E8',
+        'border-subtle': '#ECEFF2',
+        'text-muted': '#657282',
+        'light-primary': '#214F78',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#183E60',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172433',
+        'light-surface-variant': '#EEF2F5',
+        'light-on-surface-variant': '#636F7F',
+        'light-outline': '#DFE4E8',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#172433',
+        'dark-primary': '#8BB5DE',
+        'dark-on-primary': '#0A294A',
+        'dark-primary-hover': '#A6C8EA',
+        'dark-surface': '#1A232D',
+        'dark-on-surface': '#E4EAF0',
+        'dark-surface-variant': '#253240',
+        'dark-on-surface-variant': '#9AA9B8',
+        'dark-outline': '#3A4A5B',
+        'dark-background': '#10161D',
+        'dark-on-background': '#E4EAF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '200ms',
+        'modal-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+  <style>
+    .dn-nav { position: sticky; top: 0; z-index: 10; height: 56px; display: flex; align-items: center; padding: 0 24px; background: #214F78; color: #fff; font-weight: 600; }
+    .dn-page { max-width: 960px; margin: 0 auto; padding: 24px; display: grid; gap: 24px; font-family: Inter, sans-serif; color: #172433; }
+    .dn-card { background: #fff; border: 1px solid #DFE4E8; border-radius: 12px; padding: 16px 20px; }
+    .dn-anchor { scroll-margin-top: 72px; }
+    .dn-card h2, .dn-card h3 { margin: 0 0 12px; font-size: 18px; outline-offset: 4px; }
+    .dn-table { width: 100%; border-collapse: collapse; }
+    .dn-table th, .dn-table td { text-align: left; padding: 12px; border-bottom: 1px solid #ECEFF2; }
+    .dn-table td:last-child, .dn-table th:last-child { text-align: right; }
+    .dn-table tbody tr { cursor: pointer; }
+    .dn-table tbody tr:hover, .dn-table tbody tr:focus-visible { background: #EDF3F8; }
+    .dn-pager { display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin-top: 12px; }
+    .dn-pager button { min-height: 40px; padding: 0 16px; border: 1px solid #DFE4E8; border-radius: 8px; background: #fff; }
+    .dn-pager button:disabled { opacity: .5; }
+    .dn-skeleton { height: 16px; border-radius: 6px; background: #EEF2F5; margin: 8px 0; }
+    .dn-filler { min-height: 360px; color: #657282; }
+  </style>
+</head>
+<body class="bg-light-background">
+  <header class="dn-nav">Portal de exemplo</header>
+  <main class="dn-page">
+    <section class="dn-card dn-filler" aria-label="Filtros">
+      <h2>Filtros</h2>
+      <p>Área de filtros fictícia. Ao trocar de página, a tela volta para o título da lista, e não para o topo da página: os filtros ficam no lugar.</p>
+    </section>
+
+    <section id="dn-lista" class="dn-card dn-anchor" aria-labelledby="dn-lista-titulo" data-component="detail-navigation-demo">
+      <h2 id="dn-lista-titulo" tabindex="-1">Lançamentos</h2>
+      <table class="dn-table">
+        <thead><tr><th>Documento</th><th>Descrição</th><th>Valor</th></tr></thead>
+        <tbody id="dn-linhas"></tbody>
+      </table>
+      <div class="dn-pager">
+        <button id="dn-anterior" type="button">Anterior</button>
+        <span id="dn-pagina" aria-live="polite"></span>
+        <button id="dn-proxima" type="button">Próxima</button>
+      </div>
+    </section>
+
+    <section id="dn-detalhe" class="dn-card dn-anchor" aria-labelledby="dn-detalhe-titulo" hidden>
+      <h3 id="dn-detalhe-titulo" tabindex="-1" data-detalhe-titulo></h3>
+      <div id="dn-detalhe-corpo"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const POR_PAGINA = 10;
+      const itens = Array.from({ length: 30 }, (_, i) => ({ doc: 'DOC-' + String(i + 1).padStart(3, '0'), desc: 'Lançamento de exemplo ' + (i + 1), valor: (i + 1) * 137.5 }));
+      const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const linhas = document.getElementById('dn-linhas');
+      const lista = document.getElementById('dn-lista');
+      const listaTitulo = document.getElementById('dn-lista-titulo');
+      const detalhe = document.getElementById('dn-detalhe');
+      const detalheTitulo = document.getElementById('dn-detalhe-titulo');
+      const detalheCorpo = document.getElementById('dn-detalhe-corpo');
+      const anterior = document.getElementById('dn-anterior');
+      const proxima = document.getElementById('dn-proxima');
+      const rotulo = document.getElementById('dn-pagina');
+      const total = Math.ceil(itens.length / POR_PAGINA);
+      let pagina = 1;
+
+      // Regra: rolar até o conteúdo aberto (ou até o topo da lista) e mover o foco sem rolar de novo.
+      function rolarAte(alvo, foco) {
+        const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        alvo.scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' });
+        foco.focus({ preventScroll: true });
+      }
+
+      function desenhar() {
+        linhas.innerHTML = '';
+        for (const item of itens.slice((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA)) {
+          const tr = document.createElement('tr');
+          tr.tabIndex = 0;
+          tr.dataset.doc = item.doc;
+          for (const texto of [item.doc, item.desc, brl(item.valor)]) {
+            const td = document.createElement('td');
+            td.textContent = texto;
+            tr.appendChild(td);
+          }
+          tr.addEventListener('click', () => abrir(item));
+          tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') abrir(item); });
+          linhas.appendChild(tr);
+        }
+        rotulo.textContent = 'Página ' + pagina + ' de ' + total;
+        anterior.disabled = pagina === 1;
+        proxima.disabled = pagina === total;
+      }
+
+      function abrir(item) {
+        detalhe.hidden = false;
+        detalheTitulo.textContent = item.doc;
+        // Já mostra o carregamento e rola: a pessoa vê onde a informação vai aparecer.
+        detalheCorpo.innerHTML = '<div class="dn-skeleton"></div><div class="dn-skeleton"></div>';
+        rolarAte(detalhe, detalheTitulo);
+        setTimeout(() => {
+          detalheCorpo.innerHTML = '';
+          const p = document.createElement('p');
+          p.textContent = item.desc + ' — ' + brl(item.valor);
+          detalheCorpo.appendChild(p);
+        }, 300);
+      }
+
+      function irPara(n) {
+        pagina = Math.min(total, Math.max(1, n));
+        desenhar();
+        rolarAte(lista, listaTitulo);
+      }
+
+      anterior.addEventListener('click', () => irPara(pagina - 1));
+      proxima.addEventListener('click', () => irPara(pagina + 1));
+      desenhar();
+    })();
+  </script>
+</body>
+</html>

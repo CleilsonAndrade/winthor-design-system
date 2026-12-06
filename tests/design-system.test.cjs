@@ -255,6 +255,54 @@ test('recipient input suggestions: click and keyboard become chips, Escape close
   assert.equal(await input.getAttribute('aria-expanded'),'false');
   records.push({recipientInput:{chips:await chips.count()}});
 });
+test('detail navigation: opening a row scrolls to the detail and paging returns to the list title, with focus',async()=>{
+  for(const motion of ['reduce','no-preference']) {
+    const page=await browser.newPage({viewport:{width:1280,height:700}});
+    await page.route('**/*', route => route.request().url().startsWith(base) ? route.continue() : route.abort());
+    await page.emulateMedia({reducedMotion:motion});
+    await page.addInitScript(() => {
+      window.tailwind = {}; window.__scrolls = [];
+      const original = Element.prototype.scrollIntoView;
+      Element.prototype.scrollIntoView = function (options) { window.__scrolls.push({id:this.id, options}); return original.call(this, {...options, behavior:'auto'}); };
+    });
+    page.on('pageerror', error => { records.push({page:'component_detail_navigation',error:error.message}); });
+    await page.goto(`${base}/component_detail_navigation/code.html`);
+    const behavior = motion==='reduce' ? 'auto' : 'smooth';
+    const last = () => page.evaluate(() => window.__scrolls.at(-1));
+    const top = id => page.evaluate(i => document.getElementById(i).getBoundingClientRect().top, id);
+    // Abrir detalhe: a linha clicada fica longe do detalhe; a tela vai até ele e o título recebe o foco.
+    await page.locator('#dn-linhas tr').nth(9).click();
+    assert.deepEqual(await last(), {id:'dn-detalhe', options:{behavior, block:'start'}});
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'dn-detalhe-titulo');
+    const detailTop = await top('dn-detalhe');
+    assert.ok(detailTop >= 56 && detailTop < 700, `detalhe visível abaixo da barra fixa (${detailTop})`);
+    // Trocar de página: o botão fica no rodapé; a tela volta ao título da lista (não ao topo da página) e ele recebe o foco.
+    await page.locator('#dn-proxima').scrollIntoViewIfNeeded();
+    await page.locator('#dn-proxima').click();
+    assert.deepEqual(await last(), {id:'dn-lista', options:{behavior, block:'start'}});
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'dn-lista-titulo');
+    assert.equal(await page.locator('#dn-pagina').textContent(), 'Página 2 de 3');
+    const listTop = await top('dn-lista');
+    assert.ok(listTop >= 56 && listTop <= 80, `lista logo abaixo da barra fixa (${listTop})`);
+    assert.ok(await page.evaluate(() => window.scrollY) > 0, 'filtros acima continuam no lugar (não volta ao topo da página)');
+    records.push({detailNavigation:{motion, detailTop, listTop}});
+    await page.close();
+  }
+});
+test('detail navigation Angular example compiles with strict templates and declares the injector',()=>{
+  const modules=process.env.ANGULAR_NODE_MODULES;
+  if(!modules) throw new Error('Set ANGULAR_NODE_MODULES to an existing Angular node_modules (no installation required).');
+  const source=[...read('enterprise_b2b_design_system.md').matchAll(/```typescript\n([\s\S]*?)\n```/g)].map(m=>m[1]).find(b=>b.includes('export class ListaDetalheComponent '));
+  assert.ok(source,'exemplo ListaDetalheComponent');
+  assert.match(source,/private readonly injector = inject\(Injector\);/);
+  assert.match(source,/\{ injector: this\.injector \}/);
+  const dir=fs.mkdtempSync(path.join(evidence || '/tmp','ds-nav-angular-'));
+  fs.symlinkSync(path.resolve(modules),path.join(dir,'node_modules'),'dir');
+  fs.writeFileSync(path.join(dir,'ListaDetalheComponent.ts'),source);
+  fs.writeFileSync(path.join(dir,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',module:'ESNext',moduleResolution:'bundler',lib:['ES2022','DOM'],experimentalDecorators:true,strict:true,skipLibCheck:true,noEmit:true},angularCompilerOptions:{strictTemplates:true},files:['ListaDetalheComponent.ts']}));
+  execFileSync(process.execPath,[path.join(modules,'@angular/compiler-cli/bundles/src/bin/ngc.js'),'-p',path.join(dir,'tsconfig.json')],{stdio:'pipe'});
+  fs.unlinkSync(path.join(dir,'node_modules'));
+});
 test('Angular examples compile with strict templates using existing toolchain',()=>{
   const modules=process.env.ANGULAR_NODE_MODULES;
   if(!modules) throw new Error('Set ANGULAR_NODE_MODULES to an existing Angular node_modules (no installation required).');

@@ -298,6 +298,7 @@ No pacote exportado do Stitch, cada arquivo de componente é empacotado em sua p
 - **Rich Text Editor** → `component_rich_text_editor/code.html` (fonte `components/rich-text-editor.html`): `rich-text-editor-empty`, `rich-text-editor-image-selected`, `rich-text-editor-table-insert`, `rich-text-editor-table-editing`, `rich-text-editor-demo`
 - **Loading** → `component_loading/code.html` (fonte `components/loading.html`): `loading-skeleton-table`, `loading-skeleton-card`, `loading-spinner`
 - **Recipient Input** → `component_recipient_input/code.html` (fonte `components/recipient-input.html`): `recipient-input-chips`, `recipient-input-suggestions`, `recipient-input-error`, `recipient-input-demo`
+- **Navegação ao abrir detalhe e trocar de página** → `component_detail_navigation/code.html`: `detail-navigation-demo` (linha que abre detalhe, paginação que volta ao topo da lista, foco e movimento reduzido)
 
 ### Rich Text Editor (mensagem de e-mail)
 
@@ -333,20 +334,63 @@ Regra obrigatória em toda tela web WinThor com tabela, card que abre informaç�
 - **Trocar de página (`Próxima`, `Anterior`, número da página ou quantidade por página):** ao clicar, role até o topo da lista (o título do card da tabela, ou o cabeçalho da grade quando não houver título), e não até o topo da página: os filtros acima continuam no lugar. Faça a rolagem já com o carregamento da nova página na tela. O título da lista recebe o foco com `preventScroll`, porque o botão clicado fica no rodapé, fora da tela.
 - **Teste:** cada tela coberta tem teste que confirma a rolagem e o foco no contêiner certo (por exemplo, espião em `scrollIntoView` e conferência de `document.activeElement`).
 
-Exemplo Angular (detalhe):
+Exemplo Angular completo (detalhe e troca de página). O `injector` é obrigatório: `afterNextRender` chamado fora do construtor, num clique, precisa dele para saber a qual componente pertence. Protótipo navegável em `component_detail_navigation/code.html`.
 
 ```typescript
-private readonly detalhe = viewChild<ElementRef<HTMLElement>>('detalhe');
+import { afterNextRender, Component, ElementRef, inject, Injector, signal, viewChild } from '@angular/core';
 
-abrir(item: Item) {
-  this.selecionado.set(item);
-  afterNextRender(() => {
-    const el = this.detalhe()?.nativeElement;
-    if (!el) return;
-    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' });
-    el.querySelector<HTMLElement>('[data-detalhe-titulo]')?.focus({ preventScroll: true });
-  }, { injector: this.injector });
+interface Item {
+  id: number;
+  nome: string;
+}
+
+@Component({
+  selector: 'app-lista-detalhe',
+  template: `
+    <h2 #lista tabindex="-1" class="lista-titulo">Lançamentos</h2>
+    @for (item of itens(); track item.id) {
+      <button type="button" (click)="abrir(item)">{{ item.nome }}</button>
+    }
+    <button type="button" (click)="irParaPagina(pagina() + 1)">Próxima</button>
+    @if (selecionado(); as item) {
+      <section #detalhe class="detalhe">
+        <h3 tabindex="-1" data-detalhe-titulo>{{ item.nome }}</h3>
+      </section>
+    }
+  `,
+})
+export class ListaDetalheComponent {
+  private readonly injector = inject(Injector);
+  private readonly detalhe = viewChild<ElementRef<HTMLElement>>('detalhe');
+  private readonly lista = viewChild<ElementRef<HTMLElement>>('lista');
+  readonly itens = signal<Item[]>([]);
+  readonly pagina = signal(1);
+  readonly selecionado = signal<Item | null>(null);
+
+  abrir(item: Item): void {
+    this.selecionado.set(item);
+    this.rolarAte(() => this.detalhe()?.nativeElement, '[data-detalhe-titulo]');
+  }
+
+  irParaPagina(numero: number): void {
+    this.pagina.set(numero);
+    // Carregar a página aqui; a rolagem acontece já com o carregamento na tela.
+    this.rolarAte(() => this.lista()?.nativeElement);
+  }
+
+  private rolarAte(alvo: () => HTMLElement | undefined, foco?: string): void {
+    afterNextRender(
+      () => {
+        const el = alvo();
+        if (!el) return;
+        const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' });
+        const destino = foco ? el.querySelector<HTMLElement>(foco) : el;
+        destino?.focus({ preventScroll: true });
+      },
+      { injector: this.injector },
+    );
+  }
 }
 ```
 

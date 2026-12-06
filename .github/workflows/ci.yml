@@ -1,0 +1,19 @@
+name: CI - Documentacao
+
+on:
+  push:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    name: Markdown sem quebra manual
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar quebras de linha
+        run: python3 tools/verificar_markdown.py .

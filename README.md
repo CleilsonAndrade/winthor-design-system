@@ -10,7 +10,7 @@ Fonte única do design system das aplicações web WinThor: regras, tokens e pro
 | [guia_backend_ia_enterprise_b2b.md](guia_backend_ia_enterprise_b2b.md) | Guia para quem constrói as telas em Angular com apoio de IA. |
 | [componente_angular_alert.md](componente_angular_alert.md) | Alertas e notificação flutuante em Angular. |
 | [componentes_angular_kit_completo.md](componentes_angular_kit_completo.md) | Demais componentes em Angular. |
-| `component_<nome>/code.html` | Protótipo HTML de cada componente (alert, badge, button, card, input_field, navigation, pagination, loading, recipient_input, rich_text_editor, table, upload_photos). |
+| `component_<nome>/code.html` | Protótipo HTML de cada componente (alert, badge, button, card, detail_navigation, input_field, navigation, pagination, loading, recipient_input, rich_text_editor, table, upload_photos). |
 | `login/code.html` | Protótipo da tela de login padrão. |
 | `styles/enterprise-b2b.scss` | Implementação em SCSS: tokens (`:root`), base (fonte-raiz 16px, campos, ícones) e classes `eb-*`. É o conteúdo funcional instalado nas aplicações. |
 | `package.json` | Permite instalar os estilos por versão. |

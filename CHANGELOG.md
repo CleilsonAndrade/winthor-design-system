@@ -1,5 +1,10 @@
 # Changelog — WinThor Design System
 
+## [1.3.2] — 2026-12-06
+
+### Documentação
+- Nova seção **Navegação: abrir detalhe e trocar de página** em `enterprise_b2b_design_system.md`: clicar numa linha de tabela, num botão de card ou em item que abre informação rola até o conteúdo aberto (suave, respeitando `prefers-reduced-motion`, com `scroll-margin-top` e foco no título); modal e gaveta não rolam o fundo; expansão na linha rola só o necessário; trocar de página (inclusive a quantidade por página) rola até o topo da lista, não da página, com foco no título da lista. Exemplo Angular e exigência de teste. A paginação aponta para a seção. Sem mudança no SCSS nem nos protótipos.
+
 ## [1.3.1] — 2026-12-06
 
 ### Documentação

@@ -267,6 +267,7 @@ A comunicação do sistema deve ser clara, direta e voltada ao negócio, sem exp
   - **Total conhecido (`pagination-known-total`):** Exibe seletor de quantidade por página (`10`, `25`, `50`), `Página X de Y` com faixa de resultados e controles `Anterior` e `Próxima` (desabilitados nos extremos).
   - **Apenas próxima página (`pagination-next-only`):** Quando o serviço informa apenas a página atual e se existe próxima, exibe `Página X`, seletor por página e controles `Anterior`/`Próxima` com estados desabilitados correspondentes.
   - Em ambas, ações sobre a grade deixam explícito o alcance na página atual (`Baixar Excel da página`, `Aplicar aos selecionados nesta página`).
+  - Em ambas, trocar de página leva a tela ao topo da lista (ver **Navegação: abrir detalhe e trocar de página**).
 - **Navegação superior (Lei de Fitts):**
   - **Item atual do submenu:** muda só fundo (`brand-soft`), cor (`brand-navy`) e peso (semibold); o tamanho do texto é o mesmo dos demais itens (`body-md`, 14px), para o rótulo não mudar de largura nem quebrar linha ao ser selecionado. Os itens não quebram linha (`whitespace-nowrap`) e o submenu tem largura mínima de `15rem` (`min-w-60`) e acompanha o rótulo mais longo (`w-max`).
   - **Alvos amplos e baixa distância:** Gatilhos de categoria com altura mínima de `40px` (`min-h-[40px] px-4 py-2`), barra fixa no topo (`sticky top-0`) aproveitando a borda superior da janela e itens de submenu em largura total (`w-full min-h-[40px]`) abertos logo abaixo do gatilho (`mt-1.5`) para reduzir o deslocamento do ponteiro e erros de clique.
@@ -331,6 +332,34 @@ Regra obrigatória para todo e-mail enviado por um portal WinThor (manual, agend
 - **Estilo da tabela (sempre em linha, por causa dos clientes de e-mail):** `border-collapse:collapse`; célula `padding:6px 12px;border-bottom:1px solid #dfe4e8`; cabeçalho `background:#214f78;color:#fff;font-weight:bold;text-align:left`; valores `text-align:right;white-space:nowrap`; negativos `color:#8f2929`; linha de total `font-weight:bold;background:#edf3f8`. Fonte do corpo Arial/Helvetica 14px, cor `#172433`; rodapé 12px `#657282`.
 - **Versão em texto:** todo e-mail tem a versão texto; tabelas viram linhas com colunas separadas por ` | `.
 - **Segurança:** texto de dados sempre escapado; mensagem livre passa pela limpeza do Rich Text Editor.
+
+### Navegação: abrir detalhe e trocar de página
+
+Regra obrigatória em toda tela web WinThor com tabela, card que abre informação ou paginação. A regra curta também está nas regras globais de trabalho; aqui fica o como fazer.
+
+- **Abrir detalhe (linha de tabela, botão de card, item que abre informação):** quando o contêiner do detalhe aparecer na tela (já com o carregamento, `loading-skeleton-*`, para o usuário ver que está carregando), role até ele com `scrollIntoView({ behavior: 'smooth', block: 'start' })`. Com `prefers-reduced-motion: reduce`, use `behavior: 'auto'`. Dê ao contêiner `scroll-margin-top` igual à altura da navegação superior fixa, para o título não ficar escondido.
+- **Foco no detalhe:** o título do detalhe recebe `tabindex="-1"` e `focus({ preventScroll: true })` logo depois da rolagem, para quem usa teclado ou leitor de tela continuar a partir do conteúdo aberto.
+- **Detalhe em modal ou gaveta:** já abre visível; não role a página de fundo. O foco vai para o modal, como já é o padrão.
+- **Detalhe expandido na própria linha ou no card (`card-expandable`, painel expansível):** role só o necessário para a área aberta ficar visível, com `block: 'nearest'`.
+- **Trocar de página (`Próxima`, `Anterior`, número da página ou quantidade por página):** ao clicar, role até o topo da lista (o título do card da tabela, ou o cabeçalho da grade quando não houver título), e não até o topo da página: os filtros acima continuam no lugar. Faça a rolagem já com o carregamento da nova página na tela. O título da lista recebe o foco com `preventScroll`, porque o botão clicado fica no rodapé, fora da tela.
+- **Teste:** cada tela coberta tem teste que confirma a rolagem e o foco no contêiner certo (por exemplo, espião em `scrollIntoView` e conferência de `document.activeElement`).
+
+Exemplo Angular (detalhe):
+
+```typescript
+private readonly detalhe = viewChild<ElementRef<HTMLElement>>('detalhe');
+
+abrir(item: Item) {
+  this.selecionado.set(item);
+  afterNextRender(() => {
+    const el = this.detalhe()?.nativeElement;
+    if (!el) return;
+    const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduzir ? 'auto' : 'smooth', block: 'start' });
+    el.querySelector<HTMLElement>('[data-detalhe-titulo]')?.focus({ preventScroll: true });
+  }, { injector: this.injector });
+}
+```
 
 ### Recipient Input (destinatários com sugestões)
 

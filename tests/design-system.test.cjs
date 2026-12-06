@@ -232,6 +232,29 @@ test('navigation current submenu item keeps text size and never wraps',async()=>
   assert.deepEqual(sizes,['14px']);
   await page.close();
 });
+test('recipient input suggestions: click and keyboard become chips, Escape closes, no duplicates',async()=>{
+  const page=await pageAt('component_recipient_input');
+  const input=page.locator('#ds-demo'), list=page.locator('#ds-demo-list'), chips=page.locator('#ds-demo-chips .ds-chip');
+  await input.click();await input.type('fin');
+  assert.equal(await input.getAttribute('aria-expanded'),'true');
+  assert.deepEqual(await list.locator('[role="option"]').allTextContents(),['financeiro@empresa.exemplo']);
+  await list.locator('[role="option"]').first().dispatchEvent('mousedown');
+  assert.deepEqual(await chips.locator('span').allTextContents(),['financeiro@empresa.exemplo']);
+  assert.equal(await input.inputValue(),'');
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'ds-demo');
+  await input.type('a');
+  const options=await list.locator('[role="option"]').allTextContents();
+  assert.ok(!options.includes('financeiro@empresa.exemplo'));
+  await input.press('ArrowDown');await input.press('ArrowDown');
+  assert.equal(await input.getAttribute('aria-activedescendant'),'ds-demo-1');
+  await input.press('Enter');
+  assert.equal(await chips.count(),2);
+  assert.equal((await chips.nth(1).locator('span').textContent()),options[1]);
+  await input.type('dir');await input.press('Escape');
+  assert.equal(await list.isHidden(),true);
+  assert.equal(await input.getAttribute('aria-expanded'),'false');
+  records.push({recipientInput:{chips:await chips.count()}});
+});
 test('Angular examples compile with strict templates using existing toolchain',()=>{
   const modules=process.env.ANGULAR_NODE_MODULES;
   if(!modules) throw new Error('Set ANGULAR_NODE_MODULES to an existing Angular node_modules (no installation required).');

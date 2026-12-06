@@ -1,6 +1,9 @@
 # Changelog — WinThor Design System
 
-## [Não publicado]
+## [1.3.0] — 2026-12-06
+
+### Adicionado
+- Componente **Recipient Input** (destinatários com sugestões): especificação em `enterprise_b2b_design_system.md` e protótipo `component_recipient_input/code.html` com etiquetas, sugestões abertas, erro e demonstração funcional (clique, ↑ ↓ + Enter, Esc). Sem classes novas no SCSS: estilos ficam na aplicação, como no Rich Text Editor. Teste no Chromium cobre clique, teclado, Esc e etiqueta repetida.
 
 ### Corrigido
 - Navegação: o item atual do submenu deixava o texto em `label-md` (12px) enquanto os demais usavam `body-md` (14px); ao selecionar, o rótulo mudava de tamanho e podia quebrar linha. Agora mantém `body-md` e só muda fundo, cor e peso. Itens com `whitespace-nowrap` e submenu com `min-w-60 w-max`. Regra registrada na especificação e coberta por teste.

@@ -296,6 +296,7 @@ No pacote exportado do Stitch, cada arquivo de componente é empacotado em sua p
 - **Navigation** → `component_navigation/code.html` (fonte `components/navigation.html`): `top-nav-bar`
 - **Rich Text Editor** → `component_rich_text_editor/code.html` (fonte `components/rich-text-editor.html`): `rich-text-editor-empty`, `rich-text-editor-image-selected`, `rich-text-editor-table-insert`, `rich-text-editor-table-editing`, `rich-text-editor-demo`
 - **Loading** → `component_loading/code.html` (fonte `components/loading.html`): `loading-skeleton-table`, `loading-skeleton-card`, `loading-spinner`
+- **Recipient Input** → `component_recipient_input/code.html` (fonte `components/recipient-input.html`): `recipient-input-chips`, `recipient-input-suggestions`, `recipient-input-error`, `recipient-input-demo`
 
 ### Rich Text Editor (mensagem de e-mail)
 
@@ -320,6 +321,17 @@ consolidado com tabela no portal de fluxo de caixa.
   com mensagem clara; imagens como anexos `cid` no envio; `data:` só na prévia; prévia em `iframe` com `sandbox=""`;
   tabela sem texto não conta como conteúdo; versão texto do e-mail sem tags.
 
+### Recipient Input (destinatários com sugestões)
+
+Campo de e-mails em etiquetas (Para e Cópia) com sugestões da própria aplicação. Nasceu no portal de fluxo de caixa: a sugestão do navegador aparecia com nomes soltos e, ao clicar, não preenchia o campo, porque o campo transforma o texto em etiqueta ao perder o foco.
+
+- **Etiquetas:** Enter, vírgula, ponto e vírgula ou Tab adicionam; colar uma lista adiciona todos; × remove; Backspace com o campo vazio remove a última; endereço em minúsculas.
+- **Validação:** formato, repetidos, limite do campo e mesmo endereço em Para e Cópia; mensagem abaixo do campo (`role="alert"`, cor `danger`, 13px); o texto digitado fica para correção.
+- **Sugestões:** até 6 endereços já usados na aplicação que contêm o texto digitado, sem os que já estão neste campo ou no outro. Lista logo abaixo da caixa (4px), largura da caixa, sobre o conteúdo, rolagem a partir de 14rem, sombra `0 8px 24px` suave. Item ativo ou sob o mouse em `brand-soft` com texto `brand-navy`.
+- **Escolha:** clique tratado no `mousedown` com `preventDefault` (o campo não perde o foco antes), ou ↑ ↓ + Enter; a sugestão vira etiqueta na hora. Esc fecha a lista até a próxima tecla.
+- **Acessibilidade:** campo `role="combobox"`, `aria-autocomplete="list"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`; lista `role="listbox"`; itens `role="option"` com `aria-selected`.
+- **Origem das sugestões:** decidida pela aplicação (por exemplo, e-mails dos cadastros de envio); se a fonte falhar, o campo funciona sem sugestões. `autocomplete="off"` e `spellcheck="false"` no campo.
+- **Sem classes novas no pacote:** os estilos ficam na aplicação, como no Rich Text Editor; o protótipo mostra os valores de referência.
 
 
 ## Contratos de implementação — v1.2.0

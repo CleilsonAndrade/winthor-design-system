@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipient Input — Enterprise B2B</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#214F78',
+        'brand-focus': '#35658F',
+        'brand-soft': '#EDF3F8',
+        'success': '#2E7252',
+        'success-bg': '#EFF8F3',
+        'warning': '#9A6700',
+        'warning-bg': '#FFF9E6',
+        'danger': '#8F2929',
+        'danger-bg': '#FFF3F3',
+        'danger-border': '#E6BCBC',
+        'border': '#DFE4E8',
+        'border-subtle': '#ECEFF2',
+        'text-muted': '#657282',
+        'light-primary': '#214F78',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#183E60',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172433',
+        'light-surface-variant': '#EEF2F5',
+        'light-on-surface-variant': '#636F7F',
+        'light-outline': '#DFE4E8',
+        'light-background': '#F4F6F8',
+        'light-on-background': '#172433',
+        'dark-primary': '#8BB5DE',
+        'dark-on-primary': '#0A294A',
+        'dark-primary-hover': '#A6C8EA',
+        'dark-surface': '#1A232D',
+        'dark-on-surface': '#E4EAF0',
+        'dark-surface-variant': '#253240',
+        'dark-on-surface-variant': '#9AA9B8',
+        'dark-outline': '#3A4A5B',
+        'dark-background': '#10161D',
+        'dark-on-background': '#E4EAF0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '22px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-toggle': '200ms',
+        'modal-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+        'modal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+        'modal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface p-8 max-w-5xl mx-auto font-body">
+
+  <header class="mb-12 border-b border-border pb-6">
+    <span class="text-label-sm uppercase tracking-wider text-brand-focus block mb-1">Component Kit · Enterprise</span>
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Recipient Input (Destinatários com sugestões)</h1>
+    <p class="text-body-md text-text-muted">
+      Campo de e-mails em etiquetas (Para e Cópia) com sugestões da própria aplicação: endereços já usados aparecem enquanto a
+      pessoa digita. Não depende do preenchimento automático do navegador, que pode sugerir nomes soltos e não preenche o campo.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">Regras do componente</h2>
+    <ul class="list-disc pl-5 text-body-sm text-light-on-surface space-y-1">
+      <li><strong>Etiquetas:</strong> Enter, vírgula, ponto e vírgula ou Tab adicionam; colar uma lista adiciona todos; × remove; Backspace com o campo vazio remove a última. Endereço em minúsculas.</li>
+      <li><strong>Validação:</strong> formato de e-mail, repetidos, limite do campo e o mesmo endereço não pode estar em Para e Cópia. Erro em texto abaixo do campo com <code>role="alert"</code>; o texto digitado fica para correção.</li>
+      <li><strong>Sugestões:</strong> até 6 endereços já usados na aplicação que contêm o texto digitado, sem os que já estão neste campo ou no outro. Lista logo abaixo da caixa, sobre o conteúdo (<code>z-index</code>), largura da caixa, rolagem a partir de 14rem.</li>
+      <li><strong>Escolha:</strong> clique (no <code>mousedown</code>, com <code>preventDefault</code>, para o campo não perder o foco antes) ou setas ↑ ↓ + Enter. A sugestão vira etiqueta na hora. Esc fecha a lista até a próxima tecla.</li>
+      <li><strong>Acessibilidade:</strong> campo com <code>role="combobox"</code>, <code>aria-autocomplete="list"</code>, <code>aria-expanded</code>, <code>aria-controls</code> e <code>aria-activedescendant</code>; lista com <code>role="listbox"</code>; itens com <code>role="option"</code> e <code>aria-selected</code>.</li>
+      <li><strong>Visual:</strong> caixa branca com borda <code>border</code>, foco com contorno <code>brand-navy</code>; etiquetas <code>brand-soft</code> com borda <code>#BFD2E4</code> e texto <code>brand-navy</code> 12.5px; lista branca com sombra suave, item ativo ou sob o mouse em <code>brand-soft</code>.</li>
+      <li><strong>Origem das sugestões:</strong> a aplicação decide (por exemplo, e-mails dos cadastros de envio). <code>autocomplete="off"</code> e <code>spellcheck="false"</code> no campo; o navegador pode ignorar, por isso a lista própria.</li>
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">with-chips (Com etiquetas)</h2>
+    <p class="text-body-sm text-text-muted mb-6">Dois destinatários adicionados; o campo continua aberto para mais.</p>
+    <!-- COMPONENT: recipient-input-chips -->
+    <div data-component-id="recipient-input-chips" data-component-type="recipient-input" data-component-variant="chips" class="ds-recipient-field">
+      <label class="text-label-md text-light-on-surface" for="ds-chips">Para</label>
+      <div class="ds-recipient-box" role="group" aria-label="Para">
+        <span class="ds-chip"><span>financeiro@empresa.exemplo</span><button type="button" class="ds-chip-remove" aria-label="Remover financeiro@empresa.exemplo">×</button></span>
+        <span class="ds-chip"><span>diretoria@empresa.exemplo</span><button type="button" class="ds-chip-remove" aria-label="Remover diretoria@empresa.exemplo">×</button></span>
+        <input id="ds-chips" class="ds-recipient-input" type="email" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">suggestions-open (Sugestões abertas)</h2>
+    <p class="text-body-sm text-text-muted mb-6">Texto “ana” digitado; a segunda sugestão está marcada pelas setas.</p>
+    <!-- COMPONENT: recipient-input-suggestions -->
+    <div data-component-id="recipient-input-suggestions" data-component-type="recipient-input" data-component-variant="suggestions" class="ds-recipient-field mb-40">
+      <label class="text-label-md text-light-on-surface" for="ds-open">Cópia</label>
+      <div class="ds-recipient-box">
+        <input id="ds-open" class="ds-recipient-input" type="email" value="ana" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="ds-open-list" aria-activedescendant="ds-open-1" autocomplete="off" spellcheck="false">
+        <ul id="ds-open-list" class="ds-suggestions" role="listbox">
+          <li id="ds-open-0" role="option" aria-selected="false">ana.souza@empresa.exemplo</li>
+          <li id="ds-open-1" role="option" aria-selected="true" class="is-active">mariana@empresa.exemplo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">error (Erro de validação)</h2>
+    <p class="text-body-sm text-text-muted mb-6">Endereço inválido: o texto fica no campo e a mensagem aparece abaixo.</p>
+    <!-- COMPONENT: recipient-input-error -->
+    <div data-component-id="recipient-input-error" data-component-type="recipient-input" data-component-variant="error" class="ds-recipient-field">
+      <label class="text-label-md text-light-on-surface" for="ds-error">Para</label>
+      <div class="ds-recipient-box">
+        <input id="ds-error" class="ds-recipient-input" type="email" value="financeiro@" autocomplete="off" spellcheck="false">
+      </div>
+      <p class="ds-recipient-error" role="alert">Informe um endereço de e-mail válido.</p>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md mb-1 text-light-on-surface">Demonstração funcional</h2>
+    <p class="text-body-sm text-text-muted mb-6">Digite “a”, “fin” ou “dir”: clique numa sugestão ou use ↑ ↓ e Enter. Dados fictícios.</p>
+    <!-- COMPONENT: recipient-input-demo -->
+    <div data-component-id="recipient-input-demo" data-component-type="recipient-input" data-component-variant="demo" class="ds-recipient-field mb-40">
+      <label class="text-label-md text-light-on-surface" for="ds-demo">Para</label>
+      <div class="ds-recipient-box" role="group" aria-label="Para">
+        <span id="ds-demo-chips" class="contents"></span>
+        <input id="ds-demo" class="ds-recipient-input" type="email" placeholder="Adicionar e-mail e pressionar Enter" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ds-demo-list" autocomplete="off" spellcheck="false">
+        <ul id="ds-demo-list" class="ds-suggestions" role="listbox" hidden></ul>
+      </div>
+      <p id="ds-demo-error" class="ds-recipient-error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <style>
+    .ds-recipient-field { display: flex; flex-direction: column; gap: 0.45rem; max-width: 640px; }
+    .ds-recipient-box { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-height: 2.9rem; padding: 0.4rem 0.6rem; box-sizing: border-box; background: #fff; border: 1px solid #dfe4e8; border-radius: 0.5rem; }
+    .ds-recipient-box:focus-within { border-color: #214f78; outline: 2px solid #214f78; outline-offset: 1px; }
+    .ds-chip { display: inline-flex; align-items: center; gap: 0.4rem; max-width: 100%; padding: 0.24rem 0.45rem; border: 1px solid #bfd2e4; border-radius: 0.4rem; background: #edf3f8; color: #214f78; font-size: 0.78rem; line-height: 1.4; overflow-wrap: anywhere; }
+    .ds-chip-remove { width: 1.25rem; height: 1.25rem; padding: 0; border: none; background: transparent; color: #214f78; border-radius: 0.2rem; font-size: 1rem; line-height: 1; cursor: pointer; }
+    .ds-chip-remove:hover { background: #d6e5f1; }
+    .ds-recipient-input { flex: 1 1 12rem; min-width: 8rem; border: none; outline: none; background: transparent; font: inherit; font-size: 0.875rem; color: #172433; padding: 0.2rem 0; }
+    .ds-suggestions { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 20; max-height: 14rem; overflow-y: auto; margin: 0; padding: 0.25rem 0; list-style: none; background: #fff; border: 1px solid #dfe4e8; border-radius: 0.5rem; box-shadow: 0 8px 24px rgb(23 36 51 / 14%); }
+    .ds-suggestions li { padding: 0.45rem 0.75rem; font-size: 0.85rem; color: #172433; cursor: pointer; overflow-wrap: anywhere; }
+    .ds-suggestions li:hover, .ds-suggestions li.is-active { background: #edf3f8; color: #214f78; }
+    .ds-recipient-error { margin: 0; color: #8f2929; font-size: 13px; }
+  </style>
+  <script>
+    (function () {
+      const known = ['ana.souza@empresa.exemplo', 'mariana@empresa.exemplo', 'financeiro@empresa.exemplo', 'diretoria@empresa.exemplo', 'tesouraria@empresa.exemplo'];
+      const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      const input = document.getElementById('ds-demo');
+      const list = document.getElementById('ds-demo-list');
+      const chips = document.getElementById('ds-demo-chips');
+      const error = document.getElementById('ds-demo-error');
+      const emails = [];
+      let active = -1;
+      let closed = false;
+
+      function matches() {
+        const typed = input.value.trim().toLowerCase();
+        if (!typed || closed) return [];
+        return known.filter((e) => e.includes(typed) && !emails.includes(e)).slice(0, 6);
+      }
+      function render() {
+        chips.innerHTML = '';
+        emails.forEach((e) => {
+          const chip = document.createElement('span');
+          chip.className = 'ds-chip';
+          chip.innerHTML = '<span></span><button type="button" class="ds-chip-remove">×</button>';
+          chip.firstChild.textContent = e;
+          chip.lastChild.setAttribute('aria-label', 'Remover ' + e);
+          chip.lastChild.addEventListener('click', () => { emails.splice(emails.indexOf(e), 1); render(); });
+          chips.appendChild(chip);
+        });
+        const options = matches();
+        list.innerHTML = '';
+        options.forEach((e, i) => {
+          const li = document.createElement('li');
+          li.id = 'ds-demo-' + i;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(i === active));
+          li.className = i === active ? 'is-active' : '';
+          li.textContent = e;
+          li.addEventListener('mousedown', (ev) => { ev.preventDefault(); pick(e); });
+          list.appendChild(li);
+        });
+        list.hidden = !options.length;
+        input.setAttribute('aria-expanded', String(options.length > 0));
+        if (active >= 0) input.setAttribute('aria-activedescendant', 'ds-demo-' + active);
+        else input.removeAttribute('aria-activedescendant');
+      }
+      function commit() {
+        const value = input.value.trim().toLowerCase();
+        if (!value) return;
+        const problem = !EMAIL.test(value) ? 'Informe um endereço de e-mail válido.' : emails.includes(value) ? 'Este endereço já foi adicionado.' : '';
+        error.textContent = problem;
+        error.hidden = !problem;
+        if (problem) return;
+        emails.push(value);
+        input.value = '';
+        active = -1;
+        render();
+      }
+      function pick(e) { input.value = e; commit(); }
+      input.addEventListener('input', () => { active = -1; closed = false; render(); });
+      input.addEventListener('keydown', (ev) => {
+        const options = matches();
+        if (options.length && (ev.key === 'ArrowDown' || ev.key === 'ArrowUp')) {
+          ev.preventDefault();
+          active = (active + (ev.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+          render();
+        } else if (ev.key === 'Escape' && options.length) {
+          ev.preventDefault(); closed = true; active = -1; render();
+        } else if (ev.key === 'Enter' && options[active]) {
+          ev.preventDefault(); pick(options[active]);
+        } else if (['Enter', ',', ';'].includes(ev.key)) {
+          ev.preventDefault(); commit();
+        } else if (ev.key === 'Backspace' && !input.value && emails.length) {
+          emails.pop(); render();
+        }
+      });
+      input.addEventListener('blur', commit);
+    })();
+  </script>
+</body></html>

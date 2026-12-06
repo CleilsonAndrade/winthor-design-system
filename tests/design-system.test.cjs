@@ -212,6 +212,26 @@ test('navigation default click, Escape, touch and optional triangle timeout',asy
   await page.close();
 });
 
+test('navigation current submenu item keeps text size and never wraps',async()=>{
+  const page=await pageAt('component_navigation');
+  const second=page.locator('.nav-dropdown-trigger').nth(1);
+  await second.click();
+  const link=page.locator('#kit-menu-documentos a').first();
+  const before=await link.evaluate(el=>({size:getComputedStyle(el).fontSize,height:el.getBoundingClientRect().height}));
+  await link.click();
+  await second.click();
+  const after=await link.evaluate(el=>({size:getComputedStyle(el).fontSize,height:el.getBoundingClientRect().height,current:el.getAttribute('aria-current'),classes:el.className}));
+  assert.equal(after.current,'page');
+  assert.equal(after.size,before.size);
+  assert.equal(after.size,'14px');
+  assert.equal(after.height,before.height);
+  assert.match(after.classes,/\bwhitespace-nowrap\b/);
+  assert.doesNotMatch(after.classes,/\btext-label-md\b/);
+  for(const cls of await page.locator('.nav-dropdown-menu').evaluateAll(els=>els.map(el=>el.className))) assert.match(cls,/\bmin-w-60\b.*\bw-max\b/);
+  const sizes=await page.locator('.nav-subscreen-link').evaluateAll(els=>[...new Set(els.map(el=>getComputedStyle(el).fontSize))]);
+  assert.deepEqual(sizes,['14px']);
+  await page.close();
+});
 test('Angular examples compile with strict templates using existing toolchain',()=>{
   const modules=process.env.ANGULAR_NODE_MODULES;
   if(!modules) throw new Error('Set ANGULAR_NODE_MODULES to an existing Angular node_modules (no installation required).');

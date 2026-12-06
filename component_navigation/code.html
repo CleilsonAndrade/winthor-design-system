@@ -145,9 +145,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md">Operações</span>
             <span class="nav-chevron material-symbols-outlined text-[16px] text-brand-focus" aria-hidden="true">expand_more</span>
           </button>
-          <div id="kit-menu-operacoes" role="menu" class="nav-dropdown-menu absolute left-0 top-full mt-1.5 w-60 p-1.5 bg-light-surface border border-border rounded-md shadow-[0_10px_25px_-5px_rgba(23,36,51,0.1)] z-30 flex flex-col gap-0.5">
-            <a href="#pedidos" role="menuitem" aria-current="page" class="nav-subscreen-link flex items-center gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded bg-brand-soft text-brand-navy text-label-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Pedidos &amp; Embarques</a>
-            <a href="#desembaraco" role="menuitem" class="nav-subscreen-link flex items-center gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-variant text-body-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Desembaraço Aduaneiro</a>
+          <div id="kit-menu-operacoes" role="menu" class="nav-dropdown-menu absolute left-0 top-full mt-1.5 min-w-60 w-max p-1.5 bg-light-surface border border-border rounded-md shadow-[0_10px_25px_-5px_rgba(23,36,51,0.1)] z-30 flex flex-col gap-0.5">
+            <a href="#pedidos" role="menuitem" aria-current="page" class="nav-subscreen-link flex items-center whitespace-nowrap gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded bg-brand-soft text-brand-navy text-body-md font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Pedidos &amp; Embarques</a>
+            <a href="#desembaraco" role="menuitem" class="nav-subscreen-link flex items-center whitespace-nowrap gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-variant text-body-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Desembaraço Aduaneiro</a>
           </div>
         </div>
 
@@ -157,8 +157,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-md">Documentos</span>
             <span class="nav-chevron material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
           </button>
-          <div id="kit-menu-documentos" role="menu" class="nav-dropdown-menu absolute left-0 top-full mt-1.5 w-60 p-1.5 bg-light-surface border border-border rounded-md shadow-[0_10px_25px_-5px_rgba(23,36,51,0.1)] z-30 flex flex-col gap-0.5">
-            <a href="#anexos" role="menuitem" class="nav-subscreen-link flex items-center gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-variant text-body-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Documentos &amp; Anexos</a>
+          <div id="kit-menu-documentos" role="menu" class="nav-dropdown-menu absolute left-0 top-full mt-1.5 min-w-60 w-max p-1.5 bg-light-surface border border-border rounded-md shadow-[0_10px_25px_-5px_rgba(23,36,51,0.1)] z-30 flex flex-col gap-0.5">
+            <a href="#anexos" role="menuitem" class="nav-subscreen-link flex items-center whitespace-nowrap gap-2.5 w-full min-h-[40px] px-3 py-2.5 rounded text-light-on-surface hover:bg-light-surface-variant text-body-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-focus">Documentos &amp; Anexos</a>
           </div>
         </div>
       </nav>
@@ -241,12 +241,12 @@ function insideSafeTriangle(point, origin, left, right) {
           const ownerTrigger = group ? group.querySelector('.nav-dropdown-trigger') : null;
           document.querySelectorAll('.nav-subscreen-link').forEach((l) => {
             l.removeAttribute('aria-current');
-            l.classList.remove('bg-brand-soft', 'text-brand-navy', 'text-label-md');
-            l.classList.add('text-light-on-surface', 'text-body-md');
+            l.classList.remove('bg-brand-soft', 'text-brand-navy', 'font-semibold');
+            l.classList.add('text-light-on-surface');
           });
           link.setAttribute('aria-current', 'page');
-          link.classList.add('bg-brand-soft', 'text-brand-navy', 'text-label-md');
-          link.classList.remove('text-light-on-surface', 'text-body-md');
+          link.classList.add('bg-brand-soft', 'text-brand-navy', 'font-semibold');
+          link.classList.remove('text-light-on-surface');
 
           if (ownerTrigger) {
             triggers.forEach((x) => {

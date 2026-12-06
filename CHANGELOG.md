@@ -1,5 +1,10 @@
 # Changelog — WinThor Design System
 
+## [Não publicado]
+
+### Corrigido
+- Navegação: o item atual do submenu deixava o texto em `label-md` (12px) enquanto os demais usavam `body-md` (14px); ao selecionar, o rótulo mudava de tamanho e podia quebrar linha. Agora mantém `body-md` e só muda fundo, cor e peso. Itens com `whitespace-nowrap` e submenu com `min-w-60 w-max`. Regra registrada na especificação e coberta por teste.
+
 ## [1.2.0] — 2026-12-05
 
 ### Adicionado

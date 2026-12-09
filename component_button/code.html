@@ -161,8 +161,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex flex-col items-center gap-2">
         <span class="text-label-sm text-text-muted">Destructive / Sair / Remover</span>
         <!-- COMPONENT: button-destructive -->
-        <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center px-3 py-2 bg-light-surface text-danger border border-danger-border rounded hover:bg-danger hover:text-light-on-primary hover:border-danger active:opacity-90 transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Remover</span>
+        <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center px-3 py-2 gap-2 bg-light-surface text-light-primary border border-border rounded hover:bg-danger hover:text-light-on-primary hover:border-danger active:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+          <span data-design-text-token="label-lg">Excluir linha</span>
         </button>
       </div>
     </div>

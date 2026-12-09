@@ -7,6 +7,8 @@ Fonte única do design system das aplicações web WinThor: regras, tokens e pro
 | Arquivo / pasta | O que é |
 |---|---|
 | [enterprise_b2b_design_system.md](enterprise_b2b_design_system.md) | Especificação principal: cores, tipografia, layout, regras de tela e de linguagem. Entrada para o Stitch. |
+| [GLOSSARIO.md](GLOSSARIO.md) | Explica os termos específicos usados nas regras do produto. |
+| [QUESTOES_EM_ABERTO.md](QUESTOES_EM_ABERTO.md) | Registra verificações e regras que ainda precisam de confirmação. |
 | [guia_backend_ia_enterprise_b2b.md](guia_backend_ia_enterprise_b2b.md) | Guia para quem constrói as telas em Angular com apoio de IA. |
 | [componente_angular_alert.md](componente_angular_alert.md) | Alertas e notificação flutuante em Angular. |
 | [componentes_angular_kit_completo.md](componentes_angular_kit_completo.md) | Demais componentes em Angular. |
@@ -21,7 +23,7 @@ Telas de aplicações específicas (portal comercial, portal de importação etc
 
 1. Instalar a versão desejada:
    ```bash
-   npm install github:CleilsonAndrade/winthor-design-system#v1.2.0
+   npm install github:CleilsonAndrade/winthor-design-system#v2.0.0
    ```
 2. No `src/styles.scss` da aplicação, trocar a cópia local dos tokens e classes `eb-*` por:
    ```scss
@@ -48,7 +50,7 @@ Quando o Stitch gerar uma nova versão da pasta, copie o conteúdo para uma bran
 
 | Aplicação | Versão do design system | Observação |
 |---|---|---|
-| winthor-cash-flow-web | referência da v1.0.0 | login, notificação, favicon e títulos de aba |
+| winthor-cash-flow-web | v1.1.0 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. A v2.0.0 ainda não foi adotada. |
 | winthor-import-management-web | alinhada à v1.0.0 | alinhamento concluído em 2026-11-30 |
 
 
@@ -117,3 +119,7 @@ node --test tests/select-acceptance.test.cjs
 ```
 
 A suíte cobre 1280, 390 e 320 px, com e sem Tailwind, incluindo foco, teclado, espaço para a seta e disabled. Toque é emulado; dispositivos físicos e leitores de tela continuam dependendo de homologação própria.
+
+## Seleção e revisão de extratos
+
+Os padrões de dropdown com sugestão editável, marcadores de expansão, distribuição de colunas e ícones de consulta e exclusão estão na seção [Seleção de cadastro e revisão de extratos](enterprise_b2b_design_system.md#seleção-de-cadastro-e-revisão-de-extratos). A versão 2.0.0 altera o marcador nativo de `details/summary`; consulte a seção de [compatibilidade](CHANGELOG.md#compatibilidade) antes de atualizar aplicações existentes.

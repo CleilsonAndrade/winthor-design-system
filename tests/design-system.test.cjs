@@ -58,17 +58,27 @@ test('existing SCSS and compiled CSS remain byte-identical prefixes; only nine n
   assert.deepEqual([...next].filter(c=>!old.has(c)).sort(),['.eb-semantic-light','.eb-skeleton','.eb-skeleton-table','.eb-skeleton-card','.eb-spinner','.eb-card-kpi','.eb-kpi-value','.eb-kpi-support','.eb-checkbox'].sort());
   records.push({oldClasses:old.size,newClasses:next.size,prefixIdentical:true});
 });
-test('login contents and executable mode preserved; package version and allowlist unchanged',()=>{
+test('login contents and executable mode preserved; package version and allowlist valid',()=>{
   assert.deepEqual(fs.readFileSync(path.join(root,'login/code.html')),git('show','HEAD:login/code.html'));
   assert.equal(fs.statSync(path.join(root,'login/code.html')).mode & 0o111,0o111);
   assert.equal(git('ls-files','-s','login/code.html').toString().split(' ')[0],'100755');
-  assert.deepEqual(JSON.parse(read('package.json')),JSON.parse(git('show','HEAD:package.json').toString()));
+  const pkg=JSON.parse(read('package.json'));
+  assert.match(pkg.version,/^\d+\.\d+\.\d+$/);
+  assert.deepEqual(pkg.files,['styles/']);
   const packDir=fs.mkdtempSync(path.join(evidence || '/tmp','ds-r04-pack-'));
   const pack=JSON.parse(execFileSync('npm',['pack','--pack-destination',packDir,'--json','--ignore-scripts'],{cwd:root,env:{...process.env,npm_config_cache:path.join(evidence || '/tmp','ds-r04-npm-cache')}}))[0];
   assert.deepEqual(pack.files.map(f=>f.path).sort(),['README.md','package.json','styles/enterprise-b2b.scss']);
   execFileSync('tar',['-xzf',path.join(packDir,pack.filename),'-C',packDir]);
   assert.equal(sass.compileString("@use 'package/styles/enterprise-b2b';",{loadPaths:[packDir]}).css,newCSS);
   records.push({package:pack.files.map(f=>f.path),loginMode:'100755',packedImportIdentical:true});
+});
+test('native disclosure markers are hidden without replacing the native select indicator',()=>{
+  assert.match(candidate,/summary\s*\{[^}]*list-style:\s*none/s);
+  assert.match(candidate,/summary::marker\s*\{[^}]*content:\s*''/s);
+  assert.match(candidate,/summary::-webkit-details-marker\s*\{[^}]*display:\s*none/s);
+  assert.doesNotMatch(candidate,/\.eb-input,\s*\.eb-select\s*\{[^}]*appearance:/s);
+  const page=fs.readFileSync(path.join(root,'component_button/code.html'),'utf8');
+  assert.match(page,/data-component-variant="destructive"[^>]*>\s*<span class="material-symbols-outlined" aria-hidden="true">delete<\/span>/);
 });
 test('Markdown file links and component catalogue point to existing files',()=>{
   for (const name of fs.readdirSync(root).filter(n=>n.endsWith('.md'))) {

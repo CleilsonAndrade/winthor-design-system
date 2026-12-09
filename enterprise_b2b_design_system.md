@@ -256,6 +256,7 @@ A comunicação do sistema deve ser clara, direta e voltada ao negócio, sem exp
   - **Cliente e rede:** posicione **Buscar por** primeiro e **Código do cliente \*** ao lado. Em telas estreitas, empilhe na mesma ordem. Enter no código abre os resultados logo abaixo. Um código principal restringe a próxima busca por nome àquela rede. Selecionar fecha a lista e preserva o filtro. Editar o código limpa o filtro.
   - **Código e descritivo:** agrupe o código editável e o descritivo selecionado num controle com uma única borda externa. Mantenha o descritivo numa faixa azul suave abaixo do código, com quebra para nomes longos. Aplique o mesmo padrão ao cliente, plano de pagamento, cobrança, filial e vendedor.
 - **Painéis expansíveis e tabelas:**
+  - Ocultar sempre o marcador triangular nativo de `details/summary`, inclusive nos controles fora de `.eb-collapsible`. Usar controles explícitos e acessíveis para abrir conteúdo. Campos de seleção mantêm a seta própria do dropdown.
   - Painel expansível: cabeçalho clicável (`p-6`), ícone de contexto, título, subtítulo e indicador de expansão (`expand_less`/`expand_more`).
   - Tabela operacional: título estilizado (`label-lg` em `brand-navy`), referência, descrição longa com quebra automática dentro da célula (`break-words`), foto do item, badge de situação e múltiplas pendências empilhadas com `gap-1.5`.
 - **Uploads, fotos e feedback:**
@@ -311,6 +312,46 @@ Editor do corpo/mensagem de e-mails enviados pelos portais. Padrão nascido no p
 - **Tabela:** faixa `brand-soft` Inserir tabela (linhas 1–30, colunas 1–8, cabeçalho opcional); com o cursor numa célula: + Linha abaixo, + Coluna à direita, Excluir linha, Excluir coluna, **Excluir tabela** (`danger`). Estilos sempre em linha: tabela `border-collapse:collapse;width:100%`; célula `border:1px solid #dfe4e8;padding:6px 8px;vertical-align:top`; cabeçalho + `background-color:#edf3f8;text-align:left`.
 - **Erros:** `alert-floating-toast`, não inline.
 - **Backend obrigatório:** `sanitize-html` (lista fechada de tags, atributos e estilos); recusar imagem externa ou SVG com mensagem clara; imagens como anexos `cid` no envio; `data:` só na prévia; prévia em `iframe` com `sandbox=""`; tabela sem texto não conta como conteúdo; versão texto do e-mail sem tags.
+
+### Seleção de cadastro e revisão de extratos
+
+- A escolha de cadastro usa um dropdown padronizado (`eb-select`). As opções mostram código, nome, agência e conta quando essas informações são necessárias para distinguir os cadastros.
+- A identificação prévia por dados do documento aparece como sugestão editável. A aplicação seleciona automaticamente somente uma correspondência única entre os cadastros permitidos ao usuário. Quando há várias correspondências, apresenta as opções para escolha.
+- A seleção de vários cadastros é ativada por uma caixa de seleção com rótulo explícito. O campo de seleção fica disponível junto ao formulário.
+- Ocultar o marcador triangular nativo de `details/summary` em toda a aplicação. A seta própria do dropdown identifica o campo de seleção. O SCSS oficial inclui a supressão do marcador nativo.
+- Na tabela de revisão, Histórico recebe o espaço flexível. Data, Valor e ações usam larguras limitadas ao conteúdo necessário. O campo Valor é alinhado à direita e usa algarismos de largura uniforme. A ação deve acomodar ícone e texto.
+- Usar as tabelas de sugestões e consulta da mesma tela como referência de distribuição das colunas. Como exemplo de composição local, Data pode usar 11 rem, Valor 10 rem e a ação de excluir 11 rem, com Histórico ocupando o espaço restante. Ajustar às informações reais da tela e conferir valores longos, sinais negativos e rolagem em telas estreitas.
+- Excluir segue o mesmo padrão de cores de Sair (`eb-btn eb-btn-danger`), com ícone `delete` antes do texto. Em repouso, fundo de superfície, texto azul institucional e borda padrão. No hover habilitado, fundo e borda vermelhos com texto branco.
+- Botões de consulta e de abertura de sugestões usam o ícone de lupa `search` antes do texto, como em Ver sugestão. O texto identifica a ação e o ícone decorativo usa `aria-hidden="true"`.
+- Na exclusão de uma linha, o nome acessível identifica a linha. Exemplo de composição Angular com estilos existentes.
+
+```html
+<button type="button" class="eb-btn eb-btn-danger" [attr.aria-label]="'Excluir linha ' + linha.id">
+  <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+  <span>Excluir linha</span>
+</button>
+<button type="button" class="eb-btn eb-btn-secondary">
+  <span class="material-symbols-outlined" aria-hidden="true">search</span>
+  <span>Ver sugestão</span>
+</button>
+```
+
+A validação visual confere a ausência do marcador triangular nativo, a seta do dropdown, foco por teclado, seleção manual após a sugestão, ícones e textos dos botões, cores de repouso e hover, espaço do Histórico e legibilidade do Valor.
+
+Fluxo da escolha de cadastro e revisão:
+
+```mermaid
+flowchart TD
+  A[Aplicação lista os cadastros permitidos] --> B[Documento sugere banco, agência e conta]
+  B --> C{Há uma correspondência única?}
+  C -->|Sim| D[Seleciona a sugestão como valor inicial]
+  C -->|Não| E[Mostra as opções para escolha manual]
+  D --> F[Usuário pode trocar a seleção]
+  E --> F
+  F --> G{Usuário ativa seleção múltipla?}
+  G -->|Não| H[Consulta um cadastro]
+  G -->|Sim| I[Consulta os cadastros selecionados]
+```
 
 ### E-mails do portal (assinatura, prévia e tabelas)
 

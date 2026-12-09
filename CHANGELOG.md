@@ -1,5 +1,21 @@
 # Changelog — WinThor Design System
 
+## [2.0.0] — 2026-12-09
+
+### Alterações
+- Regra e SCSS para ocultar o marcador triangular nativo de todos os elementos `details/summary`. Consumidores que usam esses elementos devem oferecer um controle próprio, acessível por teclado, para indicar e acionar a expansão.
+- Padrões de seleção com sugestão editável, escolha manual entre várias correspondências, seleção múltipla explícita e tabela de revisão com colunas proporcionais ao conteúdo.
+- Botões de exclusão usam as cores do botão Sair e o ícone `delete`. Consultas e abertura de sugestões usam o ícone `search` acompanhado de texto.
+- Protótipo de exclusão atualizado para o estado neutro com hover vermelho.
+- Criados o glossário e o registro de questões em aberto. Exemplos públicos usam dados genéricos.
+
+### Compatibilidade
+- Esta versão altera a aparência de expansores nativos em todas as aplicações que carregam o SCSS. Revise os usos de `details/summary` e forneça controles próprios conforme a especificação antes de atualizar o pacote.
+
+### Validação
+- Verificador de Markdown aprovado e compilação SCSS validada com Sass 1.97.3.
+- Testes de navegador e conferência visual pendentes porque Playwright e Chromium não estão disponíveis neste ambiente (Q-001).
+
 ## [1.3.3] — 2026-12-06
 
 ### Documentação

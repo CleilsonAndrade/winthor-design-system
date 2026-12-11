@@ -432,6 +432,16 @@ input[type='number']::-webkit-outer-spin-button {
   width: 100%;
 }
 
+textarea.eb-input {
+  box-sizing: border-box;
+  height: 3.5rem;
+  min-height: 3.5rem;
+  max-height: 8rem;
+  padding-block: 8px;
+  overflow-y: auto;
+  resize: vertical;
+}
+
 .eb-input:focus,
 .eb-select:focus {
   outline: none;
@@ -647,6 +657,51 @@ input[type='number']::-webkit-outer-spin-button {
 
 .eb-table tbody tr.is-row-selected {
   background: var(--brand-soft);
+}
+
+.eb-table-comparison {
+  table-layout: fixed;
+
+  caption {
+    caption-side: top;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  th,
+  td {
+    padding: 6px 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  thead th:first-child {
+    width: 36%;
+  }
+
+  thead th:last-child {
+    background: var(--brand-soft);
+  }
+
+  tbody th {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  tbody tr:last-child th {
+    border-bottom: none;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .eb-hint {
+    display: block;
+  }
 }
 
 .text-right {

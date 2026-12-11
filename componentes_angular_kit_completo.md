@@ -443,6 +443,8 @@ export class UploadPhotoComponent {
 
 ## 7. `PaginationComponent` (`components/pagination.html`)
 
+O rodapé e os grupos internos usam `flex-wrap` para acomodar os controles dentro do cartão. Valide a quebra em 320 px com os botões habilitados e desabilitados.
+
 ```ts
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -452,9 +454,9 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [FormsModule],
   template: `
-    <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-      <div class="flex flex-wrap items-center gap-3">
-        <label class="inline-flex items-center gap-2 text-body-sm text-text-muted">
+    <div class="flex min-w-0 flex-wrap items-center justify-between gap-4 pt-2">
+      <div class="flex min-w-0 flex-wrap items-center gap-3">
+        <label class="inline-flex items-center gap-2 whitespace-nowrap text-body-sm text-text-muted">
           <span>Itens por página:</span>
           <select
             aria-label="Itens por página"
@@ -480,7 +482,7 @@ import { FormsModule } from '@angular/forms';
         }
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex min-w-0 flex-wrap items-center gap-2">
         <button
           type="button"
           [disabled]="page <= 1"

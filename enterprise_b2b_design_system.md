@@ -269,6 +269,7 @@ A comunicação do sistema deve ser clara, direta e voltada ao negócio, sem exp
   - **Apenas próxima página (`pagination-next-only`):** Quando o serviço informa apenas a página atual e se existe próxima, exibe `Página X`, seletor por página e controles `Anterior`/`Próxima` com estados desabilitados correspondentes.
   - Em ambas, ações sobre a grade deixam explícito o alcance na página atual (`Baixar Excel da página`, `Aplicar aos selecionados nesta página`).
   - Em ambas, trocar de página leva a tela ao topo da lista (ver **Navegação: abrir detalhe e trocar de página**).
+  - **Rodapé responsivo:** o rótulo **Por página** e o seletor ficam lado a lado, centralizados verticalmente. O rodapé e os grupos de controles permitem quebra de linha quando o espaço não comporta todos os elementos. Preserve a ordem dos controles e da navegação por teclado na quebra. Em 320 px, valide que o seletor, o indicador de página, **Anterior** e **Próxima** ficam dentro do cartão e que o rodapé não cria rolagem horizontal.
 - **Navegação superior (Lei de Fitts):**
   - **Item atual do submenu:** muda só fundo (`brand-soft`), cor (`brand-navy`) e peso (semibold); o tamanho do texto é o mesmo dos demais itens (`body-md`, 14px), para o rótulo não mudar de largura nem quebrar linha ao ser selecionado. Os itens não quebram linha (`whitespace-nowrap`) e o submenu tem largura mínima de `15rem` (`min-w-60`) e acompanha o rótulo mais longo (`w-max`).
   - **Alvos amplos e baixa distância:** Gatilhos de categoria com altura mínima de `40px` (`min-h-[40px] px-4 py-2`), barra fixa no topo (`sticky top-0`) aproveitando a borda superior da janela e itens de submenu em largura total (`w-full min-h-[40px]`) abertos logo abaixo do gatilho (`mt-1.5`) para reduzir o deslocamento do ponteiro e erros de clique.
@@ -278,6 +279,7 @@ A comunicação do sistema deve ser clara, direta e voltada ao negócio, sem exp
   - Respostas abaixo de `1s`: não exibir indicador para evitar piscar a interface.
   - Layout conhecido antes da resposta (tabelas, cards de pedido, listas): usar **Skeleton** (`loading-skeleton-table`, `loading-skeleton-card`) com blocos no formato do conteúdo.
   - Layout dinâmico ou dependente dos dados (abas cujo conteúdo muda conforme retorno): usar **Spinner** (`loading-spinner`).
+  - Em formulários editáveis, o indicador de carregamento acompanha somente o pedido vigente. Veja [Consultas com edição durante o carregamento](#consultas-com-edição-durante-o-carregamento).
 - **Hierarquia de KPI e totalizadores:** Em cards de resumo e faturamento, o indicador principal recebe destaque (`headline-lg` com `tabular-nums`) e o complemento ou meta fica menor logo abaixo (`body-sm` ou `body-md` em `text-text-muted`) — nunca dois números do mesmo peso competindo.
 - **Peso entre ações de formulário:** Em formulários internos, a ação principal (`Salvar`, `Confirmar`, `Emitir pedido`) é preenchida e dominante (`button-primary`), enquanto `Cancelar` ou `Voltar` fica ao lado com menor destaque (`button-secondary` vazado). Mantém-se intacta a regra homologada de `Entrar`, `Sair`, `Remover` e `Excluir` (hover vermelho).
 - **Filtros por seletor de modo (Lei de Jakob):** Quando uma consulta aceita critérios mutuamente exclusivos (ex.: `Nome`, `Código`, `CNPJ`, `Código de barras`), usar um seletor de modo (`filter-mode-selector`) que exibe apenas o campo ativo, evitando dois campos que se travam mutuamente.
@@ -300,6 +302,14 @@ No pacote exportado do Stitch, cada arquivo de componente é empacotado em sua p
 - **Loading** → `component_loading/code.html` (fonte `components/loading.html`): `loading-skeleton-table`, `loading-skeleton-card`, `loading-spinner`
 - **Recipient Input** → `component_recipient_input/code.html` (fonte `components/recipient-input.html`): `recipient-input-chips`, `recipient-input-suggestions`, `recipient-input-error`, `recipient-input-demo`
 - **Navegação ao abrir detalhe e trocar de página** → `component_detail_navigation/code.html`: `detail-navigation-demo` (linha que abre detalhe, paginação que volta ao topo da lista, foco e movimento reduzido)
+
+### Tabela de comparação por item
+
+Use `.eb-table-wrap` com `.eb-table.eb-table-comparison` para comparar campos do mesmo item lado a lado. Identifique o item com um `caption` visível e alinhado à esquerda. Nomeie os dois lados em `th scope="col"` e cada campo em `th scope="row"`. Aplique `.num` aos títulos e às células de códigos numéricos, quantidades e valores. Use `.eb-hint` abaixo do valor para observações, como a modalidade do IPI. Mantenha as divisórias em todas as colunas e permita a quebra de texto nos rótulos em telas estreitas. A segunda coluna de dados recebe destaque no cabeçalho para indicar o documento em conferência.
+
+### Campo de texto multilinha
+
+Use `textarea.eb-input` para texto simples com várias linhas. O campo começa com `3.5rem` de altura e pode ser redimensionado na vertical até `8rem`. Conteúdo acima desse limite deve rolar dentro do campo. Associe um rótulo ao controle e preserve o foco visível. Quando o formulário precisar de mais espaço de edição, defina um limite específico e mantenha a rolagem interna.
 
 ### Rich Text Editor (mensagem de e-mail)
 
@@ -358,11 +368,89 @@ flowchart TD
 Regra obrigatória para todo e-mail enviado por um portal WinThor (manual, agendado, alerta ou outro). A regra curta também está nas regras globais de trabalho; aqui fica o como fazer.
 
 - **Assinatura única:** imagem no fim do corpo, `width="600"`, `style="max-width:100%;height:auto"`, dentro de um `div` com a versão (`data-assinatura-versao`). No envio, embutida por `cid`; na prévia, por `data:`. Uma assinatura só por sistema, cadastrada numa tela própria e versionada. Sem assinatura cadastrada, o e-mail sai sem ela e a prévia mostra o aviso "Sem assinatura cadastrada: o e-mail sai sem assinatura." (`alert-warning`).
-- **Prévia em todo envio:** botão secundário "Ver prévia" (ícone `preview`) no formulário e "Prévia" em cada linha de cadastros que enviam. Mostra assunto, Para, Cópia, anexos e o corpo com a assinatura, sem enviar nem gravar. Corpo num `iframe` com `sandbox=""` e `referrerpolicy="no-referrer"`. Qualquer mudança no formulário apaga a prévia. Quando o envio só sai se algo acontecer (alerta), a prévia diz que nada seria enviado.
+- **Prévia em todo envio:** botão secundário "Ver prévia" (ícone `preview`) no formulário e "Prévia" em cada linha de cadastros que enviam. Mostra assunto, Para, Cópia, anexos e o corpo com a assinatura, sem enviar nem gravar. Corpo num `iframe` com `sandbox=""` e `referrerpolicy="no-referrer"`. Qualquer mudança no formulário apaga a prévia e invalida as respostas anteriores ainda em trânsito. Aplicar o padrão de [Consultas com edição durante o carregamento](#consultas-com-edição-durante-o-carregamento). Quando o envio só sai se algo acontecer (alerta), a prévia diz que nada seria enviado.
 - **Tabelas para dados:** item com mais de um campo vai em tabela com cabeçalho; lista com marcadores só para itens de um campo (avisos, observações). Dados do envio (período, filtros, anexos) num quadro de duas colunas campo/valor.
 - **Estilo da tabela (sempre em linha, por causa dos clientes de e-mail):** `border-collapse:collapse`; célula `padding:6px 12px;border-bottom:1px solid #dfe4e8`; cabeçalho `background:#214f78;color:#fff;font-weight:bold;text-align:left`; valores `text-align:right;white-space:nowrap`; negativos `color:#8f2929`; linha de total `font-weight:bold;background:#edf3f8`. Fonte do corpo Arial/Helvetica 14px, cor `#172433`; rodapé 12px `#657282`.
 - **Versão em texto:** todo e-mail tem a versão texto; tabelas viram linhas com colunas separadas por ` | `.
 - **Segurança:** texto de dados sempre escapado; mensagem livre passa pela limpeza do Rich Text Editor.
+
+### Consultas com edição durante o carregamento
+
+Em buscas, filtros e prévias que permitem editar enquanto a API responde, associe cada consulta aos critérios enviados. Ao editar um campo relevante, invalide o pedido anterior e retire os resultados que já não correspondem ao formulário. Apenas o pedido vigente pode publicar dados ou erros, definir o carregamento ou mover o foco.
+
+Mantenha o bloqueio completo quando a consulta é curta e a edição durante a espera não ajuda a tarefa. Use numeração de pedidos ou cancelamento equivalente quando a pessoa precisa ajustar critérios durante a consulta. A numeração protege a tela mesmo se a API concluir o pedido anterior depois do atual.
+
+Exemplo Angular com numeração de pedidos. Ligue `editar()` a cada mudança relevante e `consultar()` à ação Buscar ou Ver prévia. Na paginação, reaproveite os filtros efetivamente aplicados.
+
+```ts
+import { HttpClient } from '@angular/common/http';
+import { Component, inject, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+
+@Component({
+  selector: 'app-consulta-editor',
+  template: `
+    <label for="termo">Termo da consulta</label>
+    <input id="termo" class="eb-input" [value]="termo()" (input)="editar($event)" />
+    <button type="button" class="eb-btn eb-btn-primary" [disabled]="carregando()" (click)="consultar()">
+      Buscar
+    </button>
+
+    <section aria-label="Resultado da consulta" [attr.aria-busy]="carregando()">
+      @if (erro(); as mensagem) {
+        <p role="alert">{{ mensagem }}</p>
+      }
+      @if (resultado(); as itens) {
+        <ul>
+          @for (item of itens; track item.id) {
+            <li>{{ item.nome }}</li>
+          } @empty {
+            <li>Nenhum resultado encontrado.</li>
+          }
+        </ul>
+      }
+    </section>
+  `,
+})
+export class ConsultaEditor {
+  private readonly http = inject(HttpClient);
+  private pedidoAtual = 0;
+  readonly termo = signal('');
+  readonly carregando = signal(false);
+  readonly erro = signal('');
+  readonly resultado = signal<{ id: number; nome: string }[] | null>(null);
+
+  editar(evento: Event): void {
+    this.termo.set((evento.target as HTMLInputElement).value);
+    this.pedidoAtual++;
+    this.resultado.set(null);
+    this.erro.set('');
+    this.carregando.set(false);
+  }
+
+  async consultar(): Promise<void> {
+    if (this.carregando()) return;
+    const pedido = ++this.pedidoAtual;
+    const termo = this.termo().trim();
+    this.resultado.set(null);
+    this.erro.set('');
+    this.carregando.set(true);
+
+    try {
+      const itens = await firstValueFrom(
+        this.http.get<{ id: number; nome: string }[]>('/api/consulta', { params: { termo } }),
+      );
+      if (pedido === this.pedidoAtual) this.resultado.set(itens);
+    } catch {
+      if (pedido === this.pedidoAtual) this.erro.set('Não foi possível consultar. Tente novamente.');
+    } finally {
+      if (pedido === this.pedidoAtual) this.carregando.set(false);
+    }
+  }
+}
+```
+
+Teste mínimo: inicie a consulta A, edite um campo, inicie a consulta B e faça A terminar depois de B. A tela deve manter o resultado de B. Repita com erro em A enquanto B está em andamento e confira que o erro antigo não aparece e que o indicador de B continua ativo. Em prévias de e-mail, confira também que editar o formulário retira a confirmação vinculada à prévia anterior.
 
 ### Navegação: abrir detalhe e trocar de página
 

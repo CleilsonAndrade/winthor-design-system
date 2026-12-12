@@ -452,6 +452,15 @@ export class ConsultaEditor {
 
 Teste mínimo: inicie a consulta A, edite um campo, inicie a consulta B e faça A terminar depois de B. A tela deve manter o resultado de B. Repita com erro em A enquanto B está em andamento e confira que o erro antigo não aparece e que o indicador de B continua ativo. Em prévias de e-mail, confira também que editar o formulário retira a confirmação vinculada à prévia anterior.
 
+### Badges lado a lado
+
+Quando dois ou mais badges ficam na mesma linha (por exemplo, a situação "Conciliado" e a contagem "2 pend." numa célula de tabela), todos ficam na mesma linha e na mesma altura, com ou sem bolinha e ícone.
+
+- **Por que desalinha:** o `eb-badge` é `inline-flex`, e o navegador o alinha pela linha de base do primeiro item. Quando o primeiro item é a bolinha (`eb-badge-dot`) ou um ícone, sem texto, essa linha de base é a borda de baixo dele, e o badge sobe ou desce em relação ao badge vizinho que começa com texto.
+- **Regra:** `eb-badge` usa `vertical-align: middle`, e o ícone dentro do badge tem `font-size` e `line-height` de 14 px, a altura do texto do badge. Não corrigir tela por tela com margem ou `top`.
+- **Grupo com espaçamento:** quando os badges ficam num contêiner `flex` com `gap`, não somar margem lateral nos badges.
+- **Teste:** um teste de estilo confere `vertical-align: middle` no `eb-badge` e a altura do ícone; na homologação, conferir uma célula com badge com bolinha, com ícone e só com texto lado a lado.
+
 ### Atalho de busca no topo
 
 Quando a aplicação tem uma tela de busca geral (por exemplo, "Busca de pagamento"), o topo oferece um atalho para ela, ao lado do nome do usuário.

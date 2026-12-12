@@ -3,6 +3,7 @@
 ## [Não publicado]
 
 ### Regras novas
+- **Badges lado a lado:** `eb-badge` com `vertical-align: middle` e ícone com 14 px de altura, para badges com e sem bolinha ou ícone ficarem na mesma linha e altura; não corrigir tela por tela.
 - **Atalho de busca no topo:** só a lupa (botão redondo `eb-topbar-search`), nunca um campo de digitar no topo, que aperta o menu; fundo `--brand-soft` e lupa `--brand-navy` parado, `--brand-navy` com lupa branca ao passar o mouse e na tela de busca (`is-active`, `aria-current="page"`).
 - **Cards que filtram:** os números seguem os filtros de cima, sem o próprio filtro dos cards; card que zerou fica com zero e `is-ok`.
 - **Filtros no bloco da consulta:** "Limpar filtros" (ícone `filter_alt_off`) fica logo à esquerda de Consultar, os dois juntos no grupo `eb-consult-actions` à direita do rodapé; outras ações ficam à esquerda.

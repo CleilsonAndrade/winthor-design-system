@@ -533,6 +533,13 @@ textarea.eb-input {
   font-weight: 700;
   letter-spacing: 0.3px;
   white-space: nowrap;
+  /* Alinha pelo centro, não pela linha de base da bolinha ou do ícone (badges lado a lado na mesma altura). */
+  vertical-align: middle;
+}
+
+.eb-badge .material-symbols-outlined {
+  font-size: 14px;
+  line-height: 14px;
 }
 
 .eb-badge-dot {

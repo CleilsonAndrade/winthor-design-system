@@ -530,7 +530,7 @@ Regra obrigatória quando um bloco tem um conjunto de cards clicáveis que escol
 - **Grade:** `eb-filter-cards`, que se ajusta à largura (cards de no mínimo 13rem, lado a lado até ocupar a linha).
 - **Card:** `button type="button"` com a classe `eb-filter-card`, contendo título curto (`eb-filter-card-title`), número grande (`eb-filter-card-count`) e, se houver, o valor embaixo (`eb-filter-card-value`).
 - **Escolhido:** `is-selected` e `aria-pressed="true"`, com borda e fundo de destaque. Passar o mouse destaca a borda. O foco de teclado fica visível.
-- **Verificação:** só quando o card é uma verificação (mostra se há ocorrências), ganha a faixa à esquerda: `is-ok` (verde, sem ocorrências) ou `has-findings` (vermelho, com ocorrências). Card de situação, unidade ou tipo não tem faixa.
+- **Faixa e cor:** todo card tem a faixa de 4px à esquerda e o número na mesma cor. Azul (padrão) quando o card só informa (situação, unidade, total); `has-findings` (vermelho) quando mostra um problema que aconteceu; `is-ok` (verde) quando o problema não aconteceu (zero).
 - **Comportamento:** clicar escolhe o filtro e leva a tela até o resultado. Clicar de novo no card escolhido tira o filtro. O botão "Limpar filtros" também tira.
 - **Total que não filtra:** card que só mostra um número e não é clicável não usa `eb-filter-card`, para não parecer botão.
 - **Teste:** cada conjunto confere que clicar escolhe, que clicar de novo tira o filtro e que o card escolhido tem `aria-pressed="true"`.
@@ -546,6 +546,20 @@ Regra obrigatória quando um bloco tem um conjunto de cards clicáveis que escol
     <span class="eb-filter-card-title">Fornecedor sem cadastro</span>
     <span class="eb-filter-card-count tabular-nums">0</span>
   </button>
+</div>
+```
+
+### Texto da consulta
+
+A frase que diz a que período ou filtros o resultado se refere ("Solicitações criadas de 01/12/2026 a 12/12/2026.") fica num bloco próprio logo acima do resultado, nunca como texto solto na página: ícone `event`, borda, faixa azul à esquerda, fundo de superfície e o texto em destaque. Linhas extras sobre a origem dos dados (por exemplo, "Cópia da plataforma atualizada em 12/12/2026 08:09") entram no mesmo bloco, em cor secundária. Quando os filtros mudam depois da consulta, o aviso em `eb-alert-warning` vem logo abaixo.
+
+```html
+<div class="eb-consulted-note" role="note">
+  <span class="material-symbols-outlined" aria-hidden="true">event</span>
+  <div>
+    <p class="eb-consulted-label">Solicitações criadas de 01/12/2026 a 12/12/2026.</p>
+    <p class="eb-consulted-extra">Cópia da plataforma atualizada em 12/12/2026 08:09.</p>
+  </div>
 </div>
 ```
 

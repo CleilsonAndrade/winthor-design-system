@@ -3,6 +3,7 @@
 ## [Não publicado]
 
 ### Regras novas
+- **Cards que filtram:** os números seguem os filtros de cima, sem o próprio filtro dos cards; card que zerou fica com zero e `is-ok`.
 - **Filtros no bloco da consulta:** "Limpar filtros" (ícone `filter_alt_off`) fica logo à esquerda de Consultar, os dois juntos no grupo `eb-consult-actions` à direita do rodapé; outras ações ficam à esquerda.
 - **Texto da consulta:** período e origem dos dados num bloco `eb-consulted-note` (ícone, borda, faixa azul), nunca soltos na página.
 - **Cards que filtram:** todo conjunto de cards clicáveis que escolhem o que aparece abaixo usa a grade `eb-filter-cards` e o botão `eb-filter-card` (título, número grande, valor), com o escolhido em destaque (`is-selected`, `aria-pressed`), faixa em todo card: azul quando só informa, vermelha (`has-findings`) com problema, verde (`is-ok`) sem problema e clicar de novo para tirar o filtro. Total que não filtra não usa esse visual.

@@ -531,6 +531,7 @@ Regra obrigatória quando um bloco tem um conjunto de cards clicáveis que escol
 - **Card:** `button type="button"` com a classe `eb-filter-card`, contendo título curto (`eb-filter-card-title`), número grande (`eb-filter-card-count`) e, se houver, o valor embaixo (`eb-filter-card-value`).
 - **Escolhido:** `is-selected` e `aria-pressed="true"`, com borda e fundo de destaque. Passar o mouse destaca a borda. O foco de teclado fica visível.
 - **Faixa e cor:** todo card tem a faixa de 4px à esquerda e o número na mesma cor. Azul (padrão) quando o card só informa (situação, unidade, total); `has-findings` (vermelho) quando mostra um problema que aconteceu; `is-ok` (verde) quando o problema não aconteceu (zero).
+- **Números seguem os filtros de cima:** a quantidade e o valor de cada card contam só o que passa pelos filtros acima dele (período, busca, outros recortes), sem o próprio filtro dos cards, e mudam junto com eles. Card que zerou com os filtros continua na tela com zero e `is-ok`, para nunca mostrar uma quantidade e abrir uma lista vazia. Teste: aplicar um filtro de cima que esvazia um grupo e conferir o zero no card.
 - **Comportamento:** clicar escolhe o filtro e leva a tela até o resultado. Clicar de novo no card escolhido tira o filtro. O botão "Limpar filtros" também tira.
 - **Total que não filtra:** card que só mostra um número e não é clicável não usa `eb-filter-card`, para não parecer botão.
 - **Teste:** cada conjunto confere que clicar escolhe, que clicar de novo tira o filtro e que o card escolhido tem `aria-pressed="true"`.

@@ -1,5 +1,17 @@
 # Changelog — WinThor Design System
 
+## [Não publicado]
+
+### Regras novas
+- **Dados de outros sistemas (fora do WinThor):** valor vindo de outra ferramenta aparece num badge `eb-badge-source` com o ícone da ferramenta; rótulo, título, coluna e item de menu sobre ela levam o ícone (`eb-source-icon`), inclusive dentro de grupo suspenso do menu. Um ícone fixo por ferramenta, registrado na especificação (plataforma de viagens e despesas: `flight`). Em `select` nativo, o ícone vai no rótulo do campo.
+- **Campos de detalhe (rótulo e valor):** card de detalhe com vários campos usa a grade `eb-detail-fields` (colunas que se ajustam à largura), com rótulo em cima e valor embaixo, e texto longo em `eb-detail-field-wide`; não empilhar tudo em duas colunas que deixam metade do card vazia.
+
+### Estilos
+- Novas classes `eb-badge-source`, `eb-source-icon`, `eb-detail-fields`, `eb-detail-field` e `eb-detail-field-wide`.
+
+### Validação
+- Verificador de Markdown e compilação do SCSS. Protótipo em `code.html` e teste no navegador destas duas regras pendentes (Playwright e Chromium indisponíveis neste ambiente, Q-001).
+
 ## [2.0.0] — 2026-12-09
 
 ### Alterações

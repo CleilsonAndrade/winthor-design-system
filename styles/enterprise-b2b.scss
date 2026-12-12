@@ -559,6 +559,51 @@ textarea.eb-input {
   background: var(--brand-navy);
 }
 
+/* Dado de outra ferramenta (fora do WinThor): badge com o ícone da ferramenta antes do texto. */
+.eb-badge-source {
+  gap: 4px;
+  background: var(--brand-soft);
+  color: var(--brand-navy);
+  border: 1px solid rgba(53, 101, 143, 0.25);
+}
+.eb-badge-source .material-symbols-outlined {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Ícone da ferramenta antes de rótulo, título, coluna ou item de menu. */
+.eb-source-icon {
+  font-size: 1em;
+  line-height: 1;
+  margin-right: 4px;
+  vertical-align: -0.125em;
+  color: var(--brand-navy);
+}
+
+/* Campos de detalhe: grade que ocupa a largura do card. */
+.eb-detail-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+}
+.eb-detail-field {
+  min-width: 0;
+}
+.eb-detail-field dt {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--on-surface-variant);
+}
+.eb-detail-field dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.eb-detail-field-wide {
+  grid-column: 1 / -1;
+}
+
 .eb-badge-warning {
   background: var(--warning-bg);
   color: var(--warning);

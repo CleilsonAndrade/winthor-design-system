@@ -523,6 +523,57 @@ export class ListaDetalheComponent {
 }
 ```
 
+### Dados de outros sistemas (fora do WinThor)
+
+Regra obrigatória em toda tela WinThor que mostre dado vindo de outra ferramenta (plataforma de despesas, cartão corporativo, marketplace, banco por API). O usuário precisa distinguir à vista o que é do WinThor e o que veio de uma integração.
+
+- **Valor vindo da ferramenta:** número, status, identificador ou nome que vem da outra ferramenta aparece dentro de um badge `eb-badge eb-badge-source`, com o ícone da ferramenta antes do texto. Exemplo: `[✈ Viagens 14965]`, `[✈ Finalizada]`.
+- **Rótulo, título, coluna e item de menu sobre a ferramenta:** levam o ícone da ferramenta antes do texto (`eb-source-icon`). Isso vale também para o item do menu de navegação (inclusive dentro de grupo suspenso), para títulos de seção ("Despesas na plataforma") e para cabeçalhos de coluna.
+- **Lista de opções nativa (`select`):** a opção não aceita ícone. O ícone vai no rótulo do campo, e o texto da opção cita a ferramenta pelo nome.
+- **Um ícone por ferramenta, sempre o mesmo:** cada ferramenta tem um ícone Material Symbols fixo, registrado na tabela abaixo. Ferramenta nova: registrar aqui antes de usar; não reaproveitar o ícone de outra.
+- **Acessibilidade:** o ícone é decorativo (`aria-hidden="true"`); o texto do badge, do rótulo ou do `title` nomeia a ferramenta, por exemplo `title="Dado da plataforma de viagens (não vem do WinThor)"`.
+- **Não usar** para dado do próprio WinThor, nem só pela cor: o ícone e o texto são o que separa.
+- **Teste:** cada tela coberta confere que os valores da ferramenta estão no badge com o ícone e que os dados do WinThor não têm o ícone.
+
+| Ferramenta (exemplo de uso) | Ícone Material Symbols |
+|---|---|
+| Plataforma de viagens e despesas (solicitações, reembolsos, comissões) | `flight` |
+
+```html
+<!-- Rótulo e coluna sobre a ferramenta -->
+<th><span class="material-symbols-outlined eb-source-icon" aria-hidden="true">flight</span>Solicitação</th>
+
+<!-- Valor vindo da ferramenta -->
+<td>
+  <span class="eb-badge eb-badge-source" title="Dado da plataforma de viagens (não vem do WinThor)">
+    <span class="material-symbols-outlined" aria-hidden="true">flight</span>
+    <span>14965</span>
+  </span>
+</td>
+```
+
+### Campos de detalhe (rótulo e valor)
+
+Regra obrigatória para card ou painel de detalhe com vários pares rótulo e valor (por exemplo, o detalhe de um evento, de um título ou de uma solicitação).
+
+- **Grade que ocupa a largura do card:** use `eb-detail-fields`, que distribui os campos em colunas que se ajustam à largura (`repeat(auto-fill, minmax(180px, 1fr))`). Não empilhe todos os campos numa lista de duas colunas (rótulo à esquerda, valor à direita) que deixa metade do card vazia.
+- **Cada campo:** `eb-detail-field`, com o rótulo pequeno em cima (`dt`) e o valor em destaque embaixo (`dd`).
+- **Texto longo** (histórico, descrição, observação): `eb-detail-field eb-detail-field-wide`, que ocupa a linha inteira.
+- **Coluna lateral de metadados** (data, origem, quem fez): pode continuar ao lado, como hoje; a grade vale para o conteúdo principal.
+- **Ordem:** do mais importante para o menos importante (resultado e valor primeiro; versões e códigos técnicos por último).
+- **Celular:** a grade cai para uma coluna sozinha, sem regra extra.
+- **Teste:** conferir que o contêiner usa `eb-detail-fields` e que o campo longo tem `eb-detail-field-wide`.
+
+```html
+<dl class="eb-detail-fields">
+  <div class="eb-detail-field"><dt>Resultado</dt><dd>Conciliada</dd></div>
+  <div class="eb-detail-field"><dt>Banco</dt><dd>Banco 10 · Caixa</dd></div>
+  <div class="eb-detail-field"><dt>Valor</dt><dd class="tabular-nums">-R$ 1.250,00</dd></div>
+  <div class="eb-detail-field"><dt>Transação</dt><dd class="tabular-nums">123456</dd></div>
+  <div class="eb-detail-field eb-detail-field-wide"><dt>Histórico</dt><dd>Pagamento de fornecedor</dd></div>
+</dl>
+```
+
 ### Recipient Input (destinatários com sugestões)
 
 Campo de e-mails em etiquetas (Para e Cópia) com sugestões da própria aplicação. Nasceu no portal de fluxo de caixa: a sugestão do navegador aparecia com nomes soltos e, ao clicar, não preenchia o campo, porque o campo transforma o texto em etiqueta ao perder o foco.

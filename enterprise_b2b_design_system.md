@@ -568,13 +568,15 @@ Regra obrigatória em toda tela com consulta (período ou outro critério) e fil
 
 Regra obrigatória em toda tela WinThor que mostre dado vindo de outra ferramenta (plataforma de despesas, cartão corporativo, marketplace, banco por API). O usuário precisa distinguir à vista o que é do WinThor e o que veio de uma integração.
 
-- **Valor vindo da ferramenta:** número, status, identificador ou nome que vem da outra ferramenta aparece dentro de um badge `eb-badge eb-badge-source`, com o ícone da ferramenta antes do texto. Exemplo: `[✈ Viagens 14965]`, `[✈ Finalizada]`.
-- **Rótulo, título, coluna e item de menu sobre a ferramenta:** levam o ícone da ferramenta antes do texto (`eb-source-icon`). Isso vale também para o item do menu de navegação (inclusive dentro de grupo suspenso), para títulos de seção ("Despesas na plataforma") e para cabeçalhos de coluna.
+- **Só nos lugares-chave:** o ícone marca onde começa o dado da ferramenta, sem se repetir. Um ícone por bloco: se o título já tem o ícone, o que está dentro dele não repete.
+- **Leva o ícone (`eb-source-icon`):** o item do menu de navegação da tela da ferramenta (inclusive dentro de grupo suspenso); o título da tela ou da seção que trata da ferramenta ("Despesas na plataforma"); e, numa tela que mistura dados do WinThor e da ferramenta, o cabeçalho da coluna ou o rótulo do campo que traz o dado da ferramenta, uma vez.
+- **Não leva o ícone:** cada valor, linha ou célula de uma coluna já marcada; o conteúdo de uma tela ou seção cujo título já tem o ícone; botões, totais, filtros, cartões de lista, mensagens de ajuda e texto corrido.
+- **Badge com o ícone (`eb-badge eb-badge-source`):** só para um valor da ferramenta solto no meio de dados do WinThor, sem coluna ou título marcados. Exemplo: o selo `[✈ Viagens 2]` na coluna de situação de um movimento do WinThor, ou o número da solicitação dentro do detalhe de um título do WinThor.
 - **Lista de opções nativa (`select`):** a opção não aceita ícone. O ícone vai no rótulo do campo, e o texto da opção cita a ferramenta pelo nome.
 - **Um ícone por ferramenta, sempre o mesmo:** cada ferramenta tem um ícone Material Symbols fixo, registrado na tabela abaixo. Ferramenta nova: registrar aqui antes de usar; não reaproveitar o ícone de outra.
 - **Acessibilidade:** o ícone é decorativo (`aria-hidden="true"`); o texto do badge, do rótulo ou do `title` nomeia a ferramenta, por exemplo `title="Dado da plataforma de viagens (não vem do WinThor)"`.
 - **Não usar** para dado do próprio WinThor, nem só pela cor: o ícone e o texto são o que separa.
-- **Teste:** cada tela coberta confere que os valores da ferramenta estão no badge com o ícone e que os dados do WinThor não têm o ícone.
+- **Teste:** cada tela coberta confere que o ícone aparece só nos lugares-chave (menu, título, cabeçalho ou rótulo, badge de valor solto), que não se repete dentro de um bloco já marcado e que os dados do WinThor não têm o ícone.
 
 | Ferramenta (exemplo de uso) | Ícone Material Symbols |
 |---|---|
@@ -584,7 +586,7 @@ Regra obrigatória em toda tela WinThor que mostre dado vindo de outra ferrament
 <!-- Rótulo e coluna sobre a ferramenta -->
 <th><span class="material-symbols-outlined eb-source-icon" aria-hidden="true">flight</span>Solicitação</th>
 
-<!-- Valor vindo da ferramenta -->
+<!-- Valor da ferramenta solto entre dados do WinThor (sem coluna marcada) -->
 <td>
   <span class="eb-badge eb-badge-source" title="Dado da plataforma de viagens (não vem do WinThor)">
     <span class="material-symbols-outlined" aria-hidden="true">flight</span>

@@ -523,6 +523,12 @@ export class ListaDetalheComponent {
 }
 ```
 
+### Ações de anexos no detalhe
+
+- **Por arquivo:** mostre **Abrir** e **Baixar anexo** juntos, na linha ou no bloco do arquivo. O nome fica visível, e o nome acessível das ações identifica o arquivo quando houver vários botões iguais. Quando o arquivo ainda não foi copiado, mostre o estado no lugar das ações.
+- **No cabeçalho da seção:** mostre **Baixar anexos** quando a seção agrupa arquivos disponíveis. A ação baixa um ZIP com os arquivos daquele detalhe. Durante a preparação, mostre carregamento e impeça o duplo clique. Informe os nomes dos arquivos que falharam em caso de download parcial.
+- Use botões secundários e permita a quebra de linha em telas estreitas. Imagens abrem no visualizador. O download mantém o arquivo original e as permissões da aplicação.
+
 ### Visualizador de imagens
 
 Fotos de produtos e comprovantes em imagem usam o mesmo padrão de visualização. Ao clicar na miniatura ou em **Abrir comprovante**, abra um diálogo modal com título e botão **Fechar**, foco dentro do diálogo e retorno ao controle de origem ao fechar com Escape ou pelo botão.

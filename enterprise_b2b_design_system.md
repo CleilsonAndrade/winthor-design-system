@@ -523,6 +523,15 @@ export class ListaDetalheComponent {
 }
 ```
 
+### Visualizador de imagens
+
+Fotos de produtos e comprovantes em imagem usam o mesmo padrão de visualização. Ao clicar na miniatura ou em **Abrir comprovante**, abra um diálogo modal com título e botão **Fechar**, foco dentro do diálogo e retorno ao controle de origem ao fechar com Escape ou pelo botão.
+
+- Abrir ajustado à área visível e exibir o zoom atual. Oferecer **Reduzir zoom**, **Aumentar zoom** e **Ajustar à tela**. Com a imagem ampliada, permitir arrastar com o mouse, deslizar por toque e rolar com as setas quando a área da imagem estiver focada. Os atalhos `+`, `-` e `0` alteram o zoom com foco na área da imagem.
+- **Baixar imagem** entrega o arquivo original. **Abrir em nova aba** abre o mesmo arquivo com isolamento da aba de origem. Para arquivos protegidos, carregar com a autenticação da aplicação e usar uma URL temporária do navegador.
+- Manter controles acessíveis em telas estreitas. Em falha de visualização, preservar as ações disponíveis para o arquivo carregado. Documentos como PDF seguem o visualizador do navegador.
+- Protótipo em [Uploads e fotos](component_upload_photos/code.html). Referência Angular no Portal de Notas, em `src/app/shared/image-viewer`.
+
 ### Dados de outros sistemas (fora do WinThor)
 
 Regra obrigatória em toda tela WinThor que mostre dado vindo de outra ferramenta (plataforma de despesas, cartão corporativo, marketplace, banco por API). O usuário precisa distinguir à vista o que é do WinThor e o que veio de uma integração.

@@ -9,3 +9,4 @@
 | Sugestão editável | Opção indicada pelo sistema a partir de banco, agência e conta lidos no documento. A pessoa pode escolher outro cadastro. | Seleção e revisão de extratos |
 | Campos de detalhe | Pares de rótulo e valor no detalhe de um registro (resultado, banco, valor, histórico). Ficam numa grade que ocupa a largura do card, com o texto longo na linha inteira. | `eb-detail-fields` |
 | Dado de outro sistema | Informação que vem de uma ferramenta integrada e não do WinThor, como o número de uma solicitação numa plataforma de despesas. Aparece num badge com o ícone da ferramenta. | `eb-badge-source`, `eb-source-icon` |
+| Filtros no bloco da consulta | Os filtros de uma tela ficam junto do período, antes do botão Consultar, e não embaixo do resultado. Exemplo: situação e busca ao lado das datas. | Telas com consulta e filtros |

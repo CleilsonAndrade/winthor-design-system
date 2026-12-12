@@ -538,6 +538,32 @@ Fotos de produtos e comprovantes em imagem usam o mesmo padrão de visualizaçã
 - Manter controles acessíveis em telas estreitas. Em falha de visualização, preservar as ações disponíveis para o arquivo carregado. Documentos como PDF seguem o visualizador do navegador.
 - Protótipo em [Uploads e fotos](component_upload_photos/code.html). Referência Angular no Portal de Notas, em `src/app/shared/image-viewer`.
 
+### Filtros no bloco da consulta
+
+Regra obrigatória em toda tela com consulta (período ou outro critério) e filtros sobre o resultado.
+
+- **Lugar:** os filtros ficam no mesmo card da consulta, junto do período, antes do botão Consultar. Não ficam embaixo do resumo ou do resultado.
+- **Opções antes de consultar:** listas de opções (situação, status, tipo) vêm de valores conhecidos e aparecem já na abertura da tela; não dependem do resultado da primeira consulta. Campo cuja lista só existe depois da consulta vira campo de texto (por exemplo, "Nome ou código do fluxo").
+- **Efeito:** filtro que só recorta o resultado já carregado vale na hora, sem consultar de novo. Filtro que muda o que vem do servidor (período, número exato) só vale ao clicar em Consultar, e a tela avisa que o formulário mudou desde a última consulta.
+- **Limpar filtros:** botão secundário ao lado de Consultar, desabilitado quando nenhum filtro está preenchido; zera os filtros e mantém o período.
+- **Atalhos no resultado:** quadros de resumo que filtram a lista (clicar no quadro) continuam valendo e mudam o mesmo filtro do bloco da consulta, que acompanha.
+- **Teste:** conferir que os filtros estão dentro do formulário da consulta, que as listas têm opções antes de consultar e que "Limpar filtros" zera todos.
+
+```html
+<form class="eb-form-grid" (ngSubmit)="consultar()">
+  <label class="eb-field"><span class="eb-label">De</span><input class="eb-input" type="date" name="inicio" /></label>
+  <label class="eb-field"><span class="eb-label">Até</span><input class="eb-input" type="date" name="fim" /></label>
+  <label class="eb-field"><span class="eb-label">Situação</span>
+    <select class="eb-input" name="situacao"><option value="">Todas</option><option value="ABERTO">Em aberto</option></select>
+  </label>
+  <label class="eb-field"><span class="eb-label">Buscar</span><input class="eb-input" type="search" name="busca" /></label>
+</form>
+<div class="eb-card-footer">
+  <button class="eb-btn eb-btn-secondary" type="button" [disabled]="!temFiltros()" (click)="limparFiltros()">Limpar filtros</button>
+  <button class="eb-btn eb-btn-primary" type="button" (click)="consultar()">Consultar</button>
+</div>
+```
+
 ### Dados de outros sistemas (fora do WinThor)
 
 Regra obrigatória em toda tela WinThor que mostre dado vindo de outra ferramenta (plataforma de despesas, cartão corporativo, marketplace, banco por API). O usuário precisa distinguir à vista o que é do WinThor e o que veio de uma integração.

@@ -3,6 +3,7 @@
 ## [Não publicado]
 
 ### Regras novas
+- **Filtros no bloco da consulta:** em tela com consulta e filtros, os filtros ficam no card da consulta, antes de Consultar, com as opções disponíveis antes da primeira consulta e o botão "Limpar filtros"; filtro que só recorta o resultado vale na hora; quadros de resumo que filtram continuam valendo e mudam o mesmo filtro.
 - **Dados de outros sistemas (fora do WinThor):** valor vindo de outra ferramenta aparece num badge `eb-badge-source` com o ícone da ferramenta; rótulo, título, coluna e item de menu sobre ela levam o ícone (`eb-source-icon`), inclusive dentro de grupo suspenso do menu. Um ícone fixo por ferramenta, registrado na especificação (plataforma de viagens e despesas: `flight`). Em `select` nativo, o ícone vai no rótulo do campo.
 - **Campos de detalhe (rótulo e valor):** card de detalhe com vários campos usa a grade `eb-detail-fields` (colunas que se ajustam à largura), com rótulo em cima e valor embaixo, e texto longo em `eb-detail-field-wide`; não empilhar tudo em duas colunas que deixam metade do card vazia.
 

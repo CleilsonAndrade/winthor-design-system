@@ -585,9 +585,9 @@ Regra obrigatória em toda tela com consulta (período ou outro critério) e fil
 - **Lugar:** os filtros ficam no mesmo card da consulta, junto do período, antes do botão Consultar. Não ficam embaixo do resumo ou do resultado.
 - **Opções antes de consultar:** listas de opções (situação, status, tipo) vêm de valores conhecidos e aparecem já na abertura da tela; não dependem do resultado da primeira consulta. Campo cuja lista só existe depois da consulta vira campo de texto (por exemplo, "Nome ou código do fluxo").
 - **Efeito:** filtro que só recorta o resultado já carregado vale na hora, sem consultar de novo. Filtro que muda o que vem do servidor (período, número exato) só vale ao clicar em Consultar, e a tela avisa que o formulário mudou desde a última consulta.
-- **Limpar filtros:** botão secundário ao lado de Consultar, desabilitado quando nenhum filtro está preenchido; zera os filtros e mantém o período.
+- **Limpar filtros:** botão secundário com o ícone `filter_alt_off`, logo à esquerda de Consultar. Os dois ficam juntos num grupo `eb-consult-actions`, à direita do rodapé do card; outras ações (Baixar Excel, Atualizar) ficam à esquerda, nunca entre os dois. Desabilitado quando nenhum filtro está preenchido; zera os filtros e mantém o período.
 - **Atalhos no resultado:** quadros de resumo que filtram a lista (clicar no quadro) continuam valendo e mudam o mesmo filtro do bloco da consulta, que acompanha.
-- **Teste:** conferir que os filtros estão dentro do formulário da consulta, que as listas têm opções antes de consultar e que "Limpar filtros" zera todos.
+- **Teste:** conferir que os filtros estão dentro do formulário da consulta, que as listas têm opções antes de consultar, que "Limpar filtros" zera todos e que ele e Consultar estão juntos no mesmo grupo, nessa ordem.
 
 ```html
 <form class="eb-form-grid" (ngSubmit)="consultar()">
@@ -599,8 +599,13 @@ Regra obrigatória em toda tela com consulta (período ou outro critério) e fil
   <label class="eb-field"><span class="eb-label">Buscar</span><input class="eb-input" type="search" name="busca" /></label>
 </form>
 <div class="eb-card-footer">
-  <button class="eb-btn eb-btn-secondary" type="button" [disabled]="!temFiltros()" (click)="limparFiltros()">Limpar filtros</button>
-  <button class="eb-btn eb-btn-primary" type="button" (click)="consultar()">Consultar</button>
+  <button class="eb-btn eb-btn-secondary" type="button">Baixar Excel</button>
+  <div class="eb-consult-actions">
+    <button class="eb-btn eb-btn-secondary" type="button" [disabled]="!temFiltros()" (click)="limparFiltros()">
+      <span class="material-symbols-outlined" aria-hidden="true">filter_alt_off</span><span>Limpar filtros</span>
+    </button>
+    <button class="eb-btn eb-btn-primary" type="button" (click)="consultar()">Consultar</button>
+  </div>
 </div>
 ```
 

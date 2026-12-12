@@ -991,3 +991,12 @@ summary::-webkit-details-marker {
   margin: 0;
   color: var(--text-muted);
 }
+
+/* Filtros no bloco da consulta: Limpar filtros logo à esquerda de Consultar, os dois à direita do rodapé. */
+.eb-consult-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

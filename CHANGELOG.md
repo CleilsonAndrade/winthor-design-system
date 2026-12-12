@@ -3,6 +3,7 @@
 ## [Não publicado]
 
 ### Regras novas
+- **Filtros no bloco da consulta:** "Limpar filtros" (ícone `filter_alt_off`) fica logo à esquerda de Consultar, os dois juntos no grupo `eb-consult-actions` à direita do rodapé; outras ações ficam à esquerda.
 - **Texto da consulta:** período e origem dos dados num bloco `eb-consulted-note` (ícone, borda, faixa azul), nunca soltos na página.
 - **Cards que filtram:** todo conjunto de cards clicáveis que escolhem o que aparece abaixo usa a grade `eb-filter-cards` e o botão `eb-filter-card` (título, número grande, valor), com o escolhido em destaque (`is-selected`, `aria-pressed`), faixa em todo card: azul quando só informa, vermelha (`has-findings`) com problema, verde (`is-ok`) sem problema e clicar de novo para tirar o filtro. Total que não filtra não usa esse visual.
 - **Filtros no bloco da consulta:** em tela com consulta e filtros, os filtros ficam no card da consulta, antes de Consultar, com as opções disponíveis antes da primeira consulta e o botão "Limpar filtros"; filtro que só recorta o resultado vale na hora; quadros de resumo que filtram continuam valendo e mudam o mesmo filtro.
@@ -10,7 +11,7 @@
 - **Campos de detalhe (rótulo e valor):** card de detalhe com vários campos usa a grade `eb-detail-fields` (colunas que se ajustam à largura), com rótulo em cima e valor embaixo, e texto longo em `eb-detail-field-wide`; não empilhar tudo em duas colunas que deixam metade do card vazia.
 
 ### Estilos
-- Novas classes `eb-consulted-note`, `eb-consulted-label`, `eb-consulted-extra`, `eb-filter-cards`, `eb-filter-card`, `eb-filter-card-title`, `eb-filter-card-count`, `eb-filter-card-value`, `eb-badge-source`, `eb-source-icon`, `eb-detail-fields`, `eb-detail-field` e `eb-detail-field-wide`.
+- Novas classes `eb-consult-actions`, `eb-consulted-note`, `eb-consulted-label`, `eb-consulted-extra`, `eb-filter-cards`, `eb-filter-card`, `eb-filter-card-title`, `eb-filter-card-count`, `eb-filter-card-value`, `eb-badge-source`, `eb-source-icon`, `eb-detail-fields`, `eb-detail-field` e `eb-detail-field-wide`.
 
 ### Validação
 - Verificador de Markdown e compilação do SCSS. Protótipo em `code.html` e teste no navegador destas duas regras pendentes (Playwright e Chromium indisponíveis neste ambiente, Q-001).

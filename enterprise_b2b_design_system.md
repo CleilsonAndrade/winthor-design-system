@@ -523,6 +523,32 @@ export class ListaDetalheComponent {
 }
 ```
 
+### Cards que filtram
+
+Regra obrigatória quando um bloco tem um conjunto de cards clicáveis que escolhem o que aparece abaixo (verificações, situações, unidades de negócio, tipos de pendência). Todos os conjuntos seguem o mesmo padrão, para o usuário reconhecer à vista que o card é um filtro.
+
+- **Grade:** `eb-filter-cards`, que se ajusta à largura (cards de no mínimo 13rem, lado a lado até ocupar a linha).
+- **Card:** `button type="button"` com a classe `eb-filter-card`, contendo título curto (`eb-filter-card-title`), número grande (`eb-filter-card-count`) e, se houver, o valor embaixo (`eb-filter-card-value`).
+- **Escolhido:** `is-selected` e `aria-pressed="true"`, com borda e fundo de destaque. Passar o mouse destaca a borda. O foco de teclado fica visível.
+- **Verificação:** só quando o card é uma verificação (mostra se há ocorrências), ganha a faixa à esquerda: `is-ok` (verde, sem ocorrências) ou `has-findings` (vermelho, com ocorrências). Card de situação, unidade ou tipo não tem faixa.
+- **Comportamento:** clicar escolhe o filtro e leva a tela até o resultado. Clicar de novo no card escolhido tira o filtro. O botão "Limpar filtros" também tira.
+- **Total que não filtra:** card que só mostra um número e não é clicável não usa `eb-filter-card`, para não parecer botão.
+- **Teste:** cada conjunto confere que clicar escolhe, que clicar de novo tira o filtro e que o card escolhido tem `aria-pressed="true"`.
+
+```html
+<div class="eb-filter-cards" role="group" aria-label="Verificações">
+  <button type="button" class="eb-filter-card has-findings is-selected" aria-pressed="true">
+    <span class="eb-filter-card-title">Título pago duas vezes</span>
+    <span class="eb-filter-card-count tabular-nums">3</span>
+    <span class="eb-filter-card-value tabular-nums">R$ 1.250,00</span>
+  </button>
+  <button type="button" class="eb-filter-card is-ok" aria-pressed="false">
+    <span class="eb-filter-card-title">Fornecedor sem cadastro</span>
+    <span class="eb-filter-card-count tabular-nums">0</span>
+  </button>
+</div>
+```
+
 ### Ações de anexos no detalhe
 
 - **Por arquivo:** mostre **Abrir** e **Baixar anexo** juntos, na linha ou no bloco do arquivo. O nome fica visível, e o nome acessível das ações identifica o arquivo quando houver vários botões iguais. Quando o arquivo ainda não foi copiado, mostre o estado no lugar das ações.

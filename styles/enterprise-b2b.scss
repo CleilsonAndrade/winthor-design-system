@@ -903,3 +903,60 @@ summary::marker {
 summary::-webkit-details-marker {
   display: none;
 }
+
+/* Cards que filtram: conjunto de cards clicáveis que escolhem o que aparece abaixo. */
+.eb-filter-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 12px;
+}
+.eb-filter-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  background: var(--surface);
+  color: var(--on-surface);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.eb-filter-card:hover {
+  border-color: var(--brand-focus);
+}
+.eb-filter-card.is-selected {
+  border-color: var(--brand-focus);
+  background: var(--brand-soft);
+}
+.eb-filter-card:focus-visible {
+  outline: 2px solid var(--brand-focus);
+  outline-offset: 2px;
+}
+.eb-filter-card.is-ok {
+  border-left: 4px solid var(--success);
+}
+.eb-filter-card.has-findings {
+  border-left: 4px solid var(--danger);
+}
+.eb-filter-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.eb-filter-card-count {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+.eb-filter-card.is-ok .eb-filter-card-count {
+  color: var(--success);
+}
+.eb-filter-card.has-findings .eb-filter-card-count {
+  color: var(--danger);
+}
+.eb-filter-card-value {
+  font-size: 12px;
+  color: var(--text-muted);
+}

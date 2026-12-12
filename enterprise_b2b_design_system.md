@@ -452,6 +452,23 @@ export class ConsultaEditor {
 
 Teste mínimo: inicie a consulta A, edite um campo, inicie a consulta B e faça A terminar depois de B. A tela deve manter o resultado de B. Repita com erro em A enquanto B está em andamento e confira que o erro antigo não aparece e que o indicador de B continua ativo. Em prévias de e-mail, confira também que editar o formulário retira a confirmação vinculada à prévia anterior.
 
+### Atalho de busca no topo
+
+Quando a aplicação tem uma tela de busca geral (por exemplo, "Busca de pagamento"), o topo oferece um atalho para ela, ao lado do nome do usuário.
+
+- **Só a lupa:** um botão redondo de 36 px, com o ícone `search`, que leva à tela de busca com o cursor já no campo. Não colocar um campo de digitar no topo: o conteúdo do topo tem largura máxima, e mesmo em monitor grande o campo aperta as categorias do menu, que passam para uma segunda linha.
+- **Cores:** parado, fundo `--brand-soft` e lupa `--brand-navy`, para não parecer desativado. Ao passar o mouse, fundo `--brand-navy` e lupa `--on-primary`.
+- **Tela atual:** na tela de busca, a lupa fica marcada como o mouse por cima (`is-active` e `aria-current="page"`), como a categoria atual do menu.
+- **Acessibilidade:** `aria-label` e `title` com o nome da tela; foco de teclado visível; sem animação quando o sistema pede movimento reduzido.
+- **Teste:** clicar na lupa leva à tela de busca, e nela a lupa fica marcada.
+
+```html
+<a class="eb-topbar-search" routerLink="/busca" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+   aria-label="Busca" title="Busca">
+  <span class="material-symbols-outlined" aria-hidden="true">search</span>
+</a>
+```
+
 ### Navegação: abrir detalhe e trocar de página
 
 Regra obrigatória em toda tela web WinThor com tabela, card que abre informação ou paginação. A regra curta também está nas regras globais de trabalho; aqui fica o como fazer.

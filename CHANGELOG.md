@@ -3,6 +3,7 @@
 ## [Não publicado]
 
 ### Regras novas
+- **Atalho de busca no topo:** só a lupa (botão redondo `eb-topbar-search`), nunca um campo de digitar no topo, que aperta o menu; fundo `--brand-soft` e lupa `--brand-navy` parado, `--brand-navy` com lupa branca ao passar o mouse e na tela de busca (`is-active`, `aria-current="page"`).
 - **Cards que filtram:** os números seguem os filtros de cima, sem o próprio filtro dos cards; card que zerou fica com zero e `is-ok`.
 - **Filtros no bloco da consulta:** "Limpar filtros" (ícone `filter_alt_off`) fica logo à esquerda de Consultar, os dois juntos no grupo `eb-consult-actions` à direita do rodapé; outras ações ficam à esquerda.
 - **Texto da consulta:** período e origem dos dados num bloco `eb-consulted-note` (ícone, borda, faixa azul), nunca soltos na página.
@@ -12,7 +13,7 @@
 - **Campos de detalhe (rótulo e valor):** card de detalhe com vários campos usa a grade `eb-detail-fields` (colunas que se ajustam à largura), com rótulo em cima e valor embaixo, e texto longo em `eb-detail-field-wide`; não empilhar tudo em duas colunas que deixam metade do card vazia.
 
 ### Estilos
-- Novas classes `eb-consult-actions`, `eb-consulted-note`, `eb-consulted-label`, `eb-consulted-extra`, `eb-filter-cards`, `eb-filter-card`, `eb-filter-card-title`, `eb-filter-card-count`, `eb-filter-card-value`, `eb-badge-source`, `eb-source-icon`, `eb-detail-fields`, `eb-detail-field` e `eb-detail-field-wide`.
+- Novas classes `eb-topbar-search`, `eb-consult-actions`, `eb-consulted-note`, `eb-consulted-label`, `eb-consulted-extra`, `eb-filter-cards`, `eb-filter-card`, `eb-filter-card-title`, `eb-filter-card-count`, `eb-filter-card-value`, `eb-badge-source`, `eb-source-icon`, `eb-detail-fields`, `eb-detail-field` e `eb-detail-field-wide`.
 
 ### Validação
 - Verificador de Markdown e compilação do SCSS. Protótipo em `code.html` e teste no navegador destas duas regras pendentes (Playwright e Chromium indisponíveis neste ambiente, Q-001).

@@ -452,6 +452,38 @@ export class ConsultaEditor {
 
 Teste mínimo: inicie a consulta A, edite um campo, inicie a consulta B e faça A terminar depois de B. A tela deve manter o resultado de B. Repita com erro em A enquanto B está em andamento e confira que o erro antigo não aparece e que o indicador de B continua ativo. Em prévias de e-mail, confira também que editar o formulário retira a confirmação vinculada à prévia anterior.
 
+### Ajuda em balão (❓)
+
+Um ❓ pequeno ao lado de um termo do negócio que não é óbvio explica o termo num balão, sem a pessoa sair da tela. Serve para quem é novo ou é de outra área.
+
+- **Quando usar:** só em termos do negócio que geram dúvida (por exemplo, "Falta conciliar", "Recentes", "Compensação"). Nunca em todo campo, nem em botão (o botão já tem o próprio texto) nem dentro de card clicável ou outro elemento interativo.
+- **Texto:** uma ou duas frases, até 200 caracteres, na linguagem do glossário do projeto. Os textos ficam num arquivo só da aplicação, escrito a partir do glossário, para não divergirem.
+- **Abrir e fechar:** abre ao passar o mouse, ao chegar pelo Tab e ao tocar ou clicar (aí fica aberto); fecha ao tirar o mouse (se não foi fixado), com Esc, clicando fora, rolando a tela ou mudando o tamanho da janela.
+- **Não roubar o campo:** o ❓ não é `<button>`, porque dentro de um `<label>` o primeiro elemento rotulável vira o alvo do rótulo. Usar `role="button"`, `tabindex="0"`, Enter e Espaço, e `preventDefault` no clique para não ativar o campo.
+- **Acessibilidade:** `aria-label="O que é <termo>?"`, `aria-expanded`, e o balão com `role="tooltip"` ligado por `aria-describedby` enquanto aberto.
+- **Posição:** o balão é `position: fixed`, calculado pela posição do ❓, para não ser cortado por tabelas com rolagem; abre embaixo e, perto do fim da tela, em cima; largura até 280 px.
+- **Estilo:** classes `eb-help`, `eb-help-icon` (16 px, fundo `--brand-soft`, ❓ `--brand-navy`; ao passar o mouse ou aberto, invertido) e `eb-help-balloon` (fundo `--on-surface`, texto claro, 13 px).
+- **Não substitui:** a dica nativa do navegador (`title`) continua nos botões; o ❓ é para termos.
+- **Teste:** abre e fecha pelo mouse, pelo teclado e pelo toque; Esc e clique fora fecham; clicar no ❓ dentro do `<label>` não ativa o campo; todo texto tem até 200 caracteres.
+
+```html
+<label class="eb-field">
+  <span class="eb-label">Compensação<span class="eb-help"><span class="eb-help-icon" role="button" tabindex="0" aria-label="O que é Compensação?" aria-expanded="false">?</span></span></span>
+  <select class="eb-select">...</select>
+</label>
+```
+
+### Leitura de documento (animação)
+
+Enquanto um arquivo é lido (por exemplo, o PDF de um extrato), uma folha com uma lupa passando mostra que a leitura está acontecendo; no fim, a folha mostra ✓ (lido) ou ✗ (não lido).
+
+- **Só enquanto lê de verdade:** a lupa passa em ciclo enquanto a leitura não termina; o ✓ ou o ✗ vem do resultado real, nunca de um tempo fixo. O ✓ some depois de alguns segundos; o ✗ vem junto da mensagem com o motivo.
+- **Texto continua:** a animação é decorativa (`aria-hidden="true"`). O progresso ("Lendo a página 2 de 3...") e o botão de cancelar ficam ao lado, em texto, com `role="status"`.
+- **Movimento reduzido:** com `prefers-reduced-motion: reduce`, tudo fica parado: a lupa no meio da folha e o resultado sem animação.
+- **Sem nada de fora:** SCSS com as cores do Design System; nada de Tailwind, CDN ou fonte carregada da internet. Protótipos em outras tecnologias são reescritos assim.
+- **Estilo:** classe `eb-doc-reading` com os estados `is-reading`, `is-success` e `is-error`; a folha tem 176 × 224 px e uma passada dura 2,1 s (`--scan`).
+- **Teste:** os três estados mostram o que devem; cancelar esconde na hora; o ✓ some depois do tempo; o SCSS tem o bloco de movimento reduzido e nenhum endereço de fora.
+
 ### Badges lado a lado
 
 Quando dois ou mais badges ficam na mesma linha (por exemplo, a situação "Conciliado" e a contagem "2 pend." numa célula de tabela), todos ficam na mesma linha e na mesma altura, com ou sem bolinha e ícone.

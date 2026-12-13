@@ -1438,9 +1438,7 @@ summary::-webkit-details-marker {
 /* Tutorial guiado: apenas apresentação. A aplicação posiciona e controla o balão. */
 .eb-tour {
   box-sizing: border-box;
-  position: relative;
   padding: 1rem;
-  width: fit-content;
   max-width: min(24rem, calc(100vw - 2rem));
   min-width: min(16rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
@@ -1485,6 +1483,15 @@ summary::-webkit-details-marker {
 .eb-tour-progress {
   color: var(--text-muted);
   font-size: .75rem;
+}
+
+.eb-tour .eb-btn {
+  font-size: .875rem;
+  font-weight: 500;
+  min-height: 2.5rem;
+  height: auto;
+  padding: .5rem .75rem;
+  white-space: normal;
 }
 
 .eb-tour .eb-tour-secondary,

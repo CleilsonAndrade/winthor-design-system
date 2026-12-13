@@ -23,7 +23,7 @@ Telas de aplicações específicas (portal comercial, portal de importação etc
 
 1. Instalar a versão desejada:
    ```bash
-   npm install github:CleilsonAndrade/winthor-design-system#v2.0.0
+   npm install github:CleilsonAndrade/winthor-design-system#v2.1.0
    ```
 2. No `src/styles.scss` da aplicação, trocar a cópia local dos tokens e classes `eb-*` por:
    ```scss
@@ -50,7 +50,7 @@ Quando o Stitch gerar uma nova versão da pasta, copie o conteúdo para uma bran
 
 | Aplicação | Versão do design system | Observação |
 |---|---|---|
-| winthor-cash-flow-web | v1.1.0 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. A v2.0.0 ainda não foi adotada. |
+| winthor-cash-flow-web | v1.1.0 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. A v2.0.0 e a v2.1.0 ainda não foram adotadas; o portal copia as classes novas no próprio `styles.scss`. |
 | winthor-import-management-web | alinhada à v1.0.0 | alinhamento concluído em 2026-11-30 |
 
 

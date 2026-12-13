@@ -2,6 +2,8 @@
 
 ## [Não publicado]
 
+## [2.1.0] — 2026-12-12
+
 ### Regras novas
 - **Ajuda em balão (❓):** ❓ ao lado de termos do negócio, com balão que abre pelo mouse, teclado e toque; `role="button"` para não roubar o `<label>`; balão fixo para não ser cortado; textos a partir do glossário.
 - **Leitura de documento:** por cima da tela (camada com quadro central, foco no cancelar, Esc cancela); folha e lupa enquanto um arquivo é lido de verdade, ✓ ou ✗ pelo resultado real, texto de progresso ao lado, parada com movimento reduzido.

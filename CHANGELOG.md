@@ -1,6 +1,7 @@
 # Changelog — WinThor Design System
 
 ## [Não publicado]
+## [2.3.0] — 2026-12-13
 
 - **Foco em listas com rolagem** — a classe `eb-focus-inset` mantém o contorno dentro da opção, como na Central de Ajuda.
 

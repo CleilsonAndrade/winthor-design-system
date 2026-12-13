@@ -478,6 +478,7 @@ Um ❓ pequeno ao lado de um termo do negócio que não é óbvio explica o term
 Enquanto um arquivo é lido (por exemplo, o PDF de um extrato), uma folha com uma lupa passando mostra que a leitura está acontecendo; no fim, a folha mostra ✓ (lido) ou ✗ (não lido).
 
 - **Só enquanto lê de verdade:** a lupa passa em ciclo enquanto a leitura não termina; o ✓ ou o ✗ vem do resultado real, nunca de um tempo fixo. O ✓ some depois de alguns segundos; o ✗ vem junto da mensagem com o motivo.
+- **Por cima da tela:** a leitura aparece numa camada que cobre a tela (fundo escurecido e um quadro no centro com a animação, o progresso e o botão de cancelar), e não como um bloco a mais no meio da página. O quadro é `role="dialog"` com `aria-modal="true"`, o foco vai para "Cancelar leitura" e Esc cancela; com o ✓ ou o ✗, Esc fecha na hora.
 - **Texto continua:** a animação é decorativa (`aria-hidden="true"`). O progresso ("Lendo a página 2 de 3...") e o botão de cancelar ficam ao lado, em texto, com `role="status"`.
 - **Movimento reduzido:** com `prefers-reduced-motion: reduce`, tudo fica parado: a lupa no meio da folha e o resultado sem animação.
 - **Sem nada de fora:** SCSS com as cores do Design System; nada de Tailwind, CDN ou fonte carregada da internet. Protótipos em outras tecnologias são reescritos assim.

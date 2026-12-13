@@ -9,6 +9,8 @@ Fonte única do design system das aplicações web WinThor: regras, tokens e pro
 | [enterprise_b2b_design_system.md](enterprise_b2b_design_system.md) | Especificação principal: cores, tipografia, layout, regras de tela e de linguagem. Entrada para o Stitch. |
 | [GLOSSARIO.md](GLOSSARIO.md) | Explica os termos específicos usados nas regras do produto. |
 | [QUESTOES_EM_ABERTO.md](QUESTOES_EM_ABERTO.md) | Registra verificações e regras que ainda precisam de confirmação. |
+| [FRENTES_DE_EVOLUCAO.md](FRENTES_DE_EVOLUCAO.md) | Acompanha a adoção dos padrões novos. |
+| [Tutorial guiado](enterprise_b2b_design_system.md#tutorial-guiado) | Contrato visual e protótipo do balão de tutorial. |
 | [guia_backend_ia_enterprise_b2b.md](guia_backend_ia_enterprise_b2b.md) | Guia para quem constrói as telas em Angular com apoio de IA. |
 | [componente_angular_alert.md](componente_angular_alert.md) | Alertas e notificação flutuante em Angular. |
 | [componentes_angular_kit_completo.md](componentes_angular_kit_completo.md) | Demais componentes em Angular. |

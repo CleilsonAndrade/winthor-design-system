@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial guiado</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/enterprise-b2b.css">
+  <style>
+    main { padding: 1rem; }
+    .example { margin-top: 1rem; box-shadow: 0 1px 10px rgb(23 36 51 / 25%); }
+  </style>
+</head>
+<body>
+<main>
+  <button id="open" class="eb-btn eb-btn-secondary" aria-haspopup="dialog">Abrir tutorial</button>
+  <section id="tour" class="eb-tour example" role="dialog" aria-labelledby="title" aria-describedby="description" hidden>
+    <h2 id="title" class="eb-tour-title"></h2>
+    <button id="exit" class="eb-btn eb-btn-sm eb-tour-close">Sair</button>
+    <p id="description" class="eb-tour-description"></p>
+    <footer class="eb-tour-footer">
+      <span id="progress" class="eb-tour-progress"></span>
+      <div class="eb-tour-actions">
+        <button id="previous" class="eb-btn eb-btn-sm eb-tour-secondary">Anterior</button>
+        <button id="next" class="eb-btn eb-btn-sm eb-btn-primary">Continuar</button>
+      </div>
+    </footer>
+  </section>
+</main>
+<script>
+  const steps = [
+    ['Escolha um período', 'Confira a data inicial e a data final da consulta.'],
+    ['Confira o resultado', 'A tela apresenta o resumo do período escolhido.'],
+  ];
+  const byId = id => document.getElementById(id);
+  const openButton = byId('open');
+  const tour = byId('tour');
+  const previous = byId('previous');
+  const next = byId('next');
+  let index = 0;
+
+  function render() {
+    byId('title').textContent = steps[index][0];
+    byId('description').textContent = steps[index][1];
+    byId('progress').textContent = `Passo ${index + 1} de ${steps.length}`;
+    previous.disabled = index === 0;
+    next.textContent = index === steps.length - 1 ? 'Concluir' : 'Continuar';
+  }
+
+  function close() {
+    tour.hidden = true;
+    openButton.focus();
+  }
+
+  openButton.addEventListener('click', () => {
+    index = 0;
+    render();
+    tour.hidden = false;
+    next.focus();
+  });
+  byId('exit').addEventListener('click', close);
+  previous.addEventListener('click', () => {
+    index--;
+    render();
+    if (previous.disabled) next.focus();
+  });
+  next.addEventListener('click', () => {
+    if (index === steps.length - 1) return close();
+    index++;
+    render();
+  });
+  tour.addEventListener('keydown', event => {
+    if (event.key === 'Escape') close();
+  });
+</script>
+</body>
+</html>

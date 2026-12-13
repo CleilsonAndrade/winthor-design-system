@@ -1434,3 +1434,95 @@ summary::-webkit-details-marker {
   white-space: normal;
 }
 
+
+/* Tutorial guiado: apenas apresentação. A aplicação posiciona e controla o balão. */
+.eb-tour {
+  box-sizing: border-box;
+  position: relative;
+  padding: 1rem;
+  width: fit-content;
+  max-width: min(24rem, calc(100vw - 2rem));
+  min-width: min(16rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-wrap: anywhere;
+  color: var(--on-surface);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-default);
+  font-family: var(--font-sans);
+}
+
+.eb-tour-title {
+  margin: 0;
+  padding-inline-end: 4rem;
+  min-height: 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.eb-tour-description {
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.25rem;
+  max-height: 45dvh;
+  overflow-y: auto;
+}
+
+.eb-tour-footer,
+.eb-tour-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.eb-tour-footer {
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.eb-tour-progress {
+  color: var(--text-muted);
+  font-size: .75rem;
+}
+
+.eb-tour .eb-tour-secondary,
+.eb-tour .eb-tour-close {
+  background: transparent;
+  border-color: transparent;
+}
+
+.eb-tour .eb-tour-close {
+  position: absolute;
+  inset-block-start: .75rem;
+  inset-inline-end: .75rem;
+  min-height: 2rem;
+  padding: .25rem .625rem;
+  color: var(--primary);
+}
+
+.eb-tour .eb-tour-secondary:hover:not(:disabled),
+.eb-tour .eb-tour-close:hover:not(:disabled) {
+  background: var(--brand-soft);
+}
+
+.eb-tour button:focus-visible {
+  outline: 2px solid var(--brand-focus);
+  outline-offset: 2px;
+}
+
+.eb-tour-status:not(:empty) {
+  margin-top: .75rem;
+  color: var(--on-surface);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eb-tour,
+  .eb-tour * {
+    animation: none;
+    transition: none;
+  }
+}

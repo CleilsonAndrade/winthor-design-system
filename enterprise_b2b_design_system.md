@@ -769,3 +769,32 @@ Os nomes de catálogo do Stitch (`data-component-id`) não são classes CSS. O p
 - Conferir hierarquia e quebra de ações, legibilidade de valores financeiros e rolagem interna de tabelas. Não truncar valores para eliminar overflow.
 - Skeleton e conteúdo previsto devem reservar geometria compatível. Quantidade de registros ou texto ainda desconhecidos podem exigir crescimento posterior.
 - Ausência de overflow horizontal não substitui inspeção visual nem aceite humano.
+
+## Tutorial guiado
+
+**CONFIRMADO no piloto.** A pessoa abre o tutorial quando quiser. O balão destaca o item da tela e explica a ação em texto curto. O título usa 16 px com peso 600, a instrução usa 14 px com entrelinha de 20 px e o progresso usa 12 px. Continuar e Concluir usam o botão primário. Anterior e Sair usam ações discretas com foco visível. [Protótipo](component_guided_tour/code.html)
+
+| Classe | Uso |
+|---|---|
+| `eb-tour` | Superfície do balão com borda, largura responsiva e espaçamento. |
+| `eb-tour-title` e `eb-tour-description` | Título curto e instrução. Texto longo rola dentro da área da instrução. |
+| `eb-tour-footer`, `eb-tour-progress` e `eb-tour-actions` | Contador em texto, por exemplo **Passo 2 de 3**, e ações que se reorganizam em largura estreita. |
+| `eb-tour-secondary` e `eb-tour-close` | Variações de `eb-btn` para Anterior e Sair. |
+| `eb-tour-status` | Mensagem da etapa, por exemplo **Aguarde a resposta da tela**. Use um anúncio acessível para mudanças de estado. |
+
+A aplicação posiciona o balão perto do item e controla os eventos, o foco, a sobreposição e a permissão de interação. No piloto, a sobreposição usa opacidade 0,48 e a margem do destaque é 5 px. O passo explicativo libera os controles do balão. No passo de ação, libere também apenas os controles previstos. Ao sair, encerre a ajuda e devolva o foco ao acionador quando ele continuar visível.
+
+```mermaid
+flowchart LR
+    A["Pessoa escolhe abrir a ajuda"] --> B["Balão mostra o passo e o progresso"]
+    B --> C{"O passo exige uma ação?"}
+    C -->|Sim| D["Pessoa interage com o controle liberado"]
+    C -->|Não| E["Pessoa escolhe Continuar"]
+    D --> E
+    E --> F{"A ação necessária foi confirmada?"}
+    F -->|Sim| G["Abrir próximo passo ou concluir"]
+    F -->|Não| B
+    B -->|Sair| H["Encerrar e devolver o foco"]
+```
+
+A conferência da aplicação das classes no motor de tutoriais fica em [PENDENTE (Q-002)](QUESTOES_EM_ABERTO.md#q-002).

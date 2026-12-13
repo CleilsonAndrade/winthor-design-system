@@ -3,6 +3,7 @@
 | Número | Pergunta | Tipo | Quem responde | Desde quando |
 |---|---|---|---|---|
 | [Q-001](#q-001) | Os protótipos e os estados visuais foram conferidos em navegador após a mudança global dos expansores? | Pendência de verificação | Design e desenvolvimento Web | 2026-12-09 |
+| [Q-002](#q-002) | O balão do tutorial mantém o visual ao usar as classes oficiais? | Pendência de verificação | Design e desenvolvimento Web | 2026-12-13 |
 
 ## Q-001 — Conferência visual da versão 2.0.0
 
@@ -19,6 +20,16 @@
 **Onde afeta:** [Especificação de seleção e revisão de extratos](enterprise_b2b_design_system.md#seleção-de-cadastro-e-revisão-de-extratos) e [CHANGELOG 2.0.0](CHANGELOG.md#200--2026-12-09).
 
 **Situação:** Aberta.
+
+## Q-002
+
+- **Pergunta.** O balão do tutorial mantém o visual ao usar as classes oficiais?
+- **Tipo.** Pendência de verificação.
+- **Por que importa.** As aplicações precisam compartilhar o mesmo padrão visual.
+- **O que já sabemos.** A equipe aprovou o visual no piloto. As classes genéricas e o protótipo estão implementados na branch do Design System. A compilação Sass e a simulação de abertura, avanço, retorno, Escape e foco passaram em 13/12/2026.
+- **O que falta.** Conferir o protótipo e comparar o balão integrado em janela estreita e com teclado. Repetir a prova de avanço, saída e recuperação do foco após adotar as classes.
+- **Onde afeta.** [Tutorial guiado](enterprise_b2b_design_system.md#tutorial-guiado).
+- **Situação.** Aberta.
 
 ## Fechadas e descartadas
 

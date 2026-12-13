@@ -1,6 +1,7 @@
 # Changelog — WinThor Design System
 
 ## [Não publicado]
+- **Tutorial guiado:** classes visuais `eb-tour-*`, protótipo e regra de interação baseados no balão aprovado no piloto.
 
 ## [2.1.0] — 2026-12-12
 

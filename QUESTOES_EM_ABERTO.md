@@ -27,7 +27,7 @@
 - **Tipo.** Pendência de verificação.
 - **Por que importa.** As aplicações precisam compartilhar o mesmo padrão visual.
 - **O que já sabemos.** A equipe aprovou o visual no piloto. As classes genéricas e o protótipo estão implementados na branch do Design System. A compilação Sass e a simulação de abertura, avanço, retorno, Escape e foco passaram em 13/12/2026.
-- **O que falta.** A integração local na versão candidata 2.2.0-rc.1 compilou e passou nos testes do piloto. Conferir o protótipo e comparar o balão integrado em janela estreita e com teclado. Repetir a prova de avanço, saída e recuperação do foco após adotar as classes.
+- **O que falta.** A integração local compilou e passou nos testes do piloto, e o responsável aprovou o fechamento pelo × no navegador com a candidata 2.2.0-rc.2. Conferir teclado, retorno do foco e reprodução do visual em janela estreita com a versão publicada.
 - **Onde afeta.** [Tutorial guiado](enterprise_b2b_design_system.md#tutorial-guiado).
 - **Situação.** Aberta.
 

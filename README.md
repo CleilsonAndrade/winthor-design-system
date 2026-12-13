@@ -25,7 +25,7 @@ Telas de aplicações específicas (portal comercial, portal de importação etc
 
 1. Instalar a versão desejada:
    ```bash
-   npm install github:CleilsonAndrade/winthor-design-system#v2.1.0
+   npm install github:CleilsonAndrade/winthor-design-system#v2.2.0
    ```
 2. No `src/styles.scss` da aplicação, trocar a cópia local dos tokens e classes `eb-*` por:
    ```scss

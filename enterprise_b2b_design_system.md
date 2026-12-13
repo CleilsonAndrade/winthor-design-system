@@ -511,6 +511,13 @@ Quando a aplicação tem uma tela de busca geral (por exemplo, "Busca de pagamen
 </a>
 ```
 
+### Acesso a telas protegidas
+
+- Use a autorização vigente da API tanto para mostrar menus e atalhos quanto para abrir uma rota. Durante a consulta de acesso, não renderize a tela protegida e mantenha a opção oculta.
+- Ao negar acesso por endereço direto, favorito ou referência, use o alerta de atenção do portal e encaminhe a pessoa para uma tela permitida. Exemplo de permissão do WinThor: “Sua matrícula precisa da permissão Permitir estorno de conciliação na rotina 604.” Exemplo de configuração: “A central de parâmetros operacionais está desativada neste ambiente.”
+- Se a aplicação não conseguiu consultar o acesso, mostre “Não foi possível confirmar seu acesso a esta tela. Tente novamente.” ao abrir a referência. Use a mensagem de permissão quando houver uma recusa confirmada.
+- A conferência de cada ação e registro continua na API. Uma pessoa pode abrir a tela e ter acesso a somente parte de suas ações.
+
 ### Navegação: abrir detalhe e trocar de página
 
 Regra obrigatória em toda tela web WinThor com tabela, card que abre informação ou paginação. A regra curta também está nas regras globais de trabalho; aqui fica o como fazer.

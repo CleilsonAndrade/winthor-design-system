@@ -770,6 +770,14 @@ Os nomes de catálogo do Stitch (`data-component-id`) não são classes CSS. O p
 - Skeleton e conteúdo previsto devem reservar geometria compatível. Quantidade de registros ou texto ainda desconhecidos podem exigir crescimento posterior.
 - Ausência de overflow horizontal não substitui inspeção visual nem aceite humano.
 
+## Foco em listas com rolagem
+
+Use `eb-focus-inset` no controle que recebe foco dentro da lista. O contorno de 2 px fica para dentro do botão, de modo que as bordas do contêiner rolável não cortem a indicação ao navegar por Tab. Exemplo: uma opção de tutorial na Central de Ajuda. Mantenha o mesmo tom de foco dos demais controles (`--brand-focus`).
+
+```html
+<button type="button" class="eb-btn eb-btn-secondary eb-focus-inset">Conhecer a tela</button>
+```
+
 ## Tutorial guiado
 
 **CONFIRMADO no piloto.** A pessoa abre o tutorial quando quiser. O balão destaca o item da tela e explica a ação em texto curto. O título usa 16 px com peso 600, a instrução usa 14 px com entrelinha de 20 px e o progresso usa 12 px. Continuar e Concluir usam o botão primário. Anterior usa uma ação discreta. O botão de fechar usa × com nome acessível **Sair do tutorial**. Ambos têm foco visível. [Protótipo](component_guided_tour/code.html)

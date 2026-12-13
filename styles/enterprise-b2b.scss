@@ -1538,3 +1538,9 @@ summary::-webkit-details-marker {
     transition: none;
   }
 }
+
+/* Foco em controles dentro de listas com rolagem. */
+.eb-focus-inset:focus-visible {
+  outline: 2px solid var(--brand-focus);
+  outline-offset: -2px;
+}

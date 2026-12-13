@@ -2,6 +2,8 @@
 
 ## [Não publicado]
 
+- **Foco em listas com rolagem** — a classe `eb-focus-inset` mantém o contorno dentro da opção, como na Central de Ajuda.
+
 ## [2.2.0] — 2026-12-13
 
 - **Tutorial guiado:** classes visuais `eb-tour-*`, protótipo e regra de interação baseados no balão aprovado no piloto.

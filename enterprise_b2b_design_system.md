@@ -772,7 +772,7 @@ Os nomes de catálogo do Stitch (`data-component-id`) não são classes CSS. O p
 
 ## Tutorial guiado
 
-**CONFIRMADO no piloto.** A pessoa abre o tutorial quando quiser. O balão destaca o item da tela e explica a ação em texto curto. O título usa 16 px com peso 600, a instrução usa 14 px com entrelinha de 20 px e o progresso usa 12 px. Continuar e Concluir usam o botão primário. Anterior e Sair usam ações discretas com foco visível. [Protótipo](component_guided_tour/code.html)
+**CONFIRMADO no piloto.** A pessoa abre o tutorial quando quiser. O balão destaca o item da tela e explica a ação em texto curto. O título usa 16 px com peso 600, a instrução usa 14 px com entrelinha de 20 px e o progresso usa 12 px. Continuar e Concluir usam o botão primário. Anterior usa uma ação discreta. O botão de fechar usa × com nome acessível **Sair do tutorial**. Ambos têm foco visível. [Protótipo](component_guided_tour/code.html)
 
 | Classe | Uso |
 |---|---|

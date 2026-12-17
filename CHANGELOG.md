@@ -1,6 +1,9 @@
 # Changelog — WinThor Design System
 
 ## [Não publicado]
+
+- **Abas de navegação interna (`.eb-tabs` / `.eb-tab`):** formalizado o padrão de abas com ícone `material-symbols-outlined`, indicador inferior em `--brand-navy`, `role="tablist"`/`role="tab"`/`aria-selected` e foco acessível.
+
 ## [2.3.0] — 2026-12-13
 
 - **Foco em listas com rolagem** — a classe `eb-focus-inset` mantém o contorno dentro da opção, como na Central de Ajuda.

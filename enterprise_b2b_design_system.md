@@ -813,3 +813,12 @@ flowchart LR
 ```
 
 A conferência da aplicação das classes no motor de tutoriais fica em [PENDENTE (Q-002)](QUESTOES_EM_ABERTO.md#q-002).
+
+## Abas de navegação interna
+
+Quando uma mesma tela oferece duas ou mais visões complementares (por exemplo, **Visão consolidada** e **Movimentos detalhados**), use o componente de abas `.eb-tabs` com botões `.eb-tab`.
+
+- O contêiner usa `role="tablist"` e `aria-label` descrevendo o grupo de visões, com borda inferior contínua (`1px solid var(--border)`) e quebra de linha automática em telas estreitas.
+- Cada opção é um `<button type="button" role="tab" class="eb-tab">` com ícone `material-symbols-outlined` (`aria-hidden="true"`) seguido do rótulo em `<span>`.
+- A aba selecionada recebe `aria-selected="true"`, texto em `--brand-navy` e barra inferior de destaque de `3px` na mesma cor; o foco de teclado usa contorno `--brand-focus`.
+- Ao trocar de aba, cancele qualquer consulta em andamento da aba anterior para evitar que uma resposta antiga sobrescreva a nova visão.

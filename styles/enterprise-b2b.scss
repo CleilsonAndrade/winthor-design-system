@@ -1544,3 +1544,41 @@ summary::-webkit-details-marker {
   outline: 2px solid var(--brand-focus);
   outline-offset: -2px;
 }
+
+/* Abas de navegação interna (padrão com ícone e indicador inferior). */
+.eb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.eb-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--brand-navy);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--brand-focus);
+    outline-offset: 2px;
+  }
+
+  &[aria-selected='true'],
+  &.active,
+  &.is-active {
+    color: var(--brand-navy);
+    border-bottom-color: var(--brand-navy);
+  }
+}

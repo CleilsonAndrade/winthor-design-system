@@ -363,6 +363,48 @@ flowchart TD
   G -->|Sim| I[Consulta os cadastros selecionados]
 ```
 
+### Campo de filial e de empresa
+
+Regra obrigatória em toda tela que escolhe filial ou empresa para consultar, filtrar, exportar ou gravar dados do WinThor.
+
+- **Sempre lista suspensa:** o campo é um `eb-select`, nunca um campo de digitar código. Quem usa não precisa saber o código da filial de cor.
+- **Só o que a pessoa pode ver:** as opções vêm da API e trazem apenas as filiais liberadas para a matrícula na permissão de acesso a dados do WinThor (rotina 131). A tela não monta a lista sozinha nem mostra filial que a pessoa não pode consultar.
+- **Texto das opções:** código e nome da filial, com cidade e UF quando ajudam a distinguir (por exemplo, "2 · Filial Exemplo (Cidade/UF)"). A primeira opção, vazia, diz o que acontece sem escolha: "Todas as filiais liberadas".
+- **Carregando e falha:** enquanto a lista carrega, o campo fica desabilitado com o texto "Carregando filiais…". Se a lista não carregar, fica só a opção de todas as filiais liberadas, com o aviso "(lista indisponível)"; a API continua limitando a consulta às filiais liberadas.
+- **Rótulo e ajuda:** rótulo "Filial" (ou "Empresa", conforme a tela), sem "(opcional)". A dica abaixo, quando houver, explica que aparecem só as filiais liberadas para a matrícula.
+- **Um componente só:** a aplicação usa um único componente de filial em todas as telas, com a lista carregada uma vez por sessão, para todas mostrarem as mesmas opções do mesmo jeito.
+- **A API decide:** a lista na tela é só a navegação. A API confere a liberação em cada consulta: filial pedida fora da liberação é recusada com a razão; consulta sem filial considera só as filiais liberadas; matrícula sem nenhuma filial liberada não vê dados.
+- **Teste:** conferir que o campo é lista suspensa, que aparecem só as filiais liberadas, a opção vazia, o estado de carregamento e de falha, e que a API recusa uma filial não liberada pedida direto pelo endereço.
+
+```html
+<label class="eb-field">
+  <span class="eb-label">Filial</span>
+  <select class="eb-select" name="codFilial" aria-describedby="filial-ajuda">
+    <option value="">Todas as filiais liberadas</option>
+    <option value="1">1 · Matriz Exemplo (Cidade A/UF)</option>
+    <option value="2">2 · Filial Exemplo (Cidade B/UF)</option>
+  </select>
+  <span class="eb-hint" id="filial-ajuda">Somente as filiais liberadas para a sua matrícula.</span>
+</label>
+```
+
+Fluxo do campo de filial:
+
+```mermaid
+flowchart TD
+  A[Tela abre] --> B[API lista as filiais liberadas para a matrícula]
+  B --> C{Lista carregou?}
+  C -->|Sim| D[Mostra Todas as filiais liberadas e cada filial liberada]
+  C -->|Não| E[Mostra só Todas as filiais liberadas, com aviso]
+  D --> F[Pessoa consulta]
+  E --> F
+  F --> G{Escolheu uma filial?}
+  G -->|Sim| H{Filial liberada para a matrícula?}
+  H -->|Sim| I[API consulta só essa filial]
+  H -->|Não| J[API recusa e diz qual liberação falta]
+  G -->|Não| K[API consulta só as filiais liberadas]
+```
+
 ### E-mails do portal (assinatura, prévia e tabelas)
 
 Regra obrigatória para todo e-mail enviado por um portal WinThor (manual, agendado, alerta ou outro). A regra curta também está nas regras globais de trabalho; aqui fica o como fazer.

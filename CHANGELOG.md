@@ -2,6 +2,7 @@
 
 ## [Não publicado]
 
+- **Campo de filial e de empresa:** sempre lista suspensa (`eb-select`) com só as filiais liberadas para a matrícula na rotina 131, opção vazia "Todas as filiais liberadas", estados de carregamento e falha, um componente único na aplicação e a API conferindo a liberação em cada consulta.
 - **Abas de navegação interna (`.eb-tabs` / `.eb-tab`):** formalizado o padrão de abas com ícone `material-symbols-outlined`, indicador inferior em `--brand-navy`, `role="tablist"`/`role="tab"`/`aria-selected` e foco acessível.
 
 ## [2.3.0] — 2026-12-13

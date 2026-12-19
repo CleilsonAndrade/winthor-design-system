@@ -25,7 +25,7 @@ Telas de aplicações específicas (portal comercial, portal de importação etc
 
 1. Instalar a versão desejada:
    ```bash
-   npm install github:CleilsonAndrade/winthor-design-system#v2.4.1
+   npm install github:CleilsonAndrade/winthor-design-system#v2.5.0
    ```
 2. No `src/styles.scss` da aplicação, trocar a cópia local dos tokens e classes `eb-*` por:
    ```scss
@@ -50,7 +50,7 @@ Quando o Stitch gerar uma nova versão da pasta, copie o conteúdo para uma bran
 
 ## Verificador das telas
 
-O pacote traz `tools/verificar-telas.mjs`, que lê todos os templates da aplicação (arquivos `.html` e o `template:` escrito dentro dos componentes) e confere as regras que dá para conferir no código: a [ajuda em balão (❓)](enterprise_b2b_design_system.md#ajuda-em-balão-) e a [notificação de erros](enterprise_b2b_design_system.md#notificação-flutuante-global). Não precisa de nenhuma dependência além do Node.
+O pacote traz `tools/verificar-telas.mjs`, que lê todos os templates da aplicação (arquivos `.html` e o `template:` escrito dentro dos componentes) e confere as regras que dá para conferir no código: a [ajuda em balão (❓)](enterprise_b2b_design_system.md#ajuda-em-balão-), a [notificação de erros](enterprise_b2b_design_system.md#notificação-flutuante-global) e a paginação de toda lista que cresce com os dados. Não precisa de nenhuma dependência além do Node.
 
 ```bash
 # relatório: lista o que está fora da regra e não reprova
@@ -75,17 +75,21 @@ Projeto que ainda não segue as regras começa no modo relatório e passa a `--e
     "alertasDeErro": ["eb-alert-danger", "eb-alert-error"],
     "funcaoDoMecanismo": "errorSignal",
     "chamadasDiretas": ["feedback.error(", "feedback.warning("]
+  },
+  "paginacao": {
+    "componente": "app-pagination",
+    "isencao": "data-sem-paginacao"
   }
 }
 ```
 
-Para desligar uma regra que a aplicação ainda não adotou, use `"ajuda": false` ou `"notificacao": false`. A notificação é conferida por aproximação: o erro mostrado numa caixa de alerta de erro precisa vir de um sinal criado pelo mecanismo único, ou cada ponto que grava a mensagem precisa chamar a notificação logo ao lado.
+Para desligar uma regra que a aplicação ainda não adotou, use `"ajuda": false`, `"notificacao": false` ou `"paginacao": false`. A paginação vale para toda tabela cujo corpo é montado por `@for`: o componente de paginação precisa estar no mesmo bloco (`.eb-card`), ou a tabela (ou um contêiner dela) leva `data-sem-paginacao="motivo"`; isenção sem motivo reprova. A notificação é conferida por aproximação: o erro mostrado numa caixa de alerta de erro precisa vir de um sinal criado pelo mecanismo único, ou cada ponto que grava a mensagem precisa chamar a notificação logo ao lado.
 
 ## Aplicações e versão adotada
 
 | Aplicação | Versão do design system | Observação |
 |---|---|---|
-| winthor-cash-flow-web | v2.4.1 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. Verificador das telas em modo `--exigir` no CI desde 19/12/2026. |
+| winthor-cash-flow-web | v2.5.0 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. Verificador das telas em modo `--exigir` no CI desde 19/12/2026. |
 | winthor-import-management-web | alinhada à v1.0.0 | alinhamento concluído em 2026-11-30 |
 
 

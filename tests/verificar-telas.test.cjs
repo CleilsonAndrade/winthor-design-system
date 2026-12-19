@@ -151,3 +151,20 @@ export class Aba {
   assert.match(r.out, /aba\.ts: bloco "Aba sem ajuda" sem ❓/);
   assert.match(r.out, /aba\.ts: erro "error" aparece na tela sem a notificação flutuante/);
 });
+
+test('paginação: lista montada por @for precisa da paginação no bloco ou de isenção com motivo', () => {
+  const card = (attrs, extra = '') => `<section class="eb-card"><header><h2>Pedidos <app-help term="t" /></h2></header>
+    <table${attrs}><thead><tr><th>Pedido</th></tr></thead><tbody>@for (p of itens(); track p.id) {<tr><td>{{ p.id }}</td></tr>}</tbody></table>${extra}</section>`;
+  const helpTexts = "export const HELP = {\n  t: { termo: 'T', texto: 'Texto.' },\n} as const;\n";
+  const files = (html) => ({ 'src/app/core/help/help-texts.ts': helpTexts, 'src/app/pedidos/pedidos.html': html });
+  let r = run(app(files(card(''))), '--exigir');
+  assert.equal(r.code, 1);
+  assert.match(r.out, /lista "Pedido" sem paginação/);
+  r = run(app(files(card('', '<app-pagination />'))), '--exigir');
+  assert.doesNotMatch(r.out, /sem paginação/);
+  r = run(app(files(card(' data-sem-paginacao="uma linha por banco"'))), '--exigir');
+  assert.doesNotMatch(r.out, /Paginação de listas: \d/);
+  r = run(app(files(card(' data-sem-paginacao=""'))), '--exigir');
+  assert.match(r.out, /isenta sem dizer o motivo/);
+});
+

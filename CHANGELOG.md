@@ -1,5 +1,10 @@
 # Changelog — WinThor Design System
 
+## [2.5.0] — 2026-12-19
+
+- **Regra:** toda lista que cresce com os dados tem paginação, inclusive em detalhe e aba; isenção só para tabela de tamanho fixo ou lista curta de um registro, escrita na tabela com `data-sem-paginacao="motivo"`.
+- **Verificador das telas:** nova regra "Paginação de listas" (configurável em `paginacao`), que reprova tabela montada por `@for` sem o componente de paginação no bloco e sem isenção com motivo.
+
 ## [2.4.1] — 2026-12-19
 
 - **Verificador das telas:** passa a conferir também o template escrito dentro do componente (`template:` no `.ts`), que antes ficava de fora das duas regras.

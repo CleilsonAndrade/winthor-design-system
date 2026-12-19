@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Verificador das telas: confere, em todos os templates de uma aplicação, as regras do Design System que dá para
- * conferir lendo o código. Hoje: "Ajuda em balão (❓)" e "Notificação flutuante global" (erros).
+ * conferir lendo o código. Hoje: "Ajuda em balão (❓)", "Notificação flutuante global" (erros) e "Paginação de listas".
  *
  * Uso, a partir da raiz da aplicação:
  *   node node_modules/winthor-design-system/tools/verificar-telas.mjs            (relatório: lista e não reprova)
@@ -28,6 +28,10 @@ const DEFAULTS = {
     funcaoDoMecanismo: 'errorSignal',
     chamadasDiretas: ['feedback.error(', 'feedback.warning('],
   },
+  paginacao: {
+    componente: 'app-pagination',
+    isencao: 'data-sem-paginacao',
+  },
 };
 
 // ---------- argumentos e configuração ----------
@@ -42,6 +46,8 @@ const config = {
   ajuda: custom.ajuda === false ? false : { ...DEFAULTS.ajuda, ...(custom.ajuda ?? {}) },
   notificacao:
     custom.notificacao === false ? false : { ...DEFAULTS.notificacao, ...(custom.notificacao ?? {}) },
+  paginacao:
+    custom.paginacao === false ? false : { ...DEFAULTS.paginacao, ...(custom.paginacao ?? {}) },
 };
 
 // ---------- leitor de template ----------
@@ -221,8 +227,33 @@ if (config.notificacao) {
   }
 }
 
+if (config.paginacao) {
+  const p = config.paginacao;
+  for (const t of templates) {
+    for (const n of walk(t.tree)) {
+      if (n.tag !== 'table') continue;
+      const body = elements(n).find((c) => c.tag === 'tbody');
+      // Lista que cresce com os dados: o corpo da tabela é montado por um @for.
+      if (!body || !/@for\s*\(/.test(t.html.slice(body.start, body.end))) continue;
+      const exempt = closest(n, (q) => p.isencao in q.attrs);
+      if (exempt) {
+        if (!exempt.attrs[p.isencao].trim())
+          report('paginacao', t.rel, `tabela "${label(n)}" isenta sem dizer o motivo em ${p.isencao}`);
+        continue;
+      }
+      const box = closest(n, (q) => hasClass(q, 'eb-card')) ?? t.tree;
+      if (!contains(box, p.componente))
+        report('paginacao', t.rel, `lista "${label(elements(n).find((c) => c.tag === 'thead') ?? n)}" sem paginação (${p.componente}) no bloco`);
+    }
+  }
+}
+
 // ---------- saída ----------
-const titles = { ajuda: 'Ajuda em balão (❓)', notificacao: 'Notificação flutuante (erros)' };
+const titles = {
+  ajuda: 'Ajuda em balão (❓)',
+  notificacao: 'Notificação flutuante (erros)',
+  paginacao: 'Paginação de listas',
+};
 console.log(`Verificador das telas do Design System — ${templates.length} templates em ${config.templates}`);
 for (const regra of Object.keys(titles)) {
   if (!config[regra]) {

@@ -1,12 +1,16 @@
 {
   "name": "winthor-design-system",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Enterprise B2B Design System das aplicações web WinThor: tokens e classes eb-*.",
   "private": true,
   "license": "UNLICENSED",
   "style": "styles/enterprise-b2b.scss",
   "sass": "styles/enterprise-b2b.scss",
   "files": [
-    "styles/"
-  ]
+    "styles/",
+    "tools/verificar-telas.mjs"
+  ],
+  "bin": {
+    "verificar-telas": "tools/verificar-telas.mjs"
+  }
 }

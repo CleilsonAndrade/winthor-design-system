@@ -64,10 +64,10 @@ test('login contents and executable mode preserved; package version and allowlis
   assert.equal(git('ls-files','-s','login/code.html').toString().split(' ')[0],'100755');
   const pkg=JSON.parse(read('package.json'));
   assert.match(pkg.version,/^\d+\.\d+\.\d+$/);
-  assert.deepEqual(pkg.files,['styles/']);
+  assert.deepEqual(pkg.files,['styles/','tools/verificar-telas.mjs']);
   const packDir=fs.mkdtempSync(path.join(evidence || '/tmp','ds-r04-pack-'));
   const pack=JSON.parse(execFileSync('npm',['pack','--pack-destination',packDir,'--json','--ignore-scripts'],{cwd:root,env:{...process.env,npm_config_cache:path.join(evidence || '/tmp','ds-r04-npm-cache')}}))[0];
-  assert.deepEqual(pack.files.map(f=>f.path).sort(),['README.md','package.json','styles/enterprise-b2b.scss']);
+  assert.deepEqual(pack.files.map(f=>f.path).sort(),['README.md','package.json','styles/enterprise-b2b.scss','tools/verificar-telas.mjs']);
   execFileSync('tar',['-xzf',path.join(packDir,pack.filename),'-C',packDir]);
   assert.equal(sass.compileString("@use 'package/styles/enterprise-b2b';",{loadPaths:[packDir]}).css,newCSS);
   records.push({package:pack.files.map(f=>f.path),loginMode:'100755',packedImportIdentical:true});

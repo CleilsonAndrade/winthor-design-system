@@ -1,7 +1,8 @@
 # Changelog — WinThor Design System
 
-## [Não publicado]
+## [2.4.0] — 2026-12-19
 
+- **Verificador das telas (`tools/verificar-telas.mjs`):** lê todos os templates de uma aplicação e confere a ajuda em balão (❓) e a notificação de erros. Vai junto no pacote, então cada aplicação roda o da versão que instalou. Modo relatório por padrão; `--exigir` reprova o CI. Configuração opcional em `design-system.verificacao.json`. Sem dependências.
 - **Ajuda em balão (❓) em toda tela:** o ❓ passa a ir no título de toda tela, no título de todo bloco (inclusive detalhe, formulário, prévia e janela) e em todo indicador, além dos termos que geram dúvida; no card clicável fica no canto, fora do botão; a aplicação valida todas as telas num teste único.
 - **Notificação flutuante global:** toda mensagem de erro da tela (falha, recusa de permissão da API e validação ao consultar ou salvar) abre também a notificação, por um mecanismo único na aplicação; a mesma mensagem já aberta só reinicia o tempo. No campo de filial, a recusa vai para a notificação de erro e a falha da lista para a de atenção.
 - **Campo de filial e de empresa:** sempre lista suspensa (`eb-select`) com só as filiais liberadas para a matrícula na rotina 131, opção vazia "Todas as filiais liberadas", estados de carregamento e falha, um componente único na aplicação e a API conferindo a liberação em cada consulta.

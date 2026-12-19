@@ -25,7 +25,7 @@ Telas de aplicações específicas (portal comercial, portal de importação etc
 
 1. Instalar a versão desejada:
    ```bash
-   npm install github:CleilsonAndrade/winthor-design-system#v2.3.0
+   npm install github:CleilsonAndrade/winthor-design-system#v2.4.0
    ```
 2. No `src/styles.scss` da aplicação, trocar a cópia local dos tokens e classes `eb-*` por:
    ```scss
@@ -47,6 +47,39 @@ O repositório é público: a instalação funciona no ambiente local e no GitHu
    - **maior** (`2.0.0`): muda algo que as aplicações já usam (posição, tamanho, classe, fonte-raiz).
 
 Quando o Stitch gerar uma nova versão da pasta, copie o conteúdo para uma branch e revise o `git diff` antes de aprovar.
+
+## Verificador das telas
+
+O pacote traz `tools/verificar-telas.mjs`, que lê todos os templates da aplicação e confere as regras que dá para conferir no código: a [ajuda em balão (❓)](enterprise_b2b_design_system.md#ajuda-em-balão-) e a [notificação de erros](enterprise_b2b_design_system.md#notificação-flutuante-global). Não precisa de nenhuma dependência além do Node.
+
+```bash
+# relatório: lista o que está fora da regra e não reprova
+node node_modules/winthor-design-system/tools/verificar-telas.mjs
+# no CI, depois que a aplicação estiver adequada: reprova com código 1
+node node_modules/winthor-design-system/tools/verificar-telas.mjs --exigir
+```
+
+Projeto que ainda não segue as regras começa no modo relatório e passa a `--exigir` quando for adequado. Os nomes que mudam de uma aplicação para outra ficam em `design-system.verificacao.json`, na raiz da aplicação (todos opcionais; os valores abaixo são os padrões):
+
+```json
+{
+  "templates": "src/app",
+  "ajuda": {
+    "componente": "app-help",
+    "atributo": "term",
+    "textos": "src/app/core/help/help-texts.ts",
+    "indicadores": ["kpi-card"],
+    "maxCaracteres": 200
+  },
+  "notificacao": {
+    "alertasDeErro": ["eb-alert-danger", "eb-alert-error"],
+    "funcaoDoMecanismo": "errorSignal",
+    "chamadasDiretas": ["feedback.error(", "feedback.warning("]
+  }
+}
+```
+
+Para desligar uma regra que a aplicação ainda não adotou, use `"ajuda": false` ou `"notificacao": false`. A notificação é conferida por aproximação: o erro mostrado numa caixa de alerta de erro precisa vir de um sinal criado pelo mecanismo único, ou cada ponto que grava a mensagem precisa chamar a notificação logo ao lado.
 
 ## Aplicações e versão adotada
 

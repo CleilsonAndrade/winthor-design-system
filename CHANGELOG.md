@@ -2,6 +2,7 @@
 
 ## [Não publicado]
 
+- **Ajuda em balão (❓) em toda tela:** o ❓ passa a ir no título de toda tela, no título de todo bloco (inclusive detalhe, formulário, prévia e janela) e em todo indicador, além dos termos que geram dúvida; no card clicável fica no canto, fora do botão; a aplicação valida todas as telas num teste único.
 - **Notificação flutuante global:** toda mensagem de erro da tela (falha, recusa de permissão da API e validação ao consultar ou salvar) abre também a notificação, por um mecanismo único na aplicação; a mesma mensagem já aberta só reinicia o tempo. No campo de filial, a recusa vai para a notificação de erro e a falha da lista para a de atenção.
 - **Campo de filial e de empresa:** sempre lista suspensa (`eb-select`) com só as filiais liberadas para a matrícula na rotina 131, opção vazia "Todas as filiais liberadas", estados de carregamento e falha, um componente único na aplicação e a API conferindo a liberação em cada consulta.
 - **Abas de navegação interna (`.eb-tabs` / `.eb-tab`):** formalizado o padrão de abas com ícone `material-symbols-outlined`, indicador inferior em `--brand-navy`, `role="tablist"`/`role="tab"`/`aria-selected` e foco acessível.

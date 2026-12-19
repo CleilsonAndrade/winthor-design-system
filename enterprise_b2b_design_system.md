@@ -501,7 +501,10 @@ Teste mínimo: inicie a consulta A, edite um campo, inicie a consulta B e faça 
 
 Um ❓ pequeno ao lado de um termo do negócio que não é óbvio explica o termo num balão, sem a pessoa sair da tela. Serve para quem é novo ou é de outra área.
 
-- **Quando usar:** só em termos do negócio que geram dúvida (por exemplo, "Falta conciliar", "Recentes", "Compensação"). Nunca em todo campo, nem em botão (o botão já tem o próprio texto) nem dentro de card clicável ou outro elemento interativo.
+- **Onde vai, em toda tela:** no título da tela; no título de todo bloco (tabela, gráfico, resumo, lista, detalhe aberto pelo clique, formulário de cadastro, prévia e janela), sem exceção; em todo indicador (card de número); e nos termos do negócio que geram dúvida (por exemplo, "Falta conciliar", "Recentes", "Compensação"). Toda tabela fica num bloco com título, e é esse título que leva o ❓. Bloco de título dinâmico (o nome do registro ou um total) também leva o ❓, que explica o bloco e não o valor.
+- **Onde não vai:** em todo campo de formulário (só no que gera dúvida) e dentro de botão, link, aba ou outro elemento clicável, porque o clique no ❓ acionaria o elemento.
+- **Card clicável (card que filtra ou abre algo):** o ❓ fica no canto superior direito do card, fora do botão: o botão e o ❓ ficam lado a lado num invólucro com `position: relative`, e o ❓ em `position: absolute`. O título do card reserva espaço à direita para o ❓ não cobrir o texto.
+- **O que o texto diz:** o que o bloco ou o indicador mostra e para que serve, de onde vem o número e o que o clique faz, quando houver. Sem nome técnico (tabela, coluna, código interno) e sem número de questão em aberto; rotina do sistema pode ser citada pelo número, que é como o usuário a conhece.
 - **Texto:** uma ou duas frases, até 200 caracteres, na linguagem do glossário do projeto. Os textos ficam num arquivo só da aplicação, escrito a partir do glossário, para não divergirem.
 - **Abrir e fechar:** abre ao passar o mouse, ao chegar pelo Tab e ao tocar ou clicar (aí fica aberto); fecha ao tirar o mouse (se não foi fixado), com Esc, clicando fora, rolando a tela ou mudando o tamanho da janela.
 - **Não roubar o campo:** o ❓ não é `<button>`, porque dentro de um `<label>` o primeiro elemento rotulável vira o alvo do rótulo. Usar `role="button"`, `tabindex="0"`, Enter e Espaço, e `preventDefault` no clique para não ativar o campo.
@@ -510,6 +513,7 @@ Um ❓ pequeno ao lado de um termo do negócio que não é óbvio explica o term
 - **Estilo:** classes `eb-help`, `eb-help-icon` (16 px, fundo `--brand-soft`, ❓ `--brand-navy`; ao passar o mouse ou aberto, invertido) e `eb-help-balloon` (fundo `--on-surface`, texto claro, 13 px).
 - **Não substitui:** a dica nativa do navegador (`title`) continua nos botões; o ❓ é para termos.
 - **Teste:** abre e fecha pelo mouse, pelo teclado e pelo toque; Esc e clique fora fecham; clicar no ❓ dentro do `<label>` não ativa o campo; todo texto tem até 200 caracteres.
+- **Validação de todas as telas:** a aplicação tem um teste único que lê todos os templates e reprova quando falta ❓ no título de uma tela, no título de um bloco ou num indicador, quando uma tabela está num bloco sem título, quando o ❓ está dentro de elemento clicável, quando um ❓ usa um texto que não existe ou um texto fica sem uso, e quando um texto passa de 200 caracteres, não termina com ponto ou mostra nome técnico ou questão em aberto. Tela nova ou alterada só passa com esse teste verde.
 
 ```html
 <label class="eb-field">

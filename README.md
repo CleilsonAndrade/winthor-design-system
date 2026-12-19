@@ -25,7 +25,7 @@ Telas de aplicações específicas (portal comercial, portal de importação etc
 
 1. Instalar a versão desejada:
    ```bash
-   npm install github:CleilsonAndrade/winthor-design-system#v2.4.0
+   npm install github:CleilsonAndrade/winthor-design-system#v2.4.1
    ```
 2. No `src/styles.scss` da aplicação, trocar a cópia local dos tokens e classes `eb-*` por:
    ```scss
@@ -50,7 +50,7 @@ Quando o Stitch gerar uma nova versão da pasta, copie o conteúdo para uma bran
 
 ## Verificador das telas
 
-O pacote traz `tools/verificar-telas.mjs`, que lê todos os templates da aplicação e confere as regras que dá para conferir no código: a [ajuda em balão (❓)](enterprise_b2b_design_system.md#ajuda-em-balão-) e a [notificação de erros](enterprise_b2b_design_system.md#notificação-flutuante-global). Não precisa de nenhuma dependência além do Node.
+O pacote traz `tools/verificar-telas.mjs`, que lê todos os templates da aplicação (arquivos `.html` e o `template:` escrito dentro dos componentes) e confere as regras que dá para conferir no código: a [ajuda em balão (❓)](enterprise_b2b_design_system.md#ajuda-em-balão-) e a [notificação de erros](enterprise_b2b_design_system.md#notificação-flutuante-global). Não precisa de nenhuma dependência além do Node.
 
 ```bash
 # relatório: lista o que está fora da regra e não reprova
@@ -85,7 +85,7 @@ Para desligar uma regra que a aplicação ainda não adotou, use `"ajuda": false
 
 | Aplicação | Versão do design system | Observação |
 |---|---|---|
-| winthor-cash-flow-web | v2.4.0 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. Verificador das telas em modo `--exigir` no CI desde 19/12/2026. |
+| winthor-cash-flow-web | v2.4.1 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. Verificador das telas em modo `--exigir` no CI desde 19/12/2026. |
 | winthor-import-management-web | alinhada à v1.0.0 | alinhamento concluído em 2026-11-30 |
 
 

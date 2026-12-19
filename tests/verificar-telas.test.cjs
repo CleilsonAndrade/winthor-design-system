@@ -134,3 +134,20 @@ test('a configuração do projeto troca nomes e pode desligar uma regra', () => 
   assert.equal(r.code, 0, r.out);
   assert.match(r.out, /Notificação flutuante \(erros\): desligada/);
 });
+
+test('template escrito dentro do componente também é conferido, nas duas regras', () => {
+  const inline = `import { Component } from '@angular/core';
+@Component({
+  selector: 'app-aba',
+  template: \`<section class="eb-card"><header><h2 class="eb-card-title">Aba sem ajuda</h2></header>
+    @if (error()) { <div class="eb-alert eb-alert-danger">{{ error() }}</div> }</section>\`,
+})
+export class Aba {
+  readonly error = signal<string | null>(null);
+}
+`;
+  const r = run(app({'src/app/pedidos/aba.ts': inline}), '--exigir');
+  assert.equal(r.code, 1);
+  assert.match(r.out, /aba\.ts: bloco "Aba sem ajuda" sem ❓/);
+  assert.match(r.out, /aba\.ts: erro "error" aparece na tela sem a notificação flutuante/);
+});

@@ -1,5 +1,9 @@
 # Changelog — WinThor Design System
 
+## [2.4.1] — 2026-12-19
+
+- **Verificador das telas:** passa a conferir também o template escrito dentro do componente (`template:` no `.ts`), que antes ficava de fora das duas regras.
+
 ## [2.4.0] — 2026-12-19
 
 - **Verificador das telas (`tools/verificar-telas.mjs`):** lê todos os templates de uma aplicação e confere a ajuda em balão (❓) e a notificação de erros. Vai junto no pacote, então cada aplicação roda o da versão que instalou. Modo relatório por padrão; `--exigir` reprova o CI. Configuração opcional em `design-system.verificacao.json`. Sem dependências.

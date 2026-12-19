@@ -107,10 +107,23 @@ function files(dir, ext) {
   });
 }
 const base = join(root, config.templates);
-const templates = files(base, '.html').map((file) => {
-  const html = readFileSync(file, 'utf8');
-  return { file, rel: relative(root, file), html, tree: parseTemplate(html) };
-});
+const templates = [
+  ...files(base, '.html').map((file) => {
+    const html = readFileSync(file, 'utf8');
+    return { file, rel: relative(root, file), html, tree: parseTemplate(html) };
+  }),
+  // Template escrito dentro do componente (`template: \`...\``): conferido do mesmo jeito.
+  ...files(base, '.ts').flatMap((file) => {
+    const src = readFileSync(file, 'utf8');
+    return [...src.matchAll(/\btemplate:\s*`([\s\S]*?)`/g)].map((m) => ({
+      file,
+      rel: relative(root, file),
+      html: m[1],
+      tree: parseTemplate(m[1]),
+      src,
+    }));
+  }),
+];
 /** Componente dono do template: o `.ts` da mesma pasta que aponta para ele em `templateUrl`. */
 function componentOf(file) {
   const dir = dirname(file);
@@ -182,7 +195,7 @@ if (config.notificacao) {
   for (const t of templates) {
     const alerts = [...walk(t.tree)].filter((n) => nconf.alertasDeErro.some((c) => hasClass(n, c)));
     if (!alerts.length) continue;
-    const src = componentOf(t.file) ?? '';
+    const src = t.src ?? componentOf(t.file) ?? '';
     /** Sem o mecanismo, cada ponto que grava a mensagem precisa chamar a notificação logo ao lado. */
     const notifiedAtEverySet = (signal) => {
       const sets = [...src.matchAll(new RegExp(`\\.${signal}\\.set\\(\\s*(?!null\\s*\\)|''\\s*\\))`, 'g'))];

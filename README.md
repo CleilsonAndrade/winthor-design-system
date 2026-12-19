@@ -85,7 +85,7 @@ Para desligar uma regra que a aplicação ainda não adotou, use `"ajuda": false
 
 | Aplicação | Versão do design system | Observação |
 |---|---|---|
-| winthor-cash-flow-web | v1.1.0 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. A v2.0.0 e a v2.1.0 ainda não foram adotadas; o portal copia as classes novas no próprio `styles.scss`. |
+| winthor-cash-flow-web | v2.4.0 | Base de estilos instalada; ajustes próprios do portal ficam na aplicação. Verificador das telas em modo `--exigir` no CI desde 19/12/2026. |
 | winthor-import-management-web | alinhada à v1.0.0 | alinhamento concluído em 2026-11-30 |
 
 
